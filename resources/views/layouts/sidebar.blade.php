@@ -33,7 +33,7 @@
 			<div class="sidebar-header p-3 pb-0 pt-2">
 				<div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
 					<div class="avatar avatar-md online">
-						<img src="assets/img/customer/customer15.jpg" alt="Img" class="img-fluid rounded-circle">
+						<img src="{{ asset('build/assets/img/customer/customer15.jpg') }}" alt="Img" class="img-fluid rounded-circle">
 					</div>
 					<div class="text-start sidebar-profile-info ms-2">
 						<h6 class="fs-14 fw-bold mb-1">Adrian Herman</h6>
@@ -253,8 +253,9 @@
 							<h6 class="submenu-hdr"></h6>
 							<ul>
 										<li><a href=" {{ route('suppliers.index') }}"><i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
+										<li><a href="{{ route('clients.index') }}"><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
 										<!--
-								<li><a href=""><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
+								
 								
 								<li><a href="billers.html"><i class="ti ti-user-up fs-16 me-2"></i><span>Billers</span></a></li>
 								<li><a href="store-list.html"><i class="ti ti-home-bolt fs-16 me-2"></i><span>Stores</span></a></li>

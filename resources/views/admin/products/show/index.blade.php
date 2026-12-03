@@ -16,8 +16,9 @@
                         <thead class="thead-light">
                             <tr>
                                 <th>Produto</th>
-                                <th>Preco de compra</th>
-                                <th>Preco de venda</th>
+                                <th>Fornecedor</th>
+                                <th>Preço de compra</th>
+                                <th>Preço de venda</th>
                                 <th>Quantidade</th>
                                 <th>Data de validade</th>
                                 <th>Data de entrada</th>
@@ -26,6 +27,7 @@
                         <tbody>
                             <tr>
                                 <td>{{ $product->name }}</td>
+                                <td>{{ $product->supplier->name ?? 'N/A' }}</td>
                                 <td>{{ $product->sellingPrice }}</td>
                                 <td>{{ $product->purchasePrice }}h</td>
                                 <td>{{ $product->quantity }}</td>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Suppliers;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 
 class SuppliersController extends Controller
@@ -17,6 +18,20 @@ class SuppliersController extends Controller
         return view('admin.suppliers.list.index', compact('supplier'));
     }
 
+    public function report()
+    {
+        $suppliers = Suppliers::orderBy('name')->get();
+
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(view('admin.suppliers.report', ['suppliers' => $suppliers])->render(), 'UTF-8');
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="relatorio-fornecedores.pdf"',
+        ]);
+    }
 
     /**
      * Show the form for creating a new resource.
@@ -35,8 +50,9 @@ class SuppliersController extends Controller
             'name',
             'email',
             'phone',
-            'address'
+            'address',
         ]));
+
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor criado com sucesso.');
     }
 
@@ -61,12 +77,13 @@ class SuppliersController extends Controller
      */
     public function update(Request $request, Suppliers $supplier)
     {
-        $supplier::updated($request->only([
+        $supplier->update($request->only([
             'name',
             'email',
             'phone',
-            'address'
+            'address',
         ]));
+
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor editado com sucesso.');
     }
 
@@ -76,6 +93,7 @@ class SuppliersController extends Controller
     public function destroy(Suppliers $supplier)
     {
         $supplier->delete();
+
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor removido com sucesso.');
     }
 }

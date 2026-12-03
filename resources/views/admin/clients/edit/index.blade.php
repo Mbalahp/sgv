@@ -1,0 +1,43 @@
+@extends('layouts.main')
+@section('title', 'Edit Customer')
+@section('content')
+    <div class="content">
+        <div class="page-header">
+            <div class="page-title">
+                <h4 class="fw-bold">Editar informações do Cliente</h4>
+                <h6>Atualize os dados de {{ $client->name }}</h6>
+            </div>
+        </div>
+
+        <form action="{{ route('clients.update', $client) }}" method="POST" class="add-product-form">
+            @csrf
+            @method('PUT')
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nome do cliente</label>
+                                <input id="name" type="text" name="name" class="form-control"
+                                    value="{{ old('name', $client->name) }}" >
+                            </div>
+                        </div>
+                         <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Contacto do cliente</label>
+                                <input id="name" type="number" name="phone" class="form-control"
+                                    value="{{ old('phone', $client->phone) }}" >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                       
+                </div>
+                <div class="card-footer d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                </div>
+            </div>
+        </form>
+    </div>
+@endsection
+

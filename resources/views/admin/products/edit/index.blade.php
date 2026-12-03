@@ -39,18 +39,33 @@
                             </div>
                             <div class="col-sm-6 col-12">
                                 <div class="mb-3">
-                                    <label for="sellingPrice" class="form-label">Preco de compra</label>
+                                    <label for="sellingPrice" class="form-label">Preço de compra</label>
                                     <input id="sellingPrice" type="number" name="sellingPrice" class="form-control"
                                         value="{{ old('sellingPrice', $product->sellingPrice) }}">
                                 </div>
                             </div>
+
                         </div>
                         <div class="row">
                             <div class="col-sm-6 col-12">
                                 <div class="mb-3">
-                                    <label for="purchasePrice" class="form-label">Preco de venda</label>
+                                    <label for="purchasePrice" class="form-label">Preço de venda</label>
                                     <input id="purchasePrice" type="number" name="purchasePrice" class="form-control"
                                         value="{{ old('purchasePrice', $product->purchasePrice) }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-3">
+                                    <label for="supplier_id" class="form-label">Fornecedor</label>
+                                    <select id="supplier_id" name="supplier_id" class="form-select" required>
+                                        <option value="">Selecione um fornecedor</option>
+                                        @foreach ($suppliers as $supplier)
+                                            <option value="{{ $supplier->id }}"
+                                                {{ old('supplier_id', $product->supplier_id) == $supplier->id ? 'selected' : '' }}>
+                                                {{ $supplier->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-12">

@@ -46,7 +46,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div class="card-footer d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary">Salvar alterações</button>

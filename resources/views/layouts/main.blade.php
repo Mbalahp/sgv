@@ -34,11 +34,9 @@
     <!-- animation CSS -->
     <link rel="stylesheet" href="{{ asset('build/assets/css/animate.css') }}">
 
-    <!-- Select2 CSS -->
-
-    <!-- Daterangepikcer CSS -->
-
     <!-- Tabler Icon CSS -->
+    <link rel="preload" href="{{ asset('build/assets/plugins/tabler-icons/fonts/tabler-icons.woff2?v3.34.0') }}"
+        as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('build/assets/plugins/tabler-icons/tabler-icons.min.css') }}">
 
     <!-- Fontawesome CSS -->
@@ -49,7 +47,6 @@
     <link rel="stylesheet" href="{{ asset('build/assets/css/style.css') }}">
 
     <link rel="stylesheet" href="{{ asset('build/assets/plugins/flatpickr/flatpickr.min.css') }}">
-
     <!-- Espaço para o ícone da pesquisa e alinhamento do footer -->
     <style>
         .search-set .search-input {
@@ -203,14 +200,6 @@
     <!-- Bootstrap Core JS -->
     <script src="{{ asset('build/assets/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- ApexChart JS -->
-    <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
-
-    <!-- Chart JS -->
-    <script src="{{ asset('build/assets/plugins/chartjs/chart.min.js') }}"></script>
-    <script src="{{ asset('build/assets/plugins/chartjs/chart-data.js') }}"></script>
-
     <!-- Select2 JS -->
     <script src="{{ asset('build/assets/plugins/tom-select/js/tom-select.complete.min.js') }}"></script>
 
@@ -221,42 +210,46 @@
 
     @stack('scripts')
 
-    <!-- Pesquisa automática nas tabelas -->
-    <script>
-        (function() {
-            // Cria o campo dentro dos .search-input que estejam vazios
-            function criarCampos() {
-                document.querySelectorAll('.card .search-input').forEach(function(box) {
-                    if (box.querySelector('input') || !box.closest('.card').querySelector('table')) return;
+    <!-- Pesquisa nas tabelas -->
+  <script>
+    (function() {
+        function criarCampos() {
+            document.querySelectorAll('.card .search-input').forEach(function(box) {
+                const card = box.closest('.card');
+                if (box.querySelector('input') || !card || !card.querySelector('table')) return;
 
-                    const input = document.createElement('input');
-                    input.type = 'search';
-                    input.className = 'form-control';
-                    input.placeholder = 'Pesquisar...';
-                    input.autocomplete = 'off';
-                    box.prepend(input);
-                });
-            }
-
-            // Escuta no document: funciona mesmo que a página seja alterada depois
-            document.addEventListener('input', function(e) {
-                if (!e.target.matches('.search-input input')) return;
-
-                const card = e.target.closest('.card');
-                if (!card) return;
-
-                const q = e.target.value.toLowerCase().trim();
-
-                card.querySelectorAll('table tbody tr').forEach(function(tr) {
-                    // Ignora a linha de "nenhum registo"
-                    if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
-                    tr.style.display = tr.textContent.toLowerCase()(q) ? '' : 'none';
-                });
+                const input = document.createElement('input');
+                input.type = 'search';
+                input.className = 'form-control';
+                input.placeholder = 'Pesquisar...';
+                input.autocomplete = 'off';
+                box.prepend(input);
             });
+        }
 
-            window.addEventListener('load', criarCampos);
-        })();
-    </script>
+        document.addEventListener('input', function(e) {
+            if (!e.target.matches('.search-input input')) return;
+
+            const card = e.target.closest('.card');
+            if (!card) return;
+
+            const q = e.target.value.toLowerCase().trim();
+
+            card.querySelectorAll('table tbody tr').forEach(function(tr) {
+                if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
+
+                const matches = !q || tr.textContent.toLowerCase().includes(q);
+                tr.style.display = matches ? '' : 'none';
+            });
+        });
+
+        criarCampos();
+        window.addEventListener('load', criarCampos);
+
+        const observer = new MutationObserver(criarCampos);
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+    })();
+</script>
 </body>
 
 

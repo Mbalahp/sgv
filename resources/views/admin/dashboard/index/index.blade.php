@@ -34,13 +34,13 @@
                 <div class="card bg-secondary sale-widget flex-fill">
                     <div class="card-body d-flex align-items-center">
                         <span class="sale-icon bg-white text-secondary">
-                            <i class="ti ti-repeat fs-24"></i>
+                            <i class="ti ti-package fs-24"></i>
                         </span>
                         <div class="ms-2">
-                            <p class="text-white mb-1">Devoluções de Vendas</p>
+                            <p class="text-white mb-1">Valor em Stock</p>
                             <div class="d-inline-flex align-items-center flex-wrap gap-2">
-                                <h4 class="text-white">0Kz</h4>
-                                <span class="badge badge-soft-danger"><i class="ti ti-arrow-down me-1"></i>0%</span>
+                                <h4 class="text-white">{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
+                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>{{ $totalQuantity ?? 0 }} un.</span>
                             </div>
                         </div>
                     </div>
@@ -55,8 +55,8 @@
                         <div class="ms-2">
                             <p class="text-white mb-1">Total de Compras</p>
                             <div class="d-inline-flex align-items-center flex-wrap gap-2">
-                                <h4 class="text-white">0Kz</h4>
-                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>0%</span>
+                                <h4 class="text-white">{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
+                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>{{ $productsCount ?? 0 }}</span>
                             </div>
                         </div>
                     </div>
@@ -66,12 +66,12 @@
                 <div class="card bg-info sale-widget flex-fill">
                     <div class="card-body d-flex align-items-center">
                         <span class="sale-icon bg-white text-info">
-                            <i class="ti ti-brand-pocket fs-24"></i>
+                            <i class="ti ti-stack-2 fs-24"></i>
                         </span>
                         <div class="ms-2">
-                            <p class="text-white mb-1">Devoluções de Compras</p>
+                            <p class="text-white mb-1">Itens com stock crítico</p>
                             <div class="d-inline-flex align-items-center flex-wrap gap-2">
-                                <h4 class="text-white">0Kz</h4>
+                                <h4 class="text-white">{{ $lowStockCount ?? 0 }}</h4>
                                 <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>0%</span>
                             </div>
                         </div>
@@ -105,71 +105,71 @@
             </div>
             <!-- /Profit -->
 
-            <!-- Invoice -->
+            <!-- Low Stock -->
             <div class="col-xl-3 col-sm-6 col-12 d-flex">
                 <div class="card revenue-widget flex-fill">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                             <div>
-                                <h4 class="mb-1">0Kz</h4>
-                                <p>Facturas por Receber</p>
+                                <h4 class="mb-1">{{ $lowStockCount ?? 0 }}</h4>
+                                <p>Stock Baixo</p>
                             </div>
                             <span class="revenue-icon bg-teal-transparent text-teal">
-                                <i class="ti ti-chart-pie fs-16"></i>
+                                <i class="ti ti-alert-triangle fs-16"></i>
                             </span>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <p class="mb-0"><span class="fs-13 fw-bold text-success">0%</span> face ao mês anterior</p>
-                            <a href="invoice-report.html" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                            <p class="mb-0"><span class="fs-13 fw-bold text-danger">{{ $lowStockCount ?? 0 }}</span> artigos críticos</p>
+                            <a href="{{ route('products.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- /Invoice -->
+            <!-- /Low Stock -->
 
-            <!-- Expenses -->
+            <!-- Suppliers -->
             <div class="col-xl-3 col-sm-6 col-12 d-flex">
                 <div class="card revenue-widget flex-fill">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                             <div>
-                                <h4 class="mb-1">0Kz</h4>
-                                <p>Total de Despesas</p>
+                                <h4 class="mb-1">{{ $suppliersCount ?? 0 }}</h4>
+                                <p>Fornecedores</p>
                             </div>
                             <span class="revenue-icon bg-orange-transparent text-orange">
-                                <i class="ti ti-lifebuoy fs-16"></i>
+                                <i class="ti ti-truck fs-16"></i>
                             </span>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <p class="mb-0"><span class="fs-13 fw-bold text-success">0%</span> face ao mês anterior</p>
-                            <a href="expense-list.html" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                            <p class="mb-0"><span class="fs-13 fw-bold text-success">{{ $suppliersCount ?? 0 }}</span> registados</p>
+                            <a href="{{ route('suppliers.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- /Expenses -->
+            <!-- /Suppliers -->
 
-            <!-- Returns -->
+            <!-- Expiring Soon -->
             <div class="col-xl-3 col-sm-6 col-12 d-flex">
                 <div class="card revenue-widget flex-fill">
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                             <div>
-                                <h4 class="mb-1">0Kz</h4>
-                                <p>Pagamentos Devolvidos</p>
+                                <h4 class="mb-1">{{ $expiringSoonCount ?? 0 }}</h4>
+                                <p>Próx. da Validade</p>
                             </div>
                             <span class="revenue-icon bg-indigo-transparent text-indigo">
-                                <i class="ti ti-hash fs-16"></i>
+                                <i class="ti ti-clock-hour-4 fs-16"></i>
                             </span>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <p class="mb-0"><span class="fs-13 fw-bold text-danger">0%</span> face ao mês anterior</p>
-                            <a href="sales-report.html" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                            <p class="mb-0"><span class="fs-13 fw-bold text-warning">{{ $expiringSoonCount ?? 0 }}</span> a expirar</p>
+                            <a href="{{ route('products.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- /Returns -->
+            <!-- /Expiring Soon -->
 
         </div>
 
@@ -270,9 +270,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="row">
 -->
             <!-- Top Selling Products -->
             <div class="col-xxl-4 col-md-6 d-flex">
@@ -280,105 +277,32 @@
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
                         <div class="d-inline-flex align-items-center">
                             <span class="title-icon bg-soft-pink fs-16 me-2"><i class="ti ti-box"></i></span>
-                            <h5 class="card-title mb-0">Produtos Mais Vendidos</h5>
-                        </div>
-                        <div class="dropdown">
-                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="ti ti-calendar me-1"></i>Hoje
-                            </a>
-                            <ul class="dropdown-menu p-3">
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item">Hoje</a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item">Semanal</a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item">Mensal</a>
-                                </li>
-                            </ul>
+                            <h5 class="card-title mb-0">Produtos próximos da validade</h5>
                         </div>
                     </div>
                     <div class="card-body sell-product">
-                        <div class="d-flex align-items-center justify-content-between border-bottom">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Cabo de Carregamento -
-                                            Lightning</a></h6>
-                                    <div class="d-flex align-items-center item-list">
-                                        <p>0Kz</p>
-                                        <p>0 vendas</p>
+                        @forelse(($expiringSoonProducts ?? collect())->take(5) as $product)
+                            <div class="d-flex align-items-center justify-content-between {{ !$loop->last ? 'border-bottom pb-3 mb-3' : '' }}">
+                                <div class="d-flex align-items-center">
+                                    <a href="{{ route('products.show', $product) }}" class="avatar avatar-lg">
+                                    </a>
+                                    <div class="ms-2">
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+                                        </h6>
+                                        <div class="d-flex align-items-center item-list">
+                                            <p class="mb-0">{{ number_format($product->sellingPrice ?? 0, 2, ',', '.') }}Kz</p>
+                                            <p class="mb-0">Val: {{ \Carbon\Carbon::parse($product->expirationDate)->format('d/m/Y') }}</p>
+                                        </div>
                                     </div>
                                 </div>
+                                <span class="badge bg-outline-warning badge-xs d-inline-flex align-items-center">
+                                    <i class="ti ti-clock me-1"></i>{{ $product->quantity }} un.
+                                </span>
                             </div>
-                            <span class="badge bg-outline-success badge-xs d-inline-flex align-items-center"><i
-                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between border-bottom">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Yves Saint Eau De Parfum</a>
-                                    </h6>
-                                    <div class="d-flex align-items-center item-list">
-                                        <p>0Kz</p>
-                                        <p>0 vendas</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="badge bg-outline-success badge-xs d-inline-flex align-items-center"><i
-                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between border-bottom">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Apple Airpods 2</a></h6>
-                                    <div class="d-flex align-items-center item-list">
-                                        <p>0Kz</p>
-                                        <p>0 vendas</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="badge bg-outline-success badge-xs d-inline-flex align-items-center"><i
-                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between border-bottom">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Aspirador</a></h6>
-                                    <div class="d-flex align-items-center item-list">
-                                        <p>0Kz</p>
-                                        <p>0 vendas</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="badge bg-outline-danger badge-xs d-inline-flex align-items-center"><i
-                                    class="ti ti-arrow-down-left me-1"></i>0%</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Samsung Galaxy S21 Fe 5g</a>
-                                    </h6>
-                                    <div class="d-flex align-items-center item-list">
-                                        <p>0Kz</p>
-                                        <p>0 vendas</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="badge bg-outline-success badge-xs d-inline-flex align-items-center"><i
-                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
-                        </div>
+                        @empty
+                            <p class="text-muted mb-0">Nenhum produto próximo da validade.</p>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -392,79 +316,29 @@
                             <span class="title-icon bg-soft-danger fs-16 me-2"><i class="ti ti-alert-triangle"></i></span>
                             <h5 class="card-title mb-0">Produtos com Stock Baixo</h5>
                         </div>
-                        <a href="low-stocks.html" class="fs-13 fw-medium text-decoration-underline">Ver Tudo</a>
+                        <a href="{{ route('products.index') }}" class="fs-13 fw-medium text-decoration-underline">Ver Tudo</a>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Dell XPS 13</a></h6>
-                                    <p class="fs-13">ID : #665814</p>
+                        @forelse(($lowStockProducts ?? collect())->take(5) as $product)
+                            <div class="d-flex align-items-center justify-content-between {{ !$loop->last ? 'mb-4' : 'mb-0' }}">
+                                <div class="d-flex align-items-center">
+                                    <a href="{{ route('products.show', $product) }}" class="avatar avatar-lg">
+                                    </a>
+                                    <div class="ms-2">
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+                                        </h6>
+                                        <p class="fs-13">Compra: {{ number_format($product->purchasePrice ?? 0, 2, ',', '.') }}Kz</p>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <p class="fs-13 mb-1">Em stock</p>
+                                    <h6 class="text-orange fw-medium">{{ $product->quantity }}</h6>
                                 </div>
                             </div>
-                            <div class="text-end">
-                                <p class="fs-13 mb-1">Em stock</p>
-                                <h6 class="text-orange fw-medium">0</h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Robot Aspirador</a></h6>
-                                    <p class="fs-13">ID : #940004</p>
-                                </div>
-                            </div>
-                            <div class="text-end">
-                                <p class="fs-13 mb-1">Em stock</p>
-                                <h6 class="text-orange fw-medium">0</h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">KitchenAid Stand Mixer</a></h6>
-                                    <p class="fs-13">ID : #325569</p>
-                                </div>
-                            </div>
-                            <div class="text-end">
-                                <p class="fs-13 mb-1">Em stock</p>
-                                <h6 class="text-orange fw-medium">0</h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Levi's Trucker Jacket</a></h6>
-                                    <p class="fs-13">ID : #124588</p>
-                                </div>
-                            </div>
-                            <div class="text-end">
-                                <p class="fs-13 mb-1">Em stock</p>
-                                <h6 class="text-orange fw-medium">0</h6>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between mb-0">
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:void(0);" class="avatar avatar-lg">>
-                                </a>
-                                <div class="ms-2">
-                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Lay's Classic</a></h6>
-                                    <p class="fs-13">ID : #365586</p>
-                                </div>
-                            </div>
-                            <div class="text-end">
-                                <p class="fs-13 mb-1">Em stock</p>
-                                <h6 class="text-orange fw-medium">0</h6>
-                            </div>
-                        </div>
+                        @empty
+                            <p class="text-muted mb-0">Nenhum produto com stock baixo.</p>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -621,12 +495,12 @@
                                 <div class="border p-2 br-8">
                                     <p class="d-inline-flex align-items-center mb-1"><i
                                             class="ti ti-circle-filled fs-8 text-primary-300 me-1"></i>Total de Compras</p>
-                                    <h4>0</h4>
+                                    <h4>{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
                                 </div>
                                 <div class="border p-2 br-8">
                                     <p class="d-inline-flex align-items-center mb-1"><i
                                             class="ti ti-circle-filled fs-8 text-primary me-1"></i>Total de Vendas</p>
-                                    <h4>0</h4>
+                                    <h4>0Kz</h4>
                                 </div>
                             </div>
                             <div id="sales-daychart"></div>
@@ -1195,7 +1069,7 @@
                     </div>
                 </div>
             </div>
-            -->
+             -->
             <!-- /Recent Transactions -->
 
         </div>
@@ -1419,4 +1293,10 @@
         </div>
 
     </div>
+@push('scripts')
+    <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/chartjs/chart.min.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/chartjs/chart-data.js') }}"></script>
+@endpush
 @endsection

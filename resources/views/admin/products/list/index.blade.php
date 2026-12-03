@@ -9,10 +9,15 @@
                     <h6>Listagem de produtos</h6>
                 </div>
             </div>
-            <ul class="table-top-head"> <div class="page-btn">
-                <a href="{{ route('products.create') }}" class="btn btn-primary"><i
-                        class="ti ti-circle-plus me-1"></i>Adicionar produtos</a>
-            </div>
+            <ul class="table-top-head">
+                <div class="page-btn">
+                    <a href="{{ route('products.create') }}" class="btn btn-primary"><i
+                            class="ti ti-circle-plus me-1"></i>Adicionar produtos</a>
+                </div>
+                <div class="page-btn import">
+                    <a href="{{ route('products.report') }}" class="btn btn-primary color"><i
+                            data-feather="download" class="me-2"></i>Gerar relatorio</a>
+                </div>
             </ul>
         </div>
         <div class="card">
@@ -22,27 +27,7 @@
                         <span class="btn-searchset"><i class="ti ti-search fs-14 feather-search"></i></span>
                     </div>
                 </div>
-                <div class="dropdown me-2">
-                    <a href="javascript:void(0);"
-                        class="dropdown-toggle btn btn-white btn-md d-inline-flex align-items-center"
-                        data-bs-toggle="dropdown">
-                        Categoria
-                    </a>
-                    <ul class="dropdown-menu  dropdown-menu-end p-3">
-                        <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Roupas</a>
-                        </li>
-                        <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Eletrodomesticos</a>
-                        </li>
-                        <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Alimentos</a>
-                        </li>
-                        <li>
-                            <a href="javascript:void(0);" class="dropdown-item rounded-1">Eletronicos</a>
-                        </li>
-                    </ul>
-                </div>
+
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -56,11 +41,12 @@
                                     </label>
                                 </th>
                                 <th>Produto</th>
-                                <th>Preco de compra</th>
-                                <th>Preco de venda</th>
+                                <th>Preço de compra</th>
+                                <th>Preço de venda</th>
                                 <th>Quantidade</th>
                                 <th>Data de validade</th>
-                                <th>Data de Endrada</th>
+                                <th>Data de Entrada</th>
+                                 <th>Fornecedor</th>
                                 <th class="no-sort"></th>
                             </tr>
                         </thead>
@@ -83,6 +69,7 @@
                                     <td>{{ $product->quantity }}</td>
                                     <td>{{ $product->expirationDate }}</td>
                                     <td>{{ $product->entryDate }}</td>
+                                    <td>{{ $product->supplier->name ?? 'N/A' }}</td>
                                     <td class="action-table-data">
                                         <div class="edit-delete-action">
                                             {{-- Metodo para mostrar fornecedores --}}

@@ -45,21 +45,35 @@
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Preco de compra</label>
+                                            <label class="form-label">Preço de venda</label>
                                             <input type="number" name="sellingPrice" class="form-control"
                                                 value="{{ old('sellingPrice') }}">
                                         </div>
                                     </div>
                                 </div>
-                                
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Preco de venda</label>
+                                            <label class="form-label">Preço de compra</label>
                                             <input type="number" name="purchasePrice" class="form-control"
                                                 value="{{ old('purchasePrice') }}">
                                         </div>
                                     </div>
+                                     <div class="col-sm-6 col-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Fornecedor</label>
+                                        <select name="supplier_id"
+                                            class="form-select">
+                                            <option value="">Selecione um fornecedor</option>
+                                            @foreach ($suppliers as $supplier)
+                                                <option value="{{ $supplier->id }}"
+                                                    {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
+                                                    {{ $supplier->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Quantidade</label>
@@ -67,29 +81,29 @@
                                                 value="{{ old('quantity') }}">
                                         </div>
                                     </div>
-                                     <div class="col-sm-6 col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Data de entrada</label>
-                                        <input type="date" name="entryDate" class="form-control"
-                                             value="{{ old('entryDate') }}">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Data de entrada</label>
+                                            <input type="date" name="entryDate" class="form-control"
+                                                value="{{ old('entryDate') }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Data de validade</label>
+                                            <input type="date" name="expirationDate" class="form-control"
+                                                value="{{ old('expirationDate') }}">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6 col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Data de validade</label>
-                                        <input type="date" name="expirationDate" class="form-control"
-                                            value="{{ old('expirationDate') }}">
-                                    </div>
+                                <div class="col-lg-12">
+                                    <button type="submit" class="btn btn-primary">
+                                        Adicionar Fornecedor
+                                    </button>
                                 </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <button type="submit" class="btn btn-primary">
-                                    Adicionar Fornecedor
-                                </button>
                             </div>
                         </div>
                     </div>
-                </div>
         </form>
     </div>
 @endsection

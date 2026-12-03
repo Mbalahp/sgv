@@ -15,4 +15,8 @@ class Suppliers extends Model
         'phone',
         'address'
     ];
+    public function products()
+    {
+        return $this->hasMany(Products::class, 'supplier_id');
+    }
 }
