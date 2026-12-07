@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Edit Customer')
+@section('title', 'Edit Clients')
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -24,14 +24,21 @@
                         </div>
                          <div class="col-sm-6 col-12">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Contacto do cliente</label>
-                                <input id="name" type="number" name="phone" class="form-control"
+                                <label for="phone" class="form-label">Contacto do cliente</label>
+                                <input id="phone" type="number" name="phone" class="form-control"
                                     value="{{ old('phone', $client->phone) }}" >
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                       
+                        <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="nif" class="form-label">NIF do cliente</label>
+                                <input id="nif" type="number" name="nif" class="form-control"
+                                    value="{{ old('nif', $client->nif) }}" >
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="card-footer d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary">Salvar alterações</button>

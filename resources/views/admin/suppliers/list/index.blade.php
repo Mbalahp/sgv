@@ -38,7 +38,6 @@
                                 <th class="no-sort">
                                     <label class="checkboxs">
                                         <input type="checkbox" id="select-all">
-                                        <span class="checkmarks"></span>
                                     </label>
                                 </th>
                                 <th>Nome do Fornecedor</th>
@@ -55,7 +54,6 @@
                                     <td>
                                         <label class="checkboxs">
                                             <input type="checkbox" value="{{ $item->id }}">
-                                            <span class="checkmarks"></span>
                                         </label>
                                     </td>
                                     <td>

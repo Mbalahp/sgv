@@ -54,28 +54,6 @@
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Preço de compra</label>
-                                            <input type="number" name="purchasePrice" class="form-control"
-                                                value="{{ old('purchasePrice') }}">
-                                        </div>
-                                    </div>
-                                     <div class="col-sm-6 col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Fornecedor</label>
-                                        <select name="supplier_id"
-                                            class="form-select">
-                                            <option value="">Selecione um fornecedor</option>
-                                            @foreach ($suppliers as $supplier)
-                                                <option value="{{ $supplier->id }}"
-                                                    {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
-                                                    {{ $supplier->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                    <div class="col-sm-6 col-12">
-                                        <div class="mb-3">
                                             <label class="form-label">Quantidade</label>
                                             <input type="number" name="quantity" class="form-control"
                                                 value="{{ old('quantity') }}">
@@ -83,9 +61,64 @@
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
+                                            <label class="form-label">Preço de compra</label>
+                                            <input type="number" name="purchasePrice" class="form-control"
+                                                value="{{ old('purchasePrice') }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Categoria</label>
+                                            <select id="categories_id" name="categories_id" class="form-select">
+                                                <option value="">Selecione uma categoria</option>
+                                                @foreach ($categories as $category)
+                                                    <option value="{{ $category->id }}"
+                                                        {{ old('categories_id') == $category->id ? 'selected' : '' }}>
+                                                        {{ $category->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select> 
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Subcategoria</label>
+                                            <select id="subcategory_id" name="subcategory_id" class="form-select">
+                                                <option value="">Selecione uma categoria primeiro</option>
+                                                @foreach ($subcategories as $subcategory)
+                                                    <option value="{{ $subcategory->id }}"
+                                                        data-category-id="{{ $subcategory->category_id }}"
+                                                        {{ old('subcategory_id') == $subcategory->id ? 'selected' : '' }}>
+                                                        {{ $subcategory->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>  
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
                                             <label class="form-label">Data de entrada</label>
                                             <input type="date" name="entryDate" class="form-control"
                                                 value="{{ old('entryDate') }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Fornecedor</label>
+                                            <select name="supplier_id" class="form-select">
+                                                <option value="">Selecione um fornecedor</option>
+                                                @foreach ($suppliers as $supplier)
+                                                    <option value="{{ $supplier->id }}"
+                                                        {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
+                                                        {{ $supplier->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">
@@ -96,14 +129,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-12">
-                                    <button type="submit" class="btn btn-primary">
-                                        Adicionar Fornecedor
-                                    </button>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            Adicionar produto
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
         </form>
     </div>
 @endsection

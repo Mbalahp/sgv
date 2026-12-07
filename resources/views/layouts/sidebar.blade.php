@@ -17,7 +17,7 @@
 			<div class="modern-profile p-3 pb-0">
 				<div class="text-center rounded bg-light p-3 mb-4 user-profile">
 					<div class="avatar avatar-lg online mb-3">
-						<img src="{{asset('build/assets/img/customer/custo')}}mer15.jpg" alt="Img" class="img-fluid rounded-circle">
+						<img src="{{ asset('build/assets/img/customer/customer15.jpg') }}" alt="Img" class="img-fluid rounded-circle">
 					</div>
 					<h6 class="fs-14 fw-bold mb-1">Adrian Herman</h6>
 					<p class="fs-12 mb-0">System Admin</p>
@@ -149,12 +149,12 @@
 							<h6 class="submenu-hdr"></h6>
 							<ul>
 								<li><a href="{{route('products.index')}}"><i class="ti ti-box fs-16 me-2"></i><span>Produtos</span></a></li>
-							
+						    	<li><a href="{{route('categories.index')}}"><i class="ti ti-list-details fs-16 me-2"></i><span>Categoria</span></a></li>
+								<li><a href="{{ route('subcategories.index') }}"><i class="ti ti-carousel-vertical fs-16 me-2"></i><span>Subcategorias</span></a></li>
 								<!--
 								<li><a href="expired-products.html"><i class="ti ti-progress-alert fs-16 me-2"></i><span>Expired Products</span></a></li>
 								<li><a href="low-stocks.html"><i class="ti ti-trending-up-2 fs-16 me-2"></i><span>Low Stocks</span></a></li>
 								<li><a href="category-list.html"><i class="ti ti-list-details fs-16 me-2"></i><span>Category</span></a></li>
-								<li><a href="sub-categories.html"><i class="ti ti-carousel-vertical fs-16 me-2"></i><span>Sub Category</span></a></li>
 								<li><a href="brand-list.html"><i class="ti ti-triangles fs-16 me-2"></i><span>Brands</span></a></li>
 								<li><a href="units.html"><i class="ti ti-brand-unity fs-16 me-2"></i><span>Units</span></a></li>
 								<li><a href="varriant-attributes.html"><i class="ti ti-checklist fs-16 me-2"></i><span>Variant Attributes</span></a></li>
@@ -252,11 +252,9 @@
 						<li class="submenu-open">
 							<h6 class="submenu-hdr"></h6>
 							<ul>
-										<li><a href=" {{ route('suppliers.index') }}"><i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
-										<li><a href="{{ route('clients.index') }}"><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
-										<!--
-								
-								
+								<li><a href=" {{ route('suppliers.index') }}"><i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
+								<li><a href="{{ route('clients.index') }}"><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
+								<!--
 								<li><a href="billers.html"><i class="ti ti-user-up fs-16 me-2"></i><span>Billers</span></a></li>
 								<li><a href="store-list.html"><i class="ti ti-home-bolt fs-16 me-2"></i><span>Stores</span></a></li>
 								<li><a href="warehouse.html"><i class="ti ti-archive fs-16 me-2"></i><span>Warehouses</span></a>

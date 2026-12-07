@@ -210,6 +210,47 @@
 
     @stack('scripts')
 
+    <script>
+        (function () {
+            const categorySelect = document.getElementById('categories_id');
+            const subcategorySelect = document.getElementById('subcategory_id');
+
+            if (!categorySelect || !subcategorySelect) {
+                return;
+            }
+
+            const subcategoryOptions = Array.from(
+                subcategorySelect.querySelectorAll('option[data-category-id]')
+            );
+
+            function updateSubcategories(preserveSelection) {
+                const categoryId = categorySelect.value;
+                const selectedSubcategoryId = preserveSelection ? subcategorySelect.value : '';
+                const matchingSubcategories = subcategoryOptions.filter(
+                    (option) => option.dataset.categoryId === categoryId
+                );
+
+                subcategorySelect.replaceChildren(new Option(
+                    categoryId ? 'Selecione uma subcategoria' : 'Selecione uma categoria primeiro',
+                    ''
+                ));
+
+                matchingSubcategories.forEach((option) => {
+                    subcategorySelect.add(option.cloneNode(true));
+                });
+
+                subcategorySelect.disabled = categoryId === '';
+
+                if (matchingSubcategories.some((option) => option.value === selectedSubcategoryId)) {
+                    subcategorySelect.value = selectedSubcategoryId;
+                }
+            }
+
+            categorySelect.addEventListener('change', () => updateSubcategories(false));
+            updateSubcategories(true);
+        })();
+    </script>
+
     <!-- Pesquisa nas tabelas -->
   <script>
     (function() {

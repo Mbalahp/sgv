@@ -33,11 +33,11 @@
                                     <th class="no-sort">
                                         <label class="checkboxs">
                                             <input type="checkbox" id="select-all">
-                                            <span class="checkmarks"></span>
                                         </label>
                                     </th>
                                     <th>Nome do cliente</th>
                                     <th>Contacto</th>
+                                      <th>NIF</th>
                                     <th class="no-sort"></th>
                                 </tr>
                             </thead>
@@ -48,7 +48,6 @@
                                         <td>
                                             <label class="checkboxs">
                                                 <input type="checkbox" value="{{ $item->id }}">
-                                                <span class="checkmarks"></span>
                                             </label>
                                         </td>
                                         <td>
@@ -57,6 +56,7 @@
                                             </div>
                                         </td>
                                         <td>{{ $item->phone }}</td>
+                                         <td>{{ $item->nif }}</td>
                                         <td class="action-table-data">
                                             <div class="edit-delete-action">
                                                 {{-- Metodo para mostrar cliente --}}

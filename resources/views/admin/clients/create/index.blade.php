@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Add Customer')
+@section('title', 'Add Clients')
 
 
 
@@ -38,7 +38,7 @@
                                                 value="{{ old('name') }}">
                                         </div>
                                     </div>
-                                     <div class="col-sm-6 col-12">
+                                    <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Contactos do cliente</label>
                                             <input type="number" name="phone" class="form-control"
@@ -47,8 +47,14 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                   
-                                   
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">NIF do cliente</label>
+                                            <input type="number" name="nif" class="form-control"
+                                                value="{{ old('nif') }}">
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="col-lg-12">
                                     <button type="submit" class="btn btn-primary">
                                         Adicionar cliente
@@ -63,4 +69,3 @@
     </div>
 
 @endsection
-

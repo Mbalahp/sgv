@@ -2,38 +2,40 @@
 @section('title', 'Edit Category')
 
 @section('content')
-    <div class="content">
+   <div class="content">
         <div class="page-header">
-            <div class="add-item d-flex">
-                <div class="page-title">
-                    <h4 class="fw-bold">Edit Category</h4>
-                </div>
+            <div class="page-title">
+                <h4 class="fw-bold">Editar informações da Categoria</h4>
+                <h6>Atualize os dados de {{ $category->name }}</h6>
             </div>
         </div>
-        <form action="{{ url('categories/' . ($category->id ?? 1)) }}" method="POST" class="add-product-form">
+
+        <form action="{{ route('categories.update', $category) }}" method="POST" class="add-product-form">
             @csrf
             @method('PUT')
             <div class="card">
                 <div class="card-body">
-                    <div class="mb-3">
-                        <label class="form-label">Category<span class="text-danger ms-1">*</span></label>
-                        <input type="text" class="form-control" name="category" value="{{ old('category', $category->category ?? '') }}">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Category Slug<span class="text-danger ms-1">*</span></label>
-                        <input type="text" class="form-control" name="category_slug" value="{{ old('category_slug', $category->category_slug ?? '') }}">
-                    </div>
-                    <div class="mb-0">
-                        <div class="status-toggle modal-status d-flex justify-content-between align-items-center">
-                            <span class="status-label">Status<span class="text-danger ms-1">*</span></span>
-                            <input type="checkbox" id="user3" class="check" checked="">
-                            <label for="user3" class="checktoggle"></label>
+                    <div class="row">
+                        <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nome da categoria</label>
+                                <input id="name" type="text" name="name" class="form-control"
+                                    value="{{ old('name', $category->name) }}" >
+                            </div>
+                        </div>
+                         <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Descrição da categoria</label>
+                                <input id="description" type="text" name="description" class="form-control"
+                                    value="{{ old('description', $category->description) }}" >
+                            </div>
                         </div>
                     </div>
+                    <div class="row">
+                    </div>
                 </div>
-                <div class="card-footer d-flex justify-content-end gap-2">
-                    <a href="{{ url('categories') }}" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Salvar</button>
+                <div class="card-footer d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
                 </div>
             </div>
         </form>

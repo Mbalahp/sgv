@@ -1,528 +1,1302 @@
 @extends('layouts.main')
-@section('title', 'Overview Dashboard')
-
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('build/assets/css/dataTables.bootstrap5.min.css') }}">
-@endpush
-
+@section('title', 'index')
 @section('content')
     <div class="content">
-        <div class="d-lg-flex align-items-center justify-content-between mb-4">
-            <div>
-                <h2 class="mb-1">Welcome, Admin</h3>
-                <p>You have <span class="text-primary fw-bold">200+</span> Orders, Today</p>
-            </div>
-            <ul class="table-top-head">
-                <li>
-                    <div class="input-icon-start position-relative">
-                        <span class="input-icon-addon fs-16 text-gray-9">
-                            <i class="ti ti-calendar"></i>
-                        </span>
-                        <input type="text" class="form-control date-range bookingrange" placeholder="Search Product">
-                    </div>
-                </li>
-                <li>
-                    <a data-bs-toggle="tooltip" data-bs-placement="top" id="collapse-header" aria-label="Collapse" data-bs-original-title="Collapse" class=""><i data-feather="chevron-up" class="feather-16"></i></a>
-                </li>
-            </ul>
-        </div>
-        <!-- Welcome Wrap -->
-    <div class="welcome-wrap mb-4">
-        <div class=" d-flex align-items-center justify-content-between flex-wrap">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-2">
             <div class="mb-3">
-                <h2 class="mb-1 text-white">Welcome Back, Adrian</h2>
-                <p class="text-light">14 New Companies Subscribed Today !!!</p>
+                <h1 class="mb-1">Admin</h1>
             </div>
-            <div class="d-flex align-items-center flex-wrap mb-1">
-                <a href="{{ url('companies') }}" class="btn btn-dark btn-md me-2 mb-2">Companies</a>
-                <a href="{{ url('packages') }}" class="btn btn-light btn-md mb-2">All Packages</a>
+            <div class="input-icon-start position-relative mb-3">
+                <span class="input-icon-addon fs-16 text-gray-9">
+                    <i class="ti ti-calendar"></i>
+                </span>
+                <input type="text" class="form-control date-range bookingrange" placeholder="Pesquisar produto">
             </div>
         </div>
-        <div class="welcome-bg">
-            <img src="{{ asset('build/assets/img/bg/welcome-bg-02.svg') }}" alt="img" class="welcome-bg-01">
-            <img src="{{ asset('build/assets/img/bg/welcome-bg-01.svg') }}" alt="img" class="welcome-bg-03">
-        </div>
-    </div>
-    <!-- /Welcome Wrap -->
-
-    <div class="row">
-
-        <!-- Total Companies -->
-        <div class="col-xl-3 col-sm-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <span class="avatar avatar-md bg-dark mb-3">
-                            <i class="ti ti-building fs-16"></i>
+        <div class="row">
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-primary sale-widget flex-fill">
+                    <div class="card-body d-flex align-items-center">
+                        <span class="sale-icon bg-white text-primary">
+                            <i class="ti ti-file-text fs-24"></i>
                         </span>
-                        <span class="badge bg-success fw-normal mb-3">
-                            +19.01%
-                        </span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h2 class="mb-1">5468</h2>
-                            <p class="fs-13">Total Companies</p>
+                        <div class="ms-2">
+                            <p class="text-white mb-1">Total de Vendas</p>
+                            <div class="d-inline-flex align-items-center flex-wrap gap-2">
+                                <h4 class="text-white">0Kz</h4>
+                                <span class="badge badge-soft-primary"><i class="ti ti-arrow-up me-1"></i>0%</span>
+                            </div>
                         </div>
-                        <div class="company-bar1">5,10,7,5,10,7,5</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-secondary sale-widget flex-fill">
+                    <div class="card-body d-flex align-items-center">
+                        <span class="sale-icon bg-white text-secondary">
+                            <i class="ti ti-package fs-24"></i>
+                        </span>
+                        <div class="ms-2">
+                            <p class="text-white mb-1">Valor em Stock</p>
+                            <div class="d-inline-flex align-items-center flex-wrap gap-2">
+                                <h4 class="text-white">{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
+                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>{{ $totalQuantity ?? 0 }} un.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-teal sale-widget flex-fill">
+                    <div class="card-body d-flex align-items-center">
+                        <span class="sale-icon bg-white text-teal">
+                            <i class="ti ti-gift fs-24"></i>
+                        </span>
+                        <div class="ms-2">
+                            <p class="text-white mb-1">Total de Compras</p>
+                            <div class="d-inline-flex align-items-center flex-wrap gap-2">
+                                <h4 class="text-white">{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
+                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>{{ $productsCount ?? 0 }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-info sale-widget flex-fill">
+                    <div class="card-body d-flex align-items-center">
+                        <span class="sale-icon bg-white text-info">
+                            <i class="ti ti-stack-2 fs-24"></i>
+                        </span>
+                        <div class="ms-2">
+                            <p class="text-white mb-1">Itens com stock crítico</p>
+                            <div class="d-inline-flex align-items-center flex-wrap gap-2">
+                                <h4 class="text-white">{{ $lowStockCount ?? 0 }}</h4>
+                                <span class="badge badge-soft-success"><i class="ti ti-arrow-up me-1"></i>0%</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- /Total Companies -->
 
-        <!-- Active Companies -->
-        <div class="col-xl-3 col-sm-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <span class="avatar avatar-md bg-dark mb-3">
-                            <i class="ti ti-carousel-vertical fs-16"></i>
-                        </span>
-                        <span class="badge bg-danger fw-normal mb-3">
-                            -12%
-                        </span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h2 class="mb-1">4598</h2>
-                            <p class="fs-13">Active Companies</p>
+
+        <div class="row">
+
+            <!-- Profit -->
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card revenue-widget flex-fill">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="mb-1">0Kz</h4>
+                                <p>Lucro</p>
+                            </div>
+                            <span class="revenue-icon bg-cyan-transparent text-cyan">
+                                <i class="fa-solid fa-layer-group fs-16"></i>
+                            </span>
                         </div>
-                        <div class="company-bar2">5,3,7,6,3,10,5</div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <p class="mb-0"><span class="fs-13 fw-bold text-success">0%</span> face ao mês anterior</p>
+                            <a href="profit-and-loss.html" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- /Active Companies -->
+            <!-- /Profit -->
 
-        <!-- Total Subscribers -->
-        <div class="col-xl-3 col-sm-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <span class="avatar avatar-md bg-dark mb-3">
-                            <i class="ti ti-chalkboard-off fs-16"></i>
-                        </span>
-                        <span class="badge bg-success fw-normal mb-3">
-                            +6%
-                        </span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h2 class="mb-1">3698</h2>
-                            <p class="fs-13">Total Subscribers</p>
+            <!-- Low Stock -->
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card revenue-widget flex-fill">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="mb-1">{{ $lowStockCount ?? 0 }}</h4>
+                                <p>Stock Baixo</p>
+                            </div>
+                            <span class="revenue-icon bg-teal-transparent text-teal">
+                                <i class="ti ti-alert-triangle fs-16"></i>
+                            </span>
                         </div>
-                        <div class="company-bar3">8,10,10,8,8,10,8</div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <p class="mb-0"><span class="fs-13 fw-bold text-danger">{{ $lowStockCount ?? 0 }}</span> artigos críticos</p>
+                            <a href="{{ route('products.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- /Total Subscribers -->
+            <!-- /Low Stock -->
 
-        <!-- Total Earnings -->
-        <div class="col-xl-3 col-sm-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <span class="avatar avatar-md bg-dark mb-3">
-                            <i class="ti ti-businessplan fs-16"></i>
-                        </span>
-                        <span class="badge bg-danger fw-normal mb-3">
-                            -16%
-                        </span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h2 class="mb-1">$89,878,58</h2>
-                            <p class="fs-13">Total Earnings</p>
+            <!-- Suppliers -->
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card revenue-widget flex-fill">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="mb-1">{{ $suppliersCount ?? 0 }}</h4>
+                                <p>Fornecedores</p>
+                            </div>
+                            <span class="revenue-icon bg-orange-transparent text-orange">
+                                <i class="ti ti-truck fs-16"></i>
+                            </span>
                         </div>
-                        <div class="company-bar4">5,10,7,5,10,7,5</div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <p class="mb-0"><span class="fs-13 fw-bold text-success">{{ $suppliersCount ?? 0 }}</span> registados</p>
+                            <a href="{{ route('suppliers.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                        </div>
                     </div>
                 </div>
             </div>
+            <!-- /Suppliers -->
+
+            <!-- Expiring Soon -->
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card revenue-widget flex-fill">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                            <div>
+                                <h4 class="mb-1">{{ $expiringSoonCount ?? 0 }}</h4>
+                                <p>Próx. da Validade</p>
+                            </div>
+                            <span class="revenue-icon bg-indigo-transparent text-indigo">
+                                <i class="ti ti-clock-hour-4 fs-16"></i>
+                            </span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <p class="mb-0"><span class="fs-13 fw-bold text-warning">{{ $expiringSoonCount ?? 0 }}</span> a expirar</p>
+                            <a href="{{ route('products.index') }}" class="text-decoration-underline fs-13 fw-medium">Ver Tudo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /Expiring Soon -->
+
         </div>
-        <!-- /Total Earnings -->
 
-    </div>
+        <div class="row">
 
-    <div class="row">
+            <!-- Sales & Purchase -->
+          
+            <!-- /Sales & Purchase -->
 
-        <!-- Companies -->
-        <div class="col-xxl-3 col-lg-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Companies</h5>
-                    <div class="dropdown mb-2">
-                        <a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                            <i class="ti ti-calendar me-1"></i>This Week
-                        </a>
-                        <ul class="dropdown-menu  dropdown-menu-end p-3">
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Month</a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Week</a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">Today</a>
-                            </li>
+            <!-- Top Selling Products -->
+                 <!--
+            <div class="col-xxl-4 col-xl-5 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-info fs-16 me-2"><i class="ti ti-info-circle"></i></span>
+                            <h5 class="card-title mb-0">Informação Geral</h5>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="info-item border bg-light p-3 text-center">
+                                    <div class="mb-2 text-info fs-24">
+                                        <i class="ti ti-user-check"></i>
+                                    </div>
+                                    <p class="mb-1">Fornecedores</p>
+                                    <h5>0</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-item border bg-light p-3 text-center">
+                                    <div class="mb-2 text-orange fs-24">
+                                        <i class="ti ti-users"></i>
+                                    </div>
+                                    <p class="mb-1">Cliente</p>
+                                    <h5>0</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-item border bg-light p-3 text-center">
+                                    <div class="mb-2 text-teal fs-24">
+                                        <i class="ti ti-shopping-cart"></i>
+                                    </div>
+                                    <p class="mb-1">Encomendas</p>
+                                    <h5>0</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer pb-sm-0">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                            <h5>Visão Geral dos Clientes</h5>
+                            <div class="dropdown dropdown-wraper">
+                                <a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="ti ti-calendar me-1"></i>Hoje
+                                </a>
+                                <ul class="dropdown-menu p-3">
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Hoje</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Semanal</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Mensal</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-sm-5">
+                                <div id="customer-chart"></div>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="row gx-0">
+                                    <div class="col-sm-6">
+                                        <div class="text-center border-end">
+                                            <h2 class="mb-1">0</h2>
+                                            <p class="text-orange mb-2">Novos</p>
+                                            <span class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="text-center">
+                                            <h2 class="mb-1">0</h2>
+                                            <p class="text-teal mb-2">Recorrentes</p>
+                                            <span class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                    class="ti ti-arrow-up-left me-1"></i>0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+-->
+            <!-- Top Selling Products -->
+            <div class="col-xxl-4 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-pink fs-16 me-2"><i class="ti ti-box"></i></span>
+                            <h5 class="card-title mb-0">Produtos próximos da validade</h5>
+                        </div>
+                    </div>
+                    <div class="card-body sell-product">
+                        @forelse(($expiringSoonProducts ?? collect())->take(5) as $product)
+                            <div class="d-flex align-items-center justify-content-between {{ !$loop->last ? 'border-bottom pb-3 mb-3' : '' }}">
+                                <div class="d-flex align-items-center">
+                                    <a href="{{ route('products.show', $product) }}" class="avatar avatar-lg">
+                                    </a>
+                                    <div class="ms-2">
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+                                        </h6>
+                                        <div class="d-flex align-items-center item-list">
+                                            <p class="mb-0">{{ number_format($product->sellingPrice ?? 0, 2, ',', '.') }}Kz</p>
+                                            <p class="mb-0">Val: {{ \Carbon\Carbon::parse($product->expirationDate)->format('d/m/Y') }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="badge bg-outline-warning badge-xs d-inline-flex align-items-center">
+                                    <i class="ti ti-clock me-1"></i>{{ $product->quantity }} un.
+                                </span>
+                            </div>
+                        @empty
+                            <p class="text-muted mb-0">Nenhum produto próximo da validade.</p>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+            <!-- /Top Selling Products -->
+
+            <!-- Low Stock Products -->
+            <div class="col-xxl-4 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-danger fs-16 me-2"><i class="ti ti-alert-triangle"></i></span>
+                            <h5 class="card-title mb-0">Produtos com Stock Baixo</h5>
+                        </div>
+                        <a href="{{ route('products.index') }}" class="fs-13 fw-medium text-decoration-underline">Ver Tudo</a>
+                    </div>
+                    <div class="card-body">
+                        @forelse(($lowStockProducts ?? collect())->take(5) as $product)
+                            <div class="d-flex align-items-center justify-content-between {{ !$loop->last ? 'mb-4' : 'mb-0' }}">
+                                <div class="d-flex align-items-center">
+                                    <a href="{{ route('products.show', $product) }}" class="avatar avatar-lg">
+                                    </a>
+                                    <div class="ms-2">
+                                        <h6 class="fw-bold mb-1">
+                                            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+                                        </h6>
+                                        <p class="fs-13">Compra: {{ number_format($product->purchasePrice ?? 0, 2, ',', '.') }}Kz</p>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <p class="fs-13 mb-1">Em stock</p>
+                                    <h6 class="text-orange fw-medium">{{ $product->quantity }}</h6>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-muted mb-0">Nenhum produto com stock baixo.</p>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+            <!-- /Low Stock Products -->
+
+            <!-- Recent Sales -->
+            <!--
+            <div class="col-xxl-4 col-md-12 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-pink fs-16 me-2"><i class="ti ti-box"></i></span>
+                            <h5 class="card-title mb-0">Vendas Recentes</h5>
+                        </div>
+                        <div class="dropdown">
+                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-calendar me-1"></i>Semanal
+                            </a>
+                            <ul class="dropdown-menu p-3">
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Hoje</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Semanal</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Mensal</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Apple Watch Series 9</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p>Electrónica</p>
+                                        <p class="text-gray-9">0Kz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fs-13 mb-1">Hoje</p>
+                                <span class="badge bg-purple badge-xs d-inline-flex align-items-center"><i
+                                        class="ti ti-circle-filled fs-5 me-1"></i>Em processamento</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Pulseira de Ouro</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p>Moda</p>
+                                        <p class="text-gray-9">0Kz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fs-13 mb-1">Hoje</p>
+                                <span class="badge badge-danger badge-xs d-inline-flex align-items-center"><i
+                                        class="ti ti-circle-filled fs-5 me-1"></i>Cancelada</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Edredão de Penas Parachute</a>
+                                    </h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p>Saúde</p>
+                                        <p class="text-gray-9">0Kz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fs-13 mb-1">15 Jan 2026</p>
+                                <span class="badge badge-cyan badge-xs d-inline-flex align-items-center"><i
+                                        class="ti ti-circle-filled fs-5 me-1"></i>Em espera</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">YETI Rambler Tumbler</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p>Desporto</p>
+                                        <p class="text-gray-9">0Kz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fs-13 mb-1">12 Jan 2026</p>
+                                <span class="badge bg-purple badge-xs d-inline-flex align-items-center"><i
+                                        class="ti ti-circle-filled fs-5 me-1"></i>Em processamento</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mb-0">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fw-bold mb-1"><a href="javascript:void(0);">Osmo Genius Starter Kit</a>
+                                    </h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p>Estilo de Vida</p>
+                                        <p class="text-gray-9">0Kz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fs-13 mb-1">11 Jan 2026</p>
+                                <span class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                        class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            -->
+            <!-- /Recent Sales -->
+
+        </div>
+
+        <div class="row">
+              <div class="col-xxl-4 col-md-12 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-primary fs-16 me-2"><i class="ti ti-shopping-cart"></i></span>
+                            <h5 class="card-title mb-0">Vendas e Compras</h5>
+                        </div>
+                        <ul class="nav btn-group custom-btn-group">
+                            <a class="btn btn-outline-light" href="javascript:void(0);">1D</a>
+                            <a class="btn btn-outline-light" href="javascript:void(0);">1S</a>
+                            <a class="btn btn-outline-light" href="javascript:void(0);">1M</a>
+                            <a class="btn btn-outline-light" href="javascript:void(0);">3M</a>
+                            <a class="btn btn-outline-light" href="javascript:void(0);">6M</a>
+                            <a class="btn btn-outline-light active" href="javascript:void(0);">1A</a>
                         </ul>
                     </div>
-                </div>
-                <div class="card-body">
-                    <div id="company-chart"></div>
-                    <p class="f-13 d-inline-flex align-items-center"><span class="badge badge-success me-1">+6%</span> 5 Companies  from last month</p>
+                    <div class="card-body pb-0">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="border p-2 br-8">
+                                    <p class="d-inline-flex align-items-center mb-1"><i
+                                            class="ti ti-circle-filled fs-8 text-primary-300 me-1"></i>Total de Compras</p>
+                                    <h4>{{ number_format($stockValue ?? 0, 2, ',', '.') }}Kz</h4>
+                                </div>
+                                <div class="border p-2 br-8">
+                                    <p class="d-inline-flex align-items-center mb-1"><i
+                                            class="ti ti-circle-filled fs-8 text-primary me-1"></i>Total de Vendas</p>
+                                    <h4>0Kz</h4>
+                                </div>
+                            </div>
+                            <div id="sales-daychart"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- /Companies -->
 
-        <!-- Revenue -->
-        <div class="col-lg-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Revenue</h5>
-                    <div class="dropdown mb-2">
-                        <a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                            <i class="ti ti-calendar me-1"></i>2026
-                        </a>
-                        <ul class="dropdown-menu  dropdown-menu-end p-3">
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a>
+            <!-- Sales Statics -->
+             <!-- 
+            <div class="col-xl-6 col-sm-12 col-12 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-danger fs-16 me-2"><i class="ti ti-alert-triangle"></i></span>
+                            <h5 class="card-title mb-0">Estatísticas de Vendas</h5>
+                        </div>
+                        <div class="dropdown">
+                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-calendar me-1"></i>2026
+                            </a>
+                            <ul class="dropdown-menu p-3">
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">2026</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">2022</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">2021</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body pb-0">
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <div class="border p-2 br-8">
+                                <h5 class="d-inline-flex align-items-center text-teal">0Kz<span
+                                        class="badge badge-success badge-xs d-inline-flex align-items-center ms-2"><i
+                                            class="ti ti-arrow-up-left me-1"></i>0%</span></h5>
+                                <p>Receita</p>
+                            </div>
+                            <div class="border p-2 br-8">
+                                <h5 class="d-inline-flex align-items-center text-orange">0Kz<span
+                                        class="badge badge-danger badge-xs d-inline-flex align-items-center ms-2"><i
+                                            class="ti ti-arrow-down-right me-1"></i>0%</span></h5>
+                                <p>Despesa</p>
+                            </div>
+                        </div>
+                        <div id="sales-statistics"></div>
+                    </div>
+                </div>
+            </div>
+             -->
+            <!-- /Sales Statics -->
+
+            <!-- Recent Transactions -->
+             <!--
+            <div class="col-xl-6 col-sm-12 col-12 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-orange fs-16 me-2"><i class="ti ti-flag"></i></span>
+                            <h5 class="card-title mb-0">Transacções Recentes</h5>
+                        </div>
+                        <a href="online-orders.html" class="fs-13 fw-medium text-decoration-underline">Ver Tudo</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="nav nav-tabs nav-justified transaction-tab">
+                            <li class="nav-item"><a class="nav-link active" href="#sale"
+                                    data-bs-toggle="tab">Venda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#purchase-transaction"
+                                    data-bs-toggle="tab">Compra</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#quotation" data-bs-toggle="tab">Cotação</a>
                             </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">2026</a>
+                            <li class="nav-item"><a class="nav-link" href="#expenses" data-bs-toggle="tab">Despesas</a>
                             </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a>
+                            <li class="nav-item"><a class="nav-link" href="#invoices" data-bs-toggle="tab">Facturas</a>
                             </li>
                         </ul>
-                    </div>
-                </div>
-                <div class="card-body pb-0">
-                    <div class="d-flex align-items-center justify-content-between flex-wrap">
-                        <div class="mb-1">
-                            <h5 class="mb-1">$45787</h5>
-                            <p><span class="text-success fw-bold">+40%</span> increased from last year</p>
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="sale">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless custom-table">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Data</th>
+                                                <th>Cliente</th>
+                                                <th>Estado</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>24 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6><a href="javascript:void(0);" class="fw-bold">Andrea
+                                                                    Willer</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="fs-16 fw-bold text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>23 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6><a href="javascript:void(0);" class="fw-bold">Timothy
+                                                                    Sandsr</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="fs-16 fw-bold text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>22 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6><a href="javascript:void(0);" class="fw-bold">Bonnie
+                                                                    Rodrigues</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-pink badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Rascunho</span></td>
+                                                <td class="fs-16 fw-bold text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6><a href="javascript:void(0);" class="fw-bold">Randy
+                                                                    McCree</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="fs-16 fw-bold text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6><a href="javascript:void(0);" class="fw-bold">Dennis
+                                                                    Anderson</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="fs-16 fw-bold text-gray-9">0Kz</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="purchase-transaction">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless custom-table">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Data</th>
+                                                <th>Fornecedor</th>
+                                                <th>Estado</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>24 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Electro Mart</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>23 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Quantum Gadgets</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>22 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Prime Bazaar</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-cyan badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Pendente</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Alpha Mobiles</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Aesthetic Bags</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>28 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">Sigma Chairs</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>26 Mai 2026</td>
+                                                <td>
+                                                    <a href="javascript:void(0);" class="fw-semibold">A-Z Store s</a>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Concluída</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="quotation">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless custom-table">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Data</th>
+                                                <th>Cliente</th>
+                                                <th>Estado</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>24 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-medium"><a href="javascript:void(0);">Andrea
+                                                                    Willer</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Enviada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>23 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-medium"><a href="javascript:void(0);">Timothy
+                                                                    Sandsr</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-warning badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Encomendada</span>
+                                                </td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>22 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-medium"><a href="javascript:void(0);">Bonnie
+                                                                    Rodrigues</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-cyan badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Pendente</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-medium"><a href="javascript:void(0);">Randy
+                                                                    McCree</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-warning badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Encomendada</span>
+                                                </td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-medium"><a href="javascript:void(0);">Dennis
+                                                                    Anderson</a></h6>
+                                                            <span class="fs-13 text-orange">#114589</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Enviada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="expenses">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless custom-table">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Data</th>
+                                                <th>Despesas</th>
+                                                <th>Estado</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>24 Mai 2026</td>
+                                                <td>
+                                                    <h6 class="fw-medium"><a href="javascript:void(0);">Pagamento de
+                                                            Electricidade</a></h6>
+                                                    <span class="fs-13 text-orange">#EX849</span>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Aprovada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>23 Mai 2026</td>
+                                                <td>
+                                                    <h6 class="fw-medium"><a href="javascript:void(0);">Pagamento de
+                                                            Electricidade</a></h6>
+                                                    <span class="fs-13 text-orange">#EX849</span>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Aprovada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>22 Mai 2026</td>
+                                                <td>
+                                                    <h6 class="fw-medium"><a href="javascript:void(0);">Compra de Material
+                                                            de Escritório</a></h6>
+                                                    <span class="fs-13 text-orange">#EX848</span>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Aprovada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <h6 class="fw-medium"><a href="javascript:void(0);">Reparação de Ar
+                                                            Condicionado</a></h6>
+                                                    <span class="fs-13 text-orange">#EX847</span>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-cyan badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Pendente</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>21 Mai 2026</td>
+                                                <td>
+                                                    <h6 class="fw-medium"><a href="javascript:void(0);">Reunião com
+                                                            Cliente</a></h6>
+                                                    <span class="fs-13 text-orange">#EX846</span>
+                                                </td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Aprovada</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="invoices">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless custom-table">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Cliente</th>
+                                                <th>Vencimento</th>
+                                                <th>Estado</th>
+                                                <th>Valor</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-bold"><a href="javascript:void(0);">Andrea
+                                                                    Willer</a></h6>
+                                                            <span class="fs-13 text-orange">#INV005</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>24 Mai 2026</td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Paga</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-bold"><a href="javascript:void(0);">Timothy
+                                                                    Sandsr</a></h6>
+                                                            <span class="fs-13 text-orange">#INV004</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>23 Mai 2026</td>
+                                                <td><span
+                                                        class="badge badge-warning badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Em atraso</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-bold"><a href="javascript:void(0);">Bonnie
+                                                                    Rodrigues</a></h6>
+                                                            <span class="fs-13 text-orange">#INV003</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>22 Mai 2026</td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Paga</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-bold"><a href="javascript:void(0);">Randy
+                                                                    McCree</a></h6>
+                                                            <span class="fs-13 text-orange">#INV002</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>21 Mai 2026</td>
+                                                <td><span
+                                                        class="badge badge-danger badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Por pagar</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center file-name-icon">
+                                                        <a href="javascript:void(0);" class="avatar avatar-md">                                                       class="img-fluid" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fw-bold"><a href="javascript:void(0);">Dennis
+                                                                    Anderson</a></h6>
+                                                            <span class="fs-13 text-orange">#INV001</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>21 Mai 2026</td>
+                                                <td><span
+                                                        class="badge badge-success badge-xs d-inline-flex align-items-center"><i
+                                                            class="ti ti-circle-filled fs-5 me-1"></i>Paga</span></td>
+                                                <td class="text-gray-9">0Kz</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
-                        <p class="fs-13 text-gray-9 d-flex align-items-center mb-1"><i class="ti ti-circle-filled me-1 fs-6 text-primary"></i>Revenue</p>
                     </div>
-                    <div id="revenue-income"></div>
                 </div>
             </div>
-        </div>
-        <!-- /Revenue -->
+             -->
+            <!-- /Recent Transactions -->
 
-        <!-- Top Plans -->
-        <div class="col-xxl-3 col-xl-12 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Top Plans</h5>
-                    <div class="dropdown mb-2">
-                        <a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                            <i class="ti ti-calendar me-1"></i>This Month
-                        </a>
-                        <ul class="dropdown-menu  dropdown-menu-end p-3">
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Month</a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Week</a>
-                            </li>
-                            <li>
-                                <a href="javascript:void(0);" class="dropdown-item rounded-1">Today</a>
-                            </li>
-                        </ul>
+        </div>
+
+        <div class="row">
+
+            <!-- Top Customers -->
+               <!-- 
+            <div class="col-xxl-4 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-orange fs-16 me-2"><i class="ti ti-users"></i></span>
+                            <h5 class="card-title mb-0">Melhores Clientes</h5>
+                        </div>
+                        <a href="customers.html" class="fs-13 fw-medium text-decoration-underline">Ver Tudo</a>
                     </div>
-                </div>
-                <div class="card-body">
-                    <div id="plan-overview"></div>
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <p class="f-13 mb-0"><i class="ti ti-circle-filled text-primary me-1"></i>Basic </p>
-                        <p class="f-13 fw-medium text-gray-9">60%</p>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <p class="f-13 mb-0"><i class="ti ti-circle-filled text-warning me-1"></i>Premium</p>
-                        <p class="f-13 fw-medium text-gray-9">20%</p>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between mb-0">
-                        <p class="f-13 mb-0"><i class="ti ti-circle-filled text-info me-1"></i>Enterprise</p>
-                        <p class="f-13 fw-medium text-gray-9">20%</p>
+                    <div class="card-body">
+                        <div
+                            class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg flex-shrink-0">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fs-14 fw-bold mb-1"><a href="javascript:void(0);">Carlos Curran</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p class="d-inline-flex align-items-center"><i class="ti ti-map-pin me-1"></i>EUA
+                                        </p>
+                                        <p>0 encomendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <h5>0Kz</h5>
+                            </div>
+                        </div>
+                        <div
+                            class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg flex-shrink-0">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fs-14 fw-bold mb-1"><a href="javascript:void(0);">Stan Gaunter</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p class="d-inline-flex align-items-center"><i class="ti ti-map-pin me-1"></i>EAU
+                                        </p>
+                                        <p>0 encomendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <h5>0Kz</h5>
+                            </div>
+                        </div>
+                        <div
+                            class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg flex-shrink-0">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fs-14 fw-bold mb-1"><a href="javascript:void(0);">Richard Wilson</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p class="d-inline-flex align-items-center"><i
+                                                class="ti ti-map-pin me-1"></i>Alemanha</p>
+                                        <p>0 encomendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <h5>0Kz</h5>
+                            </div>
+                        </div>
+                        <div
+                            class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg flex-shrink-0">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fs-14 fw-bold mb-1"><a href="javascript:void(0);">Mary Bronson</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p class="d-inline-flex align-items-center"><i
+                                                class="ti ti-map-pin me-1"></i>Bélgica</p>
+                                        <p>0 encomendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <h5>0Kz</h5>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div class="d-flex align-items-center">
+                                <a href="javascript:void(0);" class="avatar avatar-lg flex-shrink-0">>
+                                </a>
+                                <div class="ms-2">
+                                    <h6 class="fs-14 fw-bold mb-1"><a href="javascript:void(0);">Annie Tremblay</a></h6>
+                                    <div class="d-flex align-items-center item-list">
+                                        <p class="d-inline-flex align-items-center"><i
+                                                class="ti ti-map-pin me-1"></i>Gronelândia</p>
+                                        <p>0 encomendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <h5>0Kz</h5>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+             -->
+            <!-- /Top Customers -->
+
+            <!-- Top Categories -->
+             <!--
+            <div class="col-xxl-4 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-orange fs-16 me-2"><i class="ti ti-users"></i></span>
+                            <h5 class="card-title mb-0">Principais Categorias</h5>
+                        </div>
+                        <div class="dropdown">
+                            <a href="javascript:void(0);"
+                                class="dropdown-toggle btn btn-sm btn-white d-flex align-items-center"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-calendar me-1"></i>Semanal
+                            </a>
+                            <ul class="dropdown-menu p-3">
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Hoje</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Semanal</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Mensal</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-4 mb-4">
+                            <div>
+                                <canvas id="top-category" height="230" width="200"></canvas>
+                            </div>
+                            <div>
+                                <div class="category-item category-primary">
+                                    <p class="fs-13 mb-1">Electrónica</p>
+                                    <h2 class="d-flex align-items-center">0<span
+                                            class="fs-13 fw-normal text-default ms-1">Vendas</span></h2>
+                                </div>
+                                <div class="category-item category-orange">
+                                    <p class="fs-13 mb-1">Desporto</p>
+                                    <h2 class="d-flex align-items-center">0<span
+                                            class="fs-13 fw-normal text-default ms-1">Vendas</span></h2>
+                                </div>
+                                <div class="category-item category-secondary">
+                                    <p class="fs-13 mb-1">Estilo de Vida</p>
+                                    <h2 class="d-flex align-items-center">0<span
+                                            class="fs-13 fw-normal text-default ms-1">Vendas</span></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="mb-2">Estatísticas por Categoria</h6>
+                        <div class="border br-8">
+                            <div class="d-flex align-items-center justify-content-between border-bottom p-2">
+                                <p class="d-inline-flex align-items-center mb-0"><i
+                                        class="ti ti-square-rounded-filled text-indigo fs-8 me-2"></i>Número Total de
+                                    Categorias</p>
+                                <h5>0</h5>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between p-2">
+                                <p class="d-inline-flex align-items-center mb-0"><i
+                                        class="ti ti-square-rounded-filled text-orange fs-8 me-2"></i>Número Total de
+                                    Produtos</p>
+                                <h5>0</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            -->
+            <!-- /Top Categories -->
+
+            <!-- Order Statistics -->
+                <!--
+            <div class="col-xxl-4 col-md-12 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-inline-flex align-items-center">
+                            <span class="title-icon bg-soft-indigo fs-16 me-2"><i class="ti ti-package"></i></span>
+                            <h5 class="card-title mb-0">Estatísticas de Encomendas</h5>
+                        </div>
+                        <div class="dropdown">
+                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-calendar me-1"></i>Semanal
+                            </a>
+                            <ul class="dropdown-menu p-3">
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Hoje</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Semanal</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="dropdown-item">Mensal</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body pb-0">
+                        <div id="heat_chart"></div>
+                    </div>
+                </div>
+            </div>
+            -->
+            <!-- /Order Statistics -->
+
         </div>
-        <!-- /Top Plans -->
 
     </div>
-
-    <div class="row">
-
-        <!-- Recent Transactions -->
-        <div class="col-xxl-4 col-xl-12 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Recent Transactions</h5>
-                    <a href="{{ url('purchase-transaction') }}" class="btn btn-light btn-sm mb-2">View All</a>
-                </div>
-                <div class="card-body pb-2">
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/company/company-02.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Stellar Dynamics</a></h6>
-                                <p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#12457</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6 class="mb-1">+$245</h6>
-                            <p class="fs-13">Basic</p>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/company/company-03.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Quantum Nexus</a></h6>
-                                <p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#65974</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6 class="mb-1">+$395</h6>
-                            <p class="fs-13">Enterprise</p>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/company/company-05.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Aurora Technologies</a></h6>
-                                <p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#22457</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6 class="mb-1">+$145</h6>
-                            <p class="fs-13">Advanced</p>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/company/company-07.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">TerraFusion Energy</a></h6>
-                                <p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#43412</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6 class="mb-1">+$145</h6>
-                            <p class="fs-13">Enterprise</p>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-1">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/company/company-08.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Epicurean Delights</a></h6>
-                                <p class="fs-13 d-inline-flex align-items-center"><span class="text-info">#43567</span><i class="ti ti-circle-filled fs-6 text-primary mx-1"></i>14 Jan 2026</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6 class="mb-1">+$977</h6>
-                            <p class="fs-13">Premium</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /Recent Transactions -->
-
-        <!-- Recently Registered -->
-        <div class="col-xxl-4 col-xl-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Recently Registered</h5>
-                    <a href="{{ url('purchase-transaction') }}" class="btn btn-light btn-sm mb-2">View All</a>
-                </div>
-                <div class="card-body pb-2">
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/icons/company-icon-11.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Pitch</a></h6>
-                                <p class="fs-13">Basic (Monthly)</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6>150 Users</h6>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/icons/company-icon-12.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Initech</a></h6>
-                                <p class="fs-13">Enterprise (Yearly)</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6>200 Users</h6>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/icons/company-icon-13.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Umbrella Corp</a></h6>
-                                <p class="fs-13">Advanced (Monthly)</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6>129 Users</h6>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-3">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/icons/company-icon-14.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Capital Partners</a></h6>
-                                <p class="fs-13">Enterprise (Monthly)</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6>103 Users</h6>
-                        </div>
-                    </div>
-                    <div class="d-sm-flex justify-content-between flex-wrap mb-1">
-                        <div class="d-flex align-items-center mb-2">
-                            <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                <img src="{{ asset('build/assets/img/icons/company-icon-15.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                            </a>
-                            <div class="ms-2 flex-fill">
-                                <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Massive Dynamic</a></h6>
-                                <p class="fs-13">Premium (Yearly)</p>
-                            </div>
-                        </div>
-                        <div class="text-sm-end mb-2">
-                            <h6>108 Users</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /Recent Registered -->
-
-        <!-- Recent Plan Expired -->
-        <div class="col-xxl-4 col-xl-6 d-flex">
-            <div class="card flex-fill">
-                <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
-                    <h5 class="mb-2">Recent Plan Expired</h5>
-                    <a href="{{ url('purchase-transaction') }}" class="btn btn-light btn-sm mb-2">View All</a>
-                </div>
-                <div class="card-body pb-2">
-                    <div>
-                        <div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-                            <div class="d-flex align-items-center mb-2">
-                                <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('build/assets/img/icons/company-icon-16.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                                </a>
-                                <div class="ms-2 flex-fill">
-                                    <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Silicon Corp</a></h6>
-                                    <p class="fs-13">Expired : 10 Apr 2026</p>
-                                </div>
-                            </div>
-                            <div class="text-sm-end mb-2">
-                                <a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-                            </div>
-                        </div>
-                        <div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-                            <div class="d-flex align-items-center mb-2">
-                                <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('build/assets/img/icons/company-icon-14.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                                </a>
-                                <div class="ms-2 flex-fill">
-                                    <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Hubspot</a></h6>
-                                    <p class="fs-13">Expired : 12 Jun 2026</p>
-                                </div>
-                            </div>
-                            <div class="text-sm-end mb-2">
-                                <a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-                            </div>
-                        </div>
-                        <div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-                            <div class="d-flex align-items-center mb-2">
-                                <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('build/assets/img/icons/company-icon-18.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                                </a>
-                                <div class="ms-2 flex-fill">
-                                    <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Licon Industries</a></h6>
-                                    <p class="fs-13">Expired : 16 Jun 2026</p>
-                                </div>
-                            </div>
-                            <div class="text-sm-end mb-2">
-                                <a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-                            </div>
-                        </div>
-                        <div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-3">
-                            <div class="d-flex align-items-center mb-2">
-                                <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('build/assets/img/company/company-07.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                                </a>
-                                <div class="ms-2 flex-fill">
-                                    <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">TerraFusion Energy</a></h6>
-                                    <p class="fs-13">Expired : 12 May 2026</p>
-                                </div>
-                            </div>
-                            <div class="text-sm-end mb-2">
-                                <a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-                            </div>
-                        </div>
-                        <div class="d-sm-flex align-items-center justify-content-between flex-wrap mb-1">
-                            <div class="d-flex align-items-center mb-2">
-                                <a href="javscript:void(0);" class="avatar bg-gray-100 rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('build/assets/img/company/company-08.svg') }}" class="img-fluid w-auto h-auto" alt="img">
-                                </a>
-                                <div class="ms-2 flex-fill">
-                                    <h6 class="fs-medium text-truncate mb-1"><a href="javscript:void(0);">Epicurean Delights</a></h6>
-                                    <p class="fs-13">Expired : 15 May 2026</p>
-                                </div>
-                            </div>
-                            <div class="text-sm-end mb-2">
-                                <a href="javascript:void(0);" class="link-info text-decoration-underline d-block mb-1">Send Reminder</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /Recent Plan Expired -->
-    </div>
-    </div>
-    <div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
-        <p class="mb-0 text-gray-9">2014 - 2026 &copy; DreamsPOS. All Right Reserved</p>
-        <p>Designed &amp; Developed by <a href="javascript:void(0);" class="text-primary">Dreams</a></p>
-    </div>
-@endsection
-
 @push('scripts')
-    <script src="{{ asset('build/assets/js/datatable.js') }}"></script>
-    <script src="{{ asset('build/assets/js/peity.js') }}"></script>
-    <script src="{{ asset('build/assets/plugins/peity/chart-data.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/chartjs/chart.min.js') }}"></script>
+    <script src="{{ asset('build/assets/plugins/chartjs/chart-data.js') }}"></script>
 @endpush
+@endsection
