@@ -156,7 +156,7 @@
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                             <div>
                                 <h4 class="mb-1">{{ $expiringSoonCount ?? 0 }}</h4>
-                                <p>Próx. da Validade</p>
+                                <p>Próx. da EXP</p>
                             </div>
                             <span class="revenue-icon bg-indigo-transparent text-indigo">
                                 <i class="ti ti-clock-hour-4 fs-16"></i>

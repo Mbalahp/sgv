@@ -13,10 +13,6 @@
                 <li>
                     <a data-bs-toggle="tooltip" data-bs-placement="top" title="Refresh"><i class="ti ti-refresh"></i></a>
                 </li>
-                <li>
-                    <a data-bs-toggle="tooltip" data-bs-placement="top" title="Collapse" id="collapse-header"><i
-                            class="ti ti-chevron-up"></i></a>
-                </li>
             </ul>
         </div>
         <form action="{{ route('products.store') }}" method="POST" class="add-product-form">
@@ -25,15 +21,14 @@
                 <div class="accordions-items-seperate" id="accordionSpacingExample">
                     <div class="accordion-item border mb-4">
                         <h2 class="accordion-header" id="headingSpacingOne">
-                            <div class="accordion-button collapsed bg-white" data-bs-toggle="collapse"
-                                data-bs-target="#SpacingOne" aria-expanded="true" aria-controls="SpacingOne">
+                            <div class="bg-white p-3">
                                 <div class="d-flex align-items-center justify-content-between flex-fill">
                                     <h5 class="d-flex align-items-center"><i data-feather="info"
                                             class="text-primary me-2"></i><span>Informacoes do produto</span></h5>
                                 </div>
                             </div>
                         </h2>
-                        <div id="SpacingOne" class="accordion-collapse collapse show" aria-labelledby="headingSpacingOne">
+                        <div aria-labelledby="headingSpacingOne">
                             <div class="accordion-body border-top">
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
@@ -123,7 +118,7 @@
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Data de validade</label>
+                                            <label class="form-label">Data de EXP</label>
                                             <input type="date" name="expirationDate" class="form-control"
                                                 value="{{ old('expirationDate') }}">
                                         </div>

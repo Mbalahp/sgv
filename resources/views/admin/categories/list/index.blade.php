@@ -7,6 +7,12 @@
 
 @section('content')
      <div class="content">
+          @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
         <div class="page-header">
             <div class="add-item d-flex">
                 <div class="page-title">
@@ -14,6 +20,7 @@
                     <h6>Listagem de categorias</h6>
                 </div>
             </div>
+             
             <ul class="table-top-head">
                 <div class="page-btn">
                     <a href="{{ route('categories.create') }}" class="btn btn-primary"><i

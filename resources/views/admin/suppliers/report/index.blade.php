@@ -22,6 +22,7 @@
                 <th>Email</th>
                 <th>Contacto</th>
                 <th>Endereço</th>
+                  <th>NIF</th>
             </tr>
         </thead>
         <tbody>
@@ -31,6 +32,7 @@
                     <td>{{ $supplier->email }}</td>
                     <td>{{ $supplier->phone }}</td>
                     <td>{{ $supplier->address }}</td>
+                    <td>{{ $supplier->nif }}</td>
                 </tr>
             @empty
                 <tr>

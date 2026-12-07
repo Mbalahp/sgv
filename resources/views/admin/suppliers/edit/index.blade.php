@@ -26,7 +26,7 @@
                             <div class="mb-3">
                                 <label for="name" class="form-label">Contacto do fornecedor</label>
                                 <input id="name" type="number" name="phone" class="form-control"
-                                    value="{{ old('phone', $supplier->phone) }}" >
+                                    value="{{ old('phone', $supplier->phone) }}" required>
                             </div>
                         </div>
                     </div>
@@ -35,14 +35,21 @@
                             <div class="mb-3">
                                 <label for="name" class="form-label">Email do fornecedor</label>
                                 <input id="name" type="text" name="email" class="form-control"
-                                    value="{{ old('email', $supplier->email) }}" >
+                                    value="{{ old('email', $supplier->email) }}" required >
                             </div>
                         </div>
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Endereço do fornecedor</label>
                                 <input id="name" type="text" name="address" class="form-control"
-                                    value="{{ old('address', $supplier->address) }}" >
+                                    value="{{ old('address', $supplier->address) }}" required >
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Endereço do fornecedor</label>
+                                <input id="name" type="number" name="nif" class="form-control"
+                                    value="{{ old('nif', $supplier->nif) }}" required >
                             </div>
                         </div>
                     </div>

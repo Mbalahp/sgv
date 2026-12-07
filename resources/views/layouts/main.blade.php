@@ -112,11 +112,10 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
-
             @yield('content')
 
             <!-- Footer -->
-            @include('layouts.footer')
+            {{--   @include('layouts.footer') --}}
             <!-- /Footer -->
         </div>
         <!-- /Page Wrapper -->
@@ -211,7 +210,7 @@
     @stack('scripts')
 
     <script>
-        (function () {
+        (function() {
             const categorySelect = document.getElementById('categories_id');
             const subcategorySelect = document.getElementById('subcategory_id');
 
@@ -252,45 +251,48 @@
     </script>
 
     <!-- Pesquisa nas tabelas -->
-  <script>
-    (function() {
-        function criarCampos() {
-            document.querySelectorAll('.card .search-input').forEach(function(box) {
-                const card = box.closest('.card');
-                if (box.querySelector('input') || !card || !card.querySelector('table')) return;
+    <script>
+        (function() {
+            function criarCampos() {
+                document.querySelectorAll('.card .search-input').forEach(function(box) {
+                    const card = box.closest('.card');
+                    if (box.querySelector('input') || !card || !card.querySelector('table')) return;
 
-                const input = document.createElement('input');
-                input.type = 'search';
-                input.className = 'form-control';
-                input.placeholder = 'Pesquisar...';
-                input.autocomplete = 'off';
-                box.prepend(input);
+                    const input = document.createElement('input');
+                    input.type = 'search';
+                    input.className = 'form-control';
+                    input.placeholder = 'Pesquisar...';
+                    input.autocomplete = 'off';
+                    box.prepend(input);
+                });
+            }
+
+            document.addEventListener('input', function(e) {
+                if (!e.target.matches('.search-input input')) return;
+
+                const card = e.target.closest('.card');
+                if (!card) return;
+
+                const q = e.target.value.toLowerCase().trim();
+
+                card.querySelectorAll('table tbody tr').forEach(function(tr) {
+                    if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
+
+                    const matches = !q || tr.textContent.toLowerCase().includes(q);
+                    tr.style.display = matches ? '' : 'none';
+                });
             });
-        }
 
-        document.addEventListener('input', function(e) {
-            if (!e.target.matches('.search-input input')) return;
+            criarCampos();
+            window.addEventListener('load', criarCampos);
 
-            const card = e.target.closest('.card');
-            if (!card) return;
-
-            const q = e.target.value.toLowerCase().trim();
-
-            card.querySelectorAll('table tbody tr').forEach(function(tr) {
-                if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
-
-                const matches = !q || tr.textContent.toLowerCase().includes(q);
-                tr.style.display = matches ? '' : 'none';
+            const observer = new MutationObserver(criarCampos);
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true
             });
-        });
-
-        criarCampos();
-        window.addEventListener('load', criarCampos);
-
-        const observer = new MutationObserver(criarCampos);
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-    })();
-</script>
+        })();
+    </script>
 </body>
 
 

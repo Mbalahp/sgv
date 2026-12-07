@@ -19,8 +19,7 @@
                 <div class="accordions-items-seperate" id="accordionSpacingExample">
                     <div class="accordion-item border mb-4">
                         <h2 class="accordion-header" id="headingSpacingOne">
-                            <div class="accordion-button collapsed bg-white" data-bs-toggle="collapse"
-                                data-bs-target="#SpacingOne" aria-expanded="true" aria-controls="SpacingOne">
+                            <div class="bg-white p-3">
                                 <div class="d-flex align-items-center justify-content-between flex-fill">
                                     <h5 class="d-flex align-items-center">
                                         <i data-feather="info" class="text-primary me-2"></i>
@@ -29,8 +28,7 @@
                                 </div>
                             </div>
                         </h2>
-                        <div id="SpacingOne" class="accordion-collapse collapse show"
-                            aria-labelledby="headingSpacingOne">
+                        <div aria-labelledby="headingSpacingOne">
                             <div class="accordion-body border-top">
                                 <div class="row">
                                     <div class="col-sm-6 col-12">

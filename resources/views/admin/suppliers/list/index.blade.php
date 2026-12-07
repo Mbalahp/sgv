@@ -9,6 +9,7 @@
                     <h4 class="fw-bold">Fornecedores</h4>
                     <h6>Listagem de fornecedores</h6>
                 </div>
+
             </div>
             <ul class="table-top-head">
                 <div class="page-btn">
@@ -16,8 +17,8 @@
                             class="ti ti-circle-plus me-1"></i>Adicionar fornecedor</a>
                 </div>
                 <div class="page-btn import">
-                    <a href="{{ route('suppliers.report') }}" class="btn btn-primary color"><i
-                            data-feather="download" class="me-2"></i>Gerar relatorio</a>
+                    <a href="{{ route('suppliers.report') }}" class="btn btn-primary color"><i data-feather="download"
+                            class="me-2"></i>Gerar relatorio</a>
                 </div>
             </ul>
         </div>
@@ -28,7 +29,6 @@
                         <span class="btn-searchset"><i class="ti ti-search fs-14 feather-search"></i></span>
                     </div>
                 </div>
-
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -42,8 +42,6 @@
                                 </th>
                                 <th>Nome do Fornecedor</th>
                                 <th>Email</th>
-                                <th>Contacto</th>
-                                <th>Endereço</th>
                                 <th class="no-sort"></th>
                             </tr>
                         </thead>
@@ -62,8 +60,6 @@
                                         </div>
                                     </td>
                                     <td>{{ $item->email }}</td>
-                                    <td>{{ $item->phone }}</td>
-                                    <td>{{ $item->address }}</td>
                                     <td class="action-table-data">
                                         <div class="edit-delete-action">
                                             {{-- Metodo para mostrar fornecedores --}}

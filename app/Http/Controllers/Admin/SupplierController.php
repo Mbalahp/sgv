@@ -51,6 +51,7 @@ class SupplierController extends Controller
             'name',
             'email',
             'phone',
+            'nif',
             'address',
         ]));
 
@@ -82,6 +83,7 @@ class SupplierController extends Controller
             'name',
             'email',
             'phone',
+            'nif',
             'address',
         ]));
 
