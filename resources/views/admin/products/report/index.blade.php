@@ -21,13 +21,15 @@
                 <th>Produto</th>
                 <th>Categoria</th>
                 <th>Subcategoria</th>
+                {{-- Inclui a marca no relatório PDF dos produtos. --}}
+                <th>Marca</th>
                 <th>Fornecedor</th>
                 <th>Preço de compra</th>
                 <th>Preço de venda</th>
                 <th>Quantidade</th>
-                <th>Data de validade</th>
-                <th>Data de entrada</th>
-                <th>Hora de registro</th>
+                <th>Data de EXP</th>
+                <th>Data de fabrico</th>
+                <th>data de registro</th>
             </tr>
         </thead>
         <tbody>
@@ -36,17 +38,19 @@
                     <td>{{ $product->name }}</td>
                     <td>{{ $product->category?->name ?? 'N/A' }}</td>
                     <td>{{ $product->subcategory?->name ?? 'N/A' }}</td>
+                    {{-- Usa N/A quando o produto antigo não tiver marca registrada. --}}
+                    <td>{{ $product->brand ?: 'N/A' }}</td>
                     <td>{{ $product->supplier?->name ?? 'N/A' }}</td>
                     <td>{{ $product->purchasePrice }}</td>
                     <td>{{ $product->sellingPrice }}</td>
                     <td>{{ $product->quantity }}</td>
                     <td>{{ $product->expirationDate }}</td>
                     <td>{{ $product->entryDate }}</td>
-                    <td>{{ $product->created_at?->format('H:i') ?? 'N/A' }}</td>
+                    <td>{{ $product->created_at?->format(''d/m/Y H:i'') ?? 'N/A' }}</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="10">Nenhum produto cadastrado.</td>
+                    <td colspan="11">Nenhum produto cadastrado.</td>
                 </tr>
             @endforelse
         </tbody>

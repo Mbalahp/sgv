@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Add Category')
+@section('title', 'New Category')
 
 @section('content')
    <div class="content">
@@ -32,7 +32,7 @@
                                         <div class="mb-3">
                                             <label class="form-label">Nome da categoria</label>
                                             <input type="text" name="name" class="form-control"
-                                                value="{{ old('name') }}">
+                                                value="{{ old('name') }}" required>
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">

@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Suppliers Create')
+@section('title', 'Create Supplier')
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -46,7 +46,7 @@
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Contactos do forncedor</label>
+                                            <label class="form-label">Contacto do forncedor</label>
                                             <input type="number" name="phone" class="form-control"
                                                 value="{{ old('phone') }}"required>
                                         </div>
@@ -65,6 +65,13 @@
                                                 value="{{ old('nif') }}" required>
                                         </div>
                                     </div>
+                                     <div class="col-sm-6 col-12">
+                                         <div class="mb-3">
+                                             <label class="form-label">Produto fornecido</label>
+                                             <input type="text" name="productType" class="form-control"
+                                                 value="{{ old('productType') }}" maxlength="255" required>
+                                         </div>
+                                     </div>
                                 </div>
                                 <div class="col-lg-12">
                                     <button type="submit" class="btn btn-primary">

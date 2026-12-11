@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class ClientController extends Controller
 {
+    // Lista clientes paginados para a tabela administrativa.
     /**
      * Display a listing of the resource.
      */
@@ -18,11 +21,28 @@ class ClientController extends Controller
         return view('admin.clients.list.index', compact('clients'));
     }
 
+    public function report(): Response
+    {
+        // Obtém os clientes por nome antes de gerar o relatório PDF.
+        $clients = Client::orderBy('name')->get();
+
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(view('admin.clients.report.index', ['clients' => $clients])->render(), 'UTF-8');
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="relatorio-clientes.pdf"',
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
+        // Exibe o formulário vazio de criação.
         return view('admin.clients.create.index');
     }
 
@@ -31,6 +51,7 @@ class ClientController extends Controller
      */
     public function store(Request $request)
     {
+        // Cria o cliente apenas com os campos do formulário.
         Client::create($request->only([
             'name',
             'phone',
@@ -45,6 +66,7 @@ class ClientController extends Controller
      */
     public function show(Client $client)
     {
+        // Usa o route model binding para exibir o cliente.
         return view('admin.clients.details.index', compact('client'));
     }
 
@@ -53,6 +75,7 @@ class ClientController extends Controller
      */
     public function edit(Client $client)
     {
+        // Envia o cliente existente para o formulário de edição.
         return view('admin.clients.edit.index', compact('client'));
     }
 
@@ -61,6 +84,7 @@ class ClientController extends Controller
      */
     public function update(Request $request, Client $client)
     {
+        // Atualiza somente os campos aceitos pelo formulário.
         $client->update($request->only([
             'name',
             'phone',
@@ -75,6 +99,7 @@ class ClientController extends Controller
      */
     public function destroy(Client $client)
     {
+        // Remove o cliente e redireciona com mensagem de sucesso.
         $client->delete();
 
         return redirect()->route('clients.index')->with('success', 'Cliente excluído com sucesso.');

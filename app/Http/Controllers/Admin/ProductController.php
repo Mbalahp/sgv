@@ -10,15 +10,79 @@ use App\Models\Supplier;
 use Dompdf\Dompdf;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::with(['category', 'subcategory', 'supplier'])->latest()->paginate(15);
+        $filters = [
+            'search' => $request->string('search')->trim()->toString(),
+            'status' => $request->string('status')->toString(),
+            'supplier_id' => $request->input('supplier_id'),
+            'categories_id' => $request->input('categories_id'),
+        ];
 
-        return view('admin.products.list.index', compact('products'));
+        $statusOptions = [
+            '' => 'Todos',
+            'in_stock' => 'Em stock',
+            'low_stock' => 'Stock baixo',
+            'out_of_stock' => 'Sem stock',
+            'expired' => 'Vencido',
+        ];
+
+        $today = Carbon::today()->toDateString();
+        $expirationLimit = Carbon::today()->addDays(7)->toDateString(); // Ex.: alerta a vencer nos próximos 7 dias
+        $lowStockThreshold = 5; // Ajusta o limite mínimo de stock baixo conforme a tua regra
+
+        $query = Product::query()
+            ->with(['category', 'subcategory', 'supplier'])
+            ->latest();
+
+        if ($filters['search'] !== '') {
+            $search = $filters['search'];
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('sku', 'like', "%{$search}%");
+            });
+        }
+
+        if (! empty($filters['supplier_id'])) {
+            $query->where('supplier_id', $filters['supplier_id']);
+        }
+
+        if (! empty($filters['categories_id'])) {
+            // Ajusta para 'category_id' caso a coluna na tabela products seja singular
+            $query->where('categories_id', $filters['categories_id']);
+        }
+
+        if ($filters['status'] === 'expired') {
+            $query->whereNotNull('expirationDate')
+                ->where('expirationDate', '<', $today);
+        } elseif ($filters['status'] === 'out_of_stock') {
+            $query->where('quantity', '<=', 0);
+        } elseif ($filters['status'] === 'low_stock') {
+            $query->where('quantity', '>', 0)
+                ->where('quantity', '<=', $lowStockThreshold);
+        } elseif ($filters['status'] === 'in_stock') {
+            $query->where('quantity', '>', $lowStockThreshold);
+        }
+
+        $products = $query->paginate(15)->withQueryString();
+        $categories = Category::orderBy('name')->get();
+        $suppliers = Supplier::orderBy('name')->get();
+
+        return view('admin.products.list.index', compact(
+            'products',
+            'categories',
+            'suppliers',
+            'filters',
+            'statusOptions',
+            'today',
+            'expirationLimit',
+            'lowStockThreshold'
+        ));
     }
 
     public function report()
@@ -47,9 +111,12 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        // Valida os dados antes de gravar o produto e garante que a subcategoria pertence à categoria escolhida.
         $request->validate([
-            'categories_id' => ['required', 'integer', 'exists:categories,id'],
-            'subcategory_id' => [
+            'name'              => ['required', 'string', 'max:255'],
+            'supplier_id'       => ['required', 'integer', 'exists:suppliers,id'],
+            'categories_id'     => ['required', 'integer', 'exists:categories,id'],
+            'subcategory_id'    => [
                 'required',
                 'integer',
                 Rule::exists('subcategories', 'id')->where(
@@ -58,6 +125,16 @@ class ProductController extends Controller
                     }
                 ),
             ],
+            'purchasePrice'     => ['required', 'numeric', 'min:0'],
+            'quantity'          => ['required', 'integer', 'min:0'],
+            'manufacturingDate' => ['required', 'date'],
+            'expirationDate'    => ['required', 'date', 'after:manufacturingDate'],
+            'brand'             => ['required', 'string', 'max:255'],
+        ]);
+
+        // O preço de venda é calculado no servidor; ignora qualquer valor vindo do formulário.
+        $request->merge([
+            'sellingPrice' => round((float) $request->input('purchasePrice') * 1.5, 2),
         ]);
 
         Product::create($request->only([
@@ -65,11 +142,12 @@ class ProductController extends Controller
             'supplier_id',
             'categories_id',
             'subcategory_id',
-            'sellingPrice',
             'purchasePrice',
+            'sellingPrice',
             'quantity',
+            'manufacturingDate',
             'expirationDate',
-            'entryDate',
+            'brand',
         ]));
 
         return redirect()->route('products.index')->with('success', 'Produto cadastrado com sucesso.');
@@ -91,7 +169,10 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $request->validate([
+        // Repete as regras de criação antes de atualizar o produto.
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
             'categories_id' => ['required', 'integer', 'exists:categories,id'],
             'subcategory_id' => [
                 'required',
@@ -102,19 +183,17 @@ class ProductController extends Controller
                     }
                 ),
             ],
+            'purchasePrice' => ['required', 'numeric', 'min:0'],
+            'quantity' => ['required', 'integer', 'min:0'],
+            'expirationDate' => ['required', 'date'],
+            'manufacturingDate' => ['required', 'date'],
+            'brand' => ['required', 'string', 'max:255'],
         ]);
 
-        $product->update($request->only([
-            'name',
-            'supplier_id',
-            'categories_id',
-            'subcategory_id',
-            'sellingPrice',
-            'purchasePrice',
-            'quantity',
-            'expirationDate',
-            'entryDate',
-        ]));
+        // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
+        $validated['sellingPrice'] = round((float) $validated['purchasePrice'] * 1.5, 2);
+
+        $product->update($validated);
 
         return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
     }

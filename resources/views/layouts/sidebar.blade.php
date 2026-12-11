@@ -149,9 +149,21 @@
 							<h6 class="submenu-hdr"></h6>
 							<ul>
 								<li><a href="{{route('products.index')}}"><i class="ti ti-box fs-16 me-2"></i><span>Produtos</span></a></li>
+								<li><a href="{{route('categories.index')}}"><i class="ti ti-list-details fs-16 me-2"></i><span>Categoria</span></a></li>
+								<li><a href="{{ route('subcategories.index') }}"><i class="ti ti-carousel-vertical fs-16 me-2"></i><span>Subcategorias</span></a></li>
+								<li><a href=" {{ route('suppliers.index') }}"><i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
+								<li><a href="{{ route('clients.index') }}"><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
+								<li class="submenu">
+									<a href="javascript:void(0);"><i class="ti ti-layout-grid fs-16 me-2"></i><span>Vendas</span><span class="menu-arrow"></span></a>
+									<ul>
+										<li><a href="{{ route('sales.index') }}">Listagem de vendas</a></li>
+										<li><a href="{{ route('sales.create') }}">Nova venda</a></li>
+									</ul>
+								</li>
+								<!--
 						    	<li><a href="{{route('categories.index')}}"><i class="ti ti-list-details fs-16 me-2"></i><span>Categoria</span></a></li>
 								<li><a href="{{ route('subcategories.index') }}"><i class="ti ti-carousel-vertical fs-16 me-2"></i><span>Subcategorias</span></a></li>
-								<!--
+								
 								<li><a href="expired-products.html"><i class="ti ti-progress-alert fs-16 me-2"></i><span>Expired Products</span></a></li>
 								<li><a href="low-stocks.html"><i class="ti ti-trending-up-2 fs-16 me-2"></i><span>Low Stocks</span></a></li>
 								<li><a href="category-list.html"><i class="ti ti-list-details fs-16 me-2"></i><span>Category</span></a></li>
@@ -166,9 +178,10 @@
 						</li>
 					<!--
 						<li class="submenu-open">
-							<h6 class="submenu-hdr">Stock</h6>
+							<h6 class="submenu-hdr"></h6>
 							<ul>
-								<li><a href="manage-stocks.html"><i class="ti ti-stack-3 fs-16 me-2"></i><span>Manage Stock</span></a></li>
+								
+								
 								<li><a href="stock-adjustment.html"><i class="ti ti-stairs-up fs-16 me-2"></i><span>Stock Adjustment</span></a></li>
 								<li><a href="stock-transfer.html"><i class="ti ti-stack-pop fs-16 me-2"></i><span>Stock Transfer</span></a></li>
 							</ul>
@@ -176,13 +189,7 @@
 						<li class="submenu-open">
 							<h6 class="submenu-hdr">Sales</h6>
 							<ul>
-								<li class="submenu">
-									<a href="javascript:void(0);"><i class="ti ti-layout-grid fs-16 me-2"></i><span>Sales</span><span class="menu-arrow"></span></a>
-									<ul>
-										<li><a href="online-orders.html">Online Orders</a></li>
-										<li><a href="pos-orders.html">POS Orders</a></li>
-									</ul>
-								</li>
+								
 								<li><a href="invoice.html"><i class="ti ti-file-invoice fs-16 me-2"></i><span>Invoices</span></a></li>
 								<li><a href="sales-returns.html"><i class="ti ti-receipt-refund fs-16 me-2"></i><span>Sales Return</span></a></li>
 								<li><a href="quotation-list.html"><i class="ti ti-files fs-16 me-2"></i><span>Quotation</span></a></li>
@@ -252,8 +259,7 @@
 						<li class="submenu-open">
 							<h6 class="submenu-hdr"></h6>
 							<ul>
-								<li><a href=" {{ route('suppliers.index') }}"><i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
-								<li><a href="{{ route('clients.index') }}"><i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
+								
 								<!--
 								<li><a href="billers.html"><i class="ti ti-user-up fs-16 me-2"></i><span>Billers</span></a></li>
 								<li><a href="store-list.html"><i class="ti ti-home-bolt fs-16 me-2"></i><span>Stores</span></a></li>

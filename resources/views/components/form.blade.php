@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Novo Cliente')
+@section('title', 'New Client')
 
 @section('content')
     <div class="content">

@@ -15,13 +15,17 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
+            // Categoria e subcategoria são obrigatórias e mantêm o produto organizado.
             $table->foreignId('categories_id')->constrained('categories');
-            $table->foreignId('subcategory_id')->nullable()->constrained('subcategories')->nullOnDelete();
+            $table->foreignId('subcategory_id')->constrained('subcategories')->restrictOnDelete();
+            // O preço de venda é calculado como 50% do preço de compra.
             $table->decimal('sellingPrice');
             $table->decimal('purchasePrice');
             $table->integer('quantity');
             $table->date('expirationDate');
-            $table->date('entryDate');
+            $table->date('manufacturingDate');
+            // A marca guarda o nome textual da marca do produto.
+            $table->string('brand');
             $table->softDeletes();
             $table->timestamps();
         });

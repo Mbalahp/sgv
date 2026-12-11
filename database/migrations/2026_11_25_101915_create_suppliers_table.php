@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('suppliers', function (Blueprint $table) {
             $table->id();
+            // Campos básicos usados no cadastro e na pesquisa de fornecedores.
             $table->string('name');
             $table->string('address');
             $table->string('phone');
             $table->string('nif');
             $table->string('email');
+            // Tipo de produto fornecido é usado nos filtros do estoque.
+            $table->string('productType');
             $table->softDeletes();
             $table->timestamps();
         });

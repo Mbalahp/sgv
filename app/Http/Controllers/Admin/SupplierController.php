@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 
 class SupplierController extends Controller
 {
+    // Lista todos os fornecedores para a tabela administrativa.
     /**
      * Display a listing of the resource.
      */
@@ -21,6 +22,7 @@ class SupplierController extends Controller
 
     public function report()
     {
+        // Obtém fornecedores por nome antes de gerar o PDF.
         $suppliers = Supplier::orderBy('name')->get();
 
         $dompdf = new Dompdf;
@@ -39,6 +41,7 @@ class SupplierController extends Controller
      */
     public function create()
     {
+        // Exibe o formulário vazio de criação.
         return view('admin.suppliers.create.index');
     }
 
@@ -47,8 +50,14 @@ class SupplierController extends Controller
      */
     public function store(Request $request)
     {
+        // O tipo de produto é obrigatório para manter o cadastro consistente.
+        $request->validate([
+            'productType' => ['required', 'string', 'max:255'],
+        ]);
+
         Supplier::create($request->only([
             'name',
+            'productType',
             'email',
             'phone',
             'nif',
@@ -63,6 +72,7 @@ class SupplierController extends Controller
      */
     public function show(Supplier $supplier)
     {
+        // Usa o route model binding para exibir o fornecedor.
         return view('admin.suppliers.details.index', compact('supplier'));
     }
 
@@ -71,6 +81,7 @@ class SupplierController extends Controller
      */
     public function edit(Supplier $supplier)
     {
+        // Envia o fornecedor existente para o formulário de edição.
         return view('admin.suppliers.edit.index', compact('supplier'));
     }
 
@@ -79,8 +90,14 @@ class SupplierController extends Controller
      */
     public function update(Request $request, Supplier $supplier)
     {
+        // Valida o tipo de produto antes de atualizar o fornecedor.
+        $request->validate([
+            'productType' => ['required', 'string', 'max:255'],
+        ]);
+
         $supplier->update($request->only([
             'name',
+            'productType',
             'email',
             'phone',
             'nif',
@@ -95,6 +112,7 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier)
     {
+        // Remove o fornecedor e redireciona com mensagem de sucesso.
         $supplier->delete();
 
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor removido com sucesso.');

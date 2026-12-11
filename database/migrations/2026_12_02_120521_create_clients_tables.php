@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('clients_tables', function (Blueprint $table) {
             $table->id();
+            // Dados usados para identificar o cliente nas vendas.
             $table->string('name');
-            $table->string('nif');
+            $table->string('nif')->nullable();
             $table->string('phone');
+            // Soft delete permite manter o histórico de vendas do cliente.
             $table->softDeletes();
             $table->timestamps();
         });

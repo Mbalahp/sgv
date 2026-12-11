@@ -10,8 +10,10 @@ class Supplier extends Model
 {
     use SoftDeletes;
 
+    // Permite atribuição em massa somente aos campos do fornecedor.
     protected $fillable = [
         'name',
+        'productType',
         'email',
         'phone',
         'nif',
@@ -20,6 +22,7 @@ class Supplier extends Model
 
     public function products(): HasMany
     {
+        // Um fornecedor pode fornecer vários produtos.
         return $this->hasMany(Product::class, 'supplier_id');
     }
 }

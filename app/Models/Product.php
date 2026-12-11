@@ -10,6 +10,7 @@ class Product extends Model
 {
     use SoftDeletes;
 
+    // Permite atribuição em massa somente aos campos do formulário de produto.
     protected $fillable = [
         'name',
         'supplier_id',
@@ -19,21 +20,25 @@ class Product extends Model
         'purchasePrice',
         'quantity',
         'expirationDate',
-        'entryDate',
+        'brand',
+        'manufacturingDate',
     ];
 
     public function supplier(): BelongsTo
     {
+        // Cada produto pertence a um fornecedor.
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
     public function category(): BelongsTo
     {
+        // Cada produto pertence a uma categoria.
         return $this->belongsTo(Category::class, 'categories_id');
     }
 
     public function subcategory(): BelongsTo
     {
+        // Cada produto pertence a uma subcategoria.
         return $this->belongsTo(Subcategory::class);
     }
 }

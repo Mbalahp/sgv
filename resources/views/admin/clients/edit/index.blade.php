@@ -31,7 +31,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-6 col-12">
+                        <div class="col-sm-12 col-12">
                             <div class="mb-3">
                                 <label for="nif" class="form-label">NIF do cliente</label>
                                 <input id="nif" type="number" name="nif" class="form-control"

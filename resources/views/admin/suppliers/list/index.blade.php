@@ -41,6 +41,7 @@
                                     </label>
                                 </th>
                                 <th>Nome do Fornecedor</th>
+                                <th>Tipo de produto</th>
                                 <th>Email</th>
                                 <th class="no-sort"></th>
                             </tr>
@@ -59,6 +60,7 @@
                                             <a href="{{ route('suppliers.show', $item) }}">{{ $item->name }}</a>
                                         </div>
                                     </td>
+                                    <td>{{ $item->productType ?: 'N/A' }}</td>
                                     <td>{{ $item->email }}</td>
                                     <td class="action-table-data">
                                         <div class="edit-delete-action">
@@ -84,6 +86,7 @@
                                             </form>
                                         </div>
                                     </td>
+                                </tr>
                             @endforeach
                             <tr id="no-results" style="{{ count($supplier) ? 'display: none;' : '' }}">
                                 <td colspan="6" class="text-center">Nenhum fornecedor encontrado.</td>

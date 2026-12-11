@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Editar subcategoria')
+@section('title', 'Edit Subcategory')
 
 @section('content')
    <div class="content">

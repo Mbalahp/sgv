@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class CategoryController extends Controller
 {
+    // Lista categorias paginadas para a tabela administrativa.
     /**
      * Display a listing of the resource.
      */
@@ -18,11 +21,28 @@ class CategoryController extends Controller
         return view('admin.categories.list.index', compact('categories'));
     }
 
+    public function report(): Response
+    {
+        // Obtém todas as categorias por nome antes de gerar o PDF.
+        $categories = Category::orderBy('name')->get();
+
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(view('admin.categories.report.index', ['categories' => $categories])->render(), 'UTF-8');
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="relatorio-categorias.pdf"',
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
+        // Exibe o formulário vazio de criação.
         return view('admin.categories.create.index');
     }
 
@@ -31,12 +51,14 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        // Mantém apenas os campos preenchidos no formulário.
         Category::create($request->only([
             'name',
             'description',
         ]));
 
-        return redirect()->route('categories.index')->with('success', 'Categoria criada com sucesso.');
+        return redirect()->route('products.index')->with('success', 'Categoria criada com sucesso.');
+
     }
 
     /**
@@ -44,6 +66,7 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
+        // Usa o route model binding para mostrar os dados da categoria.
         return view('admin.categories.details.index', compact('category'));
     }
 
@@ -52,6 +75,7 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
+        // Envia a categoria existente para o formulário de edição.
         return view('admin.categories.edit.index', compact('category'));
     }
 
@@ -60,6 +84,7 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
+        // Atualiza somente os campos aceitos pelo formulário.
         $category->update($request->only([
             'name',
             'description',
@@ -73,6 +98,7 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        // Remove a categoria e redireciona com mensagem de sucesso.
         $category->delete();
 
         return redirect()->route('categories.index')->with('success', 'Categoria excluída com sucesso.');

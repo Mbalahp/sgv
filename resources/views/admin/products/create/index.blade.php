@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Novo Produto')
+@section('title', 'New Product')
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -35,39 +35,42 @@
                                         <div class="mb-3">
                                             <label class="form-label">Nome do produtos</label>
                                             <input type="text" name="name" class="form-control"
-                                                value="{{ old('name') }}">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6 col-12">
-                                        <div class="mb-3">
-                                            <label class="form-label">Preço de venda</label>
-                                            <input type="number" name="sellingPrice" class="form-control"
-                                                value="{{ old('sellingPrice') }}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-6 col-12">
-                                        <div class="mb-3">
-                                            <label class="form-label">Quantidade</label>
-                                            <input type="number" name="quantity" class="form-control"
-                                                value="{{ old('quantity') }}">
+                                                value="{{ old('name') }}" required>
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Preço de compra</label>
-                                            <input type="number" name="purchasePrice" class="form-control"
-                                                value="{{ old('purchasePrice') }}">
+                                            <input id="purchasePrice" type="number" name="purchasePrice"
+                                                class="form-control" value="{{ old('purchasePrice') }}" step="0.01"
+                                                min="0" required>
                                         </div>
                                     </div>
                                 </div>
-                                
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Preço de venda</label>
+                                            {{-- Campo somente leitura; o valor é calculado a partir do preço de compra. --}}
+                                            <input id="sellingPrice" type="number" name="sellingPrice"
+                                                class="form-control" value="{{ old('sellingPrice') }}" step="0.01"
+                                                readonly required>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Quantidade</label>
+                                            <input type="number" name="quantity" class="form-control"
+                                                value="{{ old('quantity') }}" required>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Categoria</label>
-                                            <select id="categories_id" name="categories_id" class="form-select">
+                                            {{-- Selecionar uma categoria ativa as subcategorias correspondentes. --}}
+                                            <select id="categories_id" name="categories_id" class="form-select" required>
                                                 <option value="">Selecione uma categoria</option>
                                                 @foreach ($categories as $category)
                                                     <option value="{{ $category->id }}"
@@ -75,13 +78,15 @@
                                                         {{ $category->name }}
                                                     </option>
                                                 @endforeach
-                                            </select> 
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Subcategoria</label>
-                                            <select id="subcategory_id" name="subcategory_id" class="form-select">
+                                            {{-- O campo começa desativado até que uma categoria seja selecionada. --}}
+                                            <select id="subcategory_id" name="subcategory_id" class="form-select"
+                                                required disabled>
                                                 <option value="">Selecione uma categoria primeiro</option>
                                                 @foreach ($subcategories as $subcategory)
                                                     <option value="{{ $subcategory->id }}"
@@ -93,19 +98,20 @@
                                             </select>
                                         </div>
                                     </div>
-                                </div>  
+                                </div>
+                                {{-- A marca fica sempre visível, mas só pode ser preenchida após selecionar uma subcategoria. --}}
                                 <div class="row">
-                                    <div class="col-sm-6 col-12">
+                                    <div class="col-sm-6 col-12" id="brand-field">
                                         <div class="mb-3">
-                                            <label class="form-label">Data de entrada</label>
-                                            <input type="date" name="entryDate" class="form-control"
-                                                value="{{ old('entryDate') }}">
+                                            <label for="brand" class="form-label">Marca</label>
+                                            <input id="brand" type="text" name="brand" class="form-control"
+                                                value="{{ old('brand') }}" maxlength="255" disabled required>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6 col-12">
+                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Fornecedor</label>
-                                            <select name="supplier_id" class="form-select">
+                                            <select name="supplier_id" class="form-select" required>
                                                 <option value="">Selecione um fornecedor</option>
                                                 @foreach ($suppliers as $supplier)
                                                     <option value="{{ $supplier->id }}"
@@ -116,11 +122,20 @@
                                             </select>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Data de fabrico</label>
+                                            <input type="date" name="manufacturingDate" class="form-control"
+                                                value="{{ old('manufacturingDate') }}" required>
+                                        </div>
+                                    </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Data de EXP</label>
                                             <input type="date" name="expirationDate" class="form-control"
-                                                value="{{ old('expirationDate') }}">
+                                                value="{{ old('expirationDate') }}" required>
                                         </div>
                                     </div>
                                 </div>

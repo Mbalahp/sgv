@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Subcategorias')
+@section('title', 'Subcategories')
 @section('content')
      <div class="content">
         <div class="page-header">
@@ -12,7 +12,11 @@
             <ul class="table-top-head">
                 <div class="page-btn">
                     <a href="{{ route('subcategories.create') }}" class="btn btn-primary"><i
-                            class="ti ti-circle-plus me-1"></i>Adicionar subcategoria</a>
+                            class="ti ti-circle-plus me-1"></i>Nova subcategoria</a>
+                </div>
+                <div class="page-btn import">
+                    <a href="{{ route('subcategories.report') }}" class="btn btn-primary color"><i data-feather="download"
+                            class="me-2"></i>Gerar relatorio</a>
                 </div>
             </ul>
         </div>

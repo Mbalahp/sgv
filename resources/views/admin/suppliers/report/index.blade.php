@@ -19,6 +19,7 @@
         <thead>
             <tr>
                 <th>Nome do fornecedor</th>
+                <th>Tipo de produto fornecido</th>
                 <th>Email</th>
                 <th>Contacto</th>
                 <th>Endereço</th>
@@ -29,6 +30,7 @@
             @forelse ($suppliers as $supplier)
                 <tr>
                     <td>{{ $supplier->name }}</td>
+                    <td>{{ $supplier->productType ?: 'N/A' }}</td>
                     <td>{{ $supplier->email }}</td>
                     <td>{{ $supplier->phone }}</td>
                     <td>{{ $supplier->address }}</td>
@@ -36,7 +38,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">Nenhum fornecedor cadastrado.</td>
+                    <td colspan="6">Nenhum fornecedor cadastrado.</td>
                 </tr>
             @endforelse
         </tbody>

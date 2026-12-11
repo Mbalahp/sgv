@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Suppliers Edit')
+@section('title', 'Edit Supplier')
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -50,6 +50,13 @@
                                 <label for="name" class="form-label">Endereço do fornecedor</label>
                                 <input id="name" type="number" name="nif" class="form-control"
                                     value="{{ old('nif', $supplier->nif) }}" required >
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-12">
+                            <div class="mb-3">
+                                <label for="productType" class="form-label">Tipo de produto fornecido</label>
+                                <input id="productType" type="text" name="productType" class="form-control"
+                                    value="{{ old('productType', $supplier->productType) }}" maxlength="255" required>
                             </div>
                         </div>
                     </div>
