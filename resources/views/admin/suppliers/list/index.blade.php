@@ -14,7 +14,7 @@
             <ul class="table-top-head">
                 <div class="page-btn">
                     <a href="{{ route('suppliers.create') }}" class="btn btn-primary"><i
-                            class="ti ti-circle-plus me-1"></i>Adicionar fornecedor</a>
+                            class="ti ti-circle-plus me-1"></i>Novo fornecedor</a>
                 </div>
                 <div class="page-btn import">
                     <a href="{{ route('suppliers.report') }}" class="btn btn-primary color"><i data-feather="download"

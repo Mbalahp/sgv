@@ -10,9 +10,6 @@
                 </div>
             </div>
             <ul class="table-top-head">
-                <li>
-                    <a data-bs-toggle="tooltip" data-bs-placement="top" title="Refresh"><i class="ti ti-refresh"></i></a>
-                </li>
             </ul>
         </div>
         <form action="{{ route('products.update', $product) }}" method="POST" class="add-product-form">
@@ -41,6 +38,16 @@
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
+                                            <label class="form-label">Quantidade</label>
+                                            <input type="number" name="quantity" class="form-control"
+                                                value="{{ old('quantity', $product->quantity) }}" required>
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                                <div class="row">
+                                     <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
                                             <label class="form-label">Preço de compra</label>
                                             <input id="purchasePrice" type="number" name="purchasePrice"
                                                 class="form-control"
@@ -48,8 +55,6 @@
                                                 step="0.01" min="0" required>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Preço de venda</label>
@@ -58,13 +63,6 @@
                                                 class="form-control"
                                                 value="{{ old('sellingPrice', $product->sellingPrice) }}"
                                                 step="0.01" readonly required>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6 col-12">
-                                        <div class="mb-3">
-                                            <label class="form-label">Quantidade</label>
-                                            <input type="number" name="quantity" class="form-control"
-                                                value="{{ old('quantity', $product->quantity) }}" required>
                                         </div>
                                     </div>
                                 </div>

@@ -125,11 +125,6 @@ class ProductController extends Controller
                     }
                 ),
             ],
-            'purchasePrice'     => ['required', 'numeric', 'min:0'],
-            'quantity'          => ['required', 'integer', 'min:0'],
-            'manufacturingDate' => ['required', 'date'],
-            'expirationDate'    => ['required', 'date', 'after:manufacturingDate'],
-            'brand'             => ['required', 'string', 'max:255'],
         ]);
 
         // O preço de venda é calculado no servidor; ignora qualquer valor vindo do formulário.
@@ -167,36 +162,41 @@ class ProductController extends Controller
         return view('admin.products.edit.index', compact('product', 'categories', 'subcategories', 'suppliers'));
     }
 
-    public function update(Request $request, Product $product)
-    {
-        // Repete as regras de criação antes de atualizar o produto.
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
-            'categories_id' => ['required', 'integer', 'exists:categories,id'],
-            'subcategory_id' => [
-                'required',
-                'integer',
-                Rule::exists('subcategories', 'id')->where(
-                    function (Builder $query) use ($request): void {
-                        $query->where('category_id', $request->input('categories_id'));
-                    }
-                ),
-            ],
-            'purchasePrice' => ['required', 'numeric', 'min:0'],
-            'quantity' => ['required', 'integer', 'min:0'],
-            'expirationDate' => ['required', 'date'],
-            'manufacturingDate' => ['required', 'date'],
-            'brand' => ['required', 'string', 'max:255'],
-        ]);
+   public function update(Request $request, Product $product)
+{
+    $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
+        'categories_id' => ['required', 'integer', 'exists:categories,id'],
+        'subcategory_id' => [
+            'required',
+            'integer',
+            Rule::exists('subcategories', 'id')->where(
+                function (Builder $query) use ($request): void {
+                    $query->where('category_id', $request->input('categories_id'));
+                }
+            ),
+        ],
+    ]);
 
-        // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
-        $validated['sellingPrice'] = round((float) $validated['purchasePrice'] * 1.5, 2);
+    $data = $request->only([
+        'name',
+        'supplier_id',
+        'categories_id',
+        'subcategory_id',
+        'purchasePrice',
+        'quantity',
+        'expirationDate',
+        'manufacturingDate',
+    ]);
 
-        $product->update($validated);
+    // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
+    $data['sellingPrice'] = round((float) $data['purchasePrice'] * 1.5, 2);
 
-        return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
-    }
+    $product->update($data);
+
+    return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
+}
 
     public function destroy(Product $product)
     {

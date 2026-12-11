@@ -40,8 +40,8 @@
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Contacto do cliente</label>
-                                            <input type="number" name="phone" class="form-control"
-                                                value="{{ old('phone') }}" required>
+                                            <input type="tel" name="phone" class="form-control"
+                                                value="{{ old('phone') }}" maxlength="16" required>
                                         </div>
                                     </div>
                                 </div>
@@ -49,8 +49,8 @@
                                     <div class="col-sm-12 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">NIF do cliente</label>
-                                            <input type="number" name="nif" class="form-control"
-                                                value="{{ old('nif') }}">
+                                            <input type="text" name="nif" class="form-control"
+                                                value="{{ old('nif') }}" maxlength="9" >
                                         </div>
                                     </div>
                                 </div>

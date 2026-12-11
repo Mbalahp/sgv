@@ -25,8 +25,8 @@
                          <div class="col-sm-6 col-12">
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Contacto do cliente</label>
-                                <input id="phone" type="number" name="phone" class="form-control"
-                                    value="{{ old('phone', $client->phone) }}" >
+                                <input id="phone" type="tel" name="phone" class="form-control"
+                                    value="{{ old('phone', $client->phone) }}" maxlength="16" >
                             </div>
                         </div>
                     </div>
@@ -35,7 +35,7 @@
                             <div class="mb-3">
                                 <label for="nif" class="form-label">NIF do cliente</label>
                                 <input id="nif" type="number" name="nif" class="form-control"
-                                    value="{{ old('nif', $client->nif) }}" >
+                                    value="{{ old('nif', $client->nif) }}" maxlength="9">
                             </div>
                         </div>
                     </div>

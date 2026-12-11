@@ -12,7 +12,7 @@
             <ul class="table-top-head">
                 <div class="page-btn">
                     <a href="{{ route('clients.create') }}" class="btn btn-primary"><i
-                            class="ti ti-circle-plus me-1"></i>Adicionar clientes</a>
+                            class="ti ti-circle-plus me-1"></i>Novo clientes</a>
                 </div>
                 <div class="page-btn import">
                     <a href="{{ route('clients.report') }}" class="btn btn-primary color"><i data-feather="download"

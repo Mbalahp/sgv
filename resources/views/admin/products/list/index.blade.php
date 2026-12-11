@@ -12,12 +12,13 @@
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <div class="page-btn">
                     <a href="{{ route('products.create') }}" class="btn btn-primary"><i
-                            class="ti ti-circle-plus me-1"></i>Adicionar produtos</a>
+                            class="ti ti-circle-plus me-1"></i>Novo produtos</a>
                 </div>
                 <div class="page-btn import">
                     <a href="{{ route('products.report') }}" class="btn btn-primary color"><i data-feather="download"
                             class="me-2"></i>Gerar relatorio</a>
                 </div>
+                <!--
                 <div class="page-btn">
                     <div class="dropdown">
                         <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown"
@@ -56,6 +57,7 @@
                         </ul>
                     </div>
                 </div>
+            -->
             </div>
         </div>
         <div class="card">

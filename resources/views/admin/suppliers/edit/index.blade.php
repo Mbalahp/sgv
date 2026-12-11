@@ -25,8 +25,8 @@
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Contacto do fornecedor</label>
-                                <input id="name" type="number" name="phone" class="form-control"
-                                    value="{{ old('phone', $supplier->phone) }}" required>
+                                <input id="name" type="tel" name="phone" class="form-control"
+                                    value="{{ old('phone', $supplier->phone) }}" required  maxlength="16" >
                             </div>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
                             <div class="mb-3">
                                 <label for="name" class="form-label">Endereço do fornecedor</label>
                                 <input id="name" type="number" name="nif" class="form-control"
-                                    value="{{ old('nif', $supplier->nif) }}" required >
+                                    value="{{ old('nif', $supplier->nif) }}" maxlength="10" required >
                             </div>
                         </div>
                         <div class="col-sm-6 col-12">
