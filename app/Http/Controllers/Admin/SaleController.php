@@ -32,7 +32,6 @@ class SaleController extends Controller
         $dompdf->loadHtml(view('admin.sales.report.index', ['products' => $sales])->render(), 'UTF-8');
         $dompdf->setPaper('A4', 'landscape');
         $dompdf->render();
-
         return response($dompdf->output(), 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
