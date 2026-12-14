@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a 0001_01_01_000002_create_jobs_table.
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

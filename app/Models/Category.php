@@ -1,5 +1,7 @@
 <?php
 
+// Model responsável pelas categorias dos produtos.
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,11 +19,13 @@ class Category extends Model
         'description',
     ];
 
+    // Uma categoria pode possuir vários produtos.
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'categories_id');
     }
 
+    // Uma categoria pode possuir várias subcategorias.
     public function subcategories(): HasMany
     {
         return $this->hasMany(Subcategory::class);

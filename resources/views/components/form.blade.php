@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- Componente de formulário. --}}
+@extends('layouts.admin.main')
 
 @section('title', 'New Client')
 

@@ -1,0 +1,393 @@
+{{-- Layout administrativo principal. --}}
+<!DOCTYPE html>
+<html lang="en" data-layout-mode="light_mode" @yield('html_attrs')>
+
+
+<!-- Mirrored from https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html by HTTrack Website Copier/3.x [XR&CO], Tue, 24 Nov 2026 19:52:32 GMT -->
+
+<head>
+
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dreams POS dashboard with sales, purchase, inventory and revenue overview for your business.">
+    <meta name="keywords"
+        content="inventory management, admin dashboard, bootstrap template, invoicing, estimates, business management, responsive admin, POS system">
+    <meta name="author" content="Dreams Technologies">
+    <meta name="robots" content="index, follow">
+    <title>@yield('title')</title>
+
+    <script src="{{ asset('build/assets/js/theme-script.js') }}"></script>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="{{ url('build/assets/img/favicon.png') }}">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url('build/assets/img/apple-touch-icon.png') }}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ asset('build/assets/css/bootstrap.min.css') }}">
+
+    <!-- Datetimepicker CSS -->
+
+    <!-- animation CSS -->
+    <link rel="stylesheet" href="{{ asset('build/assets/css/animate.css') }}">
+
+    <!-- Tabler Icon CSS -->
+    <link rel="preload" href="{{ asset('build/assets/plugins/tabler-icons/fonts/tabler-icons.woff2?v3.34.0') }}"
+        as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('build/assets/plugins/tabler-icons/tabler-icons.min.css') }}">
+
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="{{ asset('build/assets/plugins/fontawesome/css/fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/plugins/fontawesome/css/all.min.css') }}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ asset('build/assets/css/style.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('build/assets/plugins/flatpickr/flatpickr.min.css') }}">
+    <!-- Espaço para o ícone da pesquisa e alinhamento do footer -->
+    <style>
+        .search-set .search-input {
+            position: relative;
+        }
+
+        .search-set .search-input input.form-control {
+            padding-left: 36px !important;
+        }
+
+        .search-set .search-input .btn-searchset {
+            position: absolute;
+            left: 12px;
+            right: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-wrapper>footer,
+        .page-wrapper>.footer {
+            margin-top: auto;
+        }
+    </style>
+    @stack('styles')
+</head>
+
+<body class="@yield('body_class')">
+    <div id="global-loader">
+        <div class="whirly-loader"> </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+
+        <!-- Header -->
+        @include('layouts.admin.header')
+        <!-- /Header -->
+
+        <!-- Sidebar -->
+        @include('layouts.admin.sidebar')
+        <!-- /Sidebar -->
+
+        <!-- Horizontal Sidebar -->
+        @include('layouts.admin.navbar')
+        <!-- /Horizontal Sidebar -->
+
+        <!-- Two Col Sidebar -->
+        @include('layouts.admin.menu')
+        <!-- /Two Col Sidebar -->
+
+        <!-- Page Wrapper -->
+        <div class="page-wrapper @yield('page_class')">
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @yield('content')
+
+            <!-- Footer -->
+            {{--   @include('layouts.admin.footer') --}}
+            <!-- /Footer -->
+        </div>
+        <!-- /Page Wrapper -->
+
+    </div>
+    <!-- /Main Wrapper -->
+
+    <!-- Add Stock -->
+    <div class="modal fade" id="add-stock">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="page-title">
+                        <h4>Add Stock</h4>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Warehouse <span class="text-danger ms-1">*</span></label>
+                                    <select class="select">
+                                        <option>Select</option>
+                                        <option>Lobar Handy</option>
+                                        <option>Quaint Warehouse</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Store <span class="text-danger ms-1">*</span></label>
+                                    <select class="select">
+                                        <option>Select</option>
+                                        <option>Selosy</option>
+                                        <option>Logerro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Responsible Person <span
+                                            class="text-danger ms-1">*</span></label>
+                                    <select class="select">
+                                        <option>Select</option>
+                                        <option>Steven</option>
+                                        <option>Gravely</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="search-form mb-0">
+                                    <label class="form-label">Product <span class="text-danger ms-1">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control" placeholder="Select Product">
+                                        <i data-feather="search" class="feather-search"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-md btn-dark me-2" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-md btn-primary">Add Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- /Add Stock -->
+
+    <!-- Feather Icon JS -->
+    <script src="{{ asset('build/assets/js/feather.min.js') }}"></script>
+
+    <!-- Slimscroll JS -->
+    <script src="{{ asset('build/assets/plugins/simplebar/simplebar.min.js') }}"></script>
+
+    <!-- Bootstrap Core JS -->
+    <script src="{{ asset('build/assets/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- Select2 JS -->
+    <script src="{{ asset('build/assets/plugins/tom-select/js/tom-select.complete.min.js') }}"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ asset('build/assets/plugins/flatpickr/flatpickr.min.js') }}"></script>
+    <script src="{{ asset('build/assets/js/daterangepicker.js') }}"></script>
+    <script src="{{ asset('build/assets/js/script.js') }}"></script>
+
+    @stack('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+    const nameInput = document.getElementById('product_name');
+    if (!nameInput) return; // página sem formulário de venda
+
+    const idInput = document.getElementById('product_id');
+    const priceEl = document.getElementById('price');
+    const qtyEl = document.getElementById('quantity');
+    const totalEl = document.getElementById('total');
+    const paidEl = document.getElementById('paid');
+    const changeEl = document.getElementById('change');
+    const options = Array.from(document.querySelectorAll('#products-list option'));
+
+    const fmt = n => n.toLocaleString('pt-AO', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function atualizar() {
+        const match = options.find(o => o.value === nameInput.value);
+        const price = match ? parseFloat(match.dataset.price) : 0;
+        const stock = match ? parseInt(match.dataset.stock) : 0;
+        const qty = parseInt(qtyEl.value) || 0;
+        const total = price * qty;
+        const paid = parseFloat(paidEl.value) || 0;
+
+        idInput.value = match ? match.dataset.id : '';
+        nameInput.setCustomValidity(!match && nameInput.value ? 'Selecione um produto da lista.' : '');
+        qtyEl.setCustomValidity(match && qty > stock ? `Stock disponível: ${stock}.` : '');
+
+        priceEl.value = match ? fmt(price) : '';
+        totalEl.value = fmt(total);
+        changeEl.value = fmt(paid > total ? paid - total : 0);
+
+        paidEl.setCustomValidity(paid < total ? 'O valor pago é menor que o total a pagar.' : '');
+    }
+
+    nameInput.addEventListener('input', atualizar);
+    qtyEl.addEventListener('input', atualizar);
+    paidEl.addEventListener('input', atualizar);
+    atualizar();
+});
+    </script>
+    <script>
+        (function() {
+            const categorySelect = document.getElementById('categories_id');
+            const subcategorySelect = document.getElementById('subcategory_id');
+            const brandInput = document.getElementById('brand');
+            const purchasePriceInput = document.getElementById('purchasePrice');
+            const sellingPriceInput = document.getElementById('sellingPrice');
+
+            if (!categorySelect || !subcategorySelect) {
+                return;
+            }
+
+            const subcategoryOptions = Array.from(
+                subcategorySelect.querySelectorAll('option[data-category-id]')
+            );
+
+            function updateSubcategories(preserveSelection) {
+                const categoryId = categorySelect.value;
+                const selectedSubcategoryId = preserveSelection ? subcategorySelect.value : '';
+                // Mostra somente as subcategorias que pertencem à categoria selecionada.
+                const matchingSubcategories = subcategoryOptions.filter(
+                    (option) => option.dataset.categoryId === categoryId
+                );
+
+                subcategorySelect.replaceChildren(new Option(
+                    categoryId ? 'Selecione uma subcategoria' : 'Selecione uma categoria primeiro',
+                    ''
+                ));
+
+                matchingSubcategories.forEach((option) => {
+                    subcategorySelect.add(option.cloneNode(true));
+                });
+
+                subcategorySelect.disabled = categoryId === '';
+
+                if (matchingSubcategories.some((option) => option.value === selectedSubcategoryId)) {
+                    subcategorySelect.value = selectedSubcategoryId;
+                }
+
+                updateBrandAvailability();
+            }
+
+            function updateBrandAvailability() {
+                if (!brandInput) {
+                    return;
+                }
+
+                // A marca só fica disponível depois que uma subcategoria válida é selecionada.
+                const hasSubcategory = subcategorySelect.value !== '' && !subcategorySelect.disabled;
+                brandInput.disabled = !hasSubcategory;
+                brandInput.required = hasSubcategory;
+            }
+
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const purchasePrice = document.getElementById('purchasePrice');
+                const sellingPrice = document.getElementById('sellingPrice');
+
+                function calcularPrecoVenda() {
+                    const compra = parseFloat(purchasePrice.value) || 0;
+                    // Preço de venda = preço de compra + 50%
+                    sellingPrice.value = (compra * 1.5).toFixed(2);
+                }
+
+                purchasePrice.addEventListener('input', calcularPrecoVenda);
+                calcularPrecoVenda();
+            });
+
+
+            categorySelect.addEventListener('change', () => updateSubcategories(false));
+            subcategorySelect.addEventListener('change', updateBrandAvailability);
+            purchasePriceInput?.addEventListener('input', updateSellingPrice);
+            // Restaura a seleção ao carregar a página e aplica as regras iniciais.
+            updateSubcategories(true);
+            updateSellingPrice();
+        })();
+    </script>
+
+    <!-- Pesquisa nas tabelas -->
+    <script>
+        (function() {
+            function criarCampos() {
+                document.querySelectorAll('.card .search-input').forEach(function(box) {
+                    const card = box.closest('.card');
+                    if (box.querySelector('input') || !card || !card.querySelector('table')) return;
+
+                    const input = document.createElement('input');
+                    input.type = 'search';
+                    input.className = 'form-control';
+                    input.placeholder = 'Pesquisar...';
+                    input.autocomplete = 'off';
+                    box.prepend(input);
+                });
+            }
+
+            document.addEventListener('input', function(e) {
+                if (!e.target.matches('.search-input input')) return;
+
+                const card = e.target.closest('.card');
+                if (!card) return;
+
+                const q = e.target.value.toLowerCase().trim();
+
+                card.querySelectorAll('table tbody tr').forEach(function(tr) {
+                    if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
+
+                    const matches = !q || tr.textContent.toLowerCase().includes(q);
+                    tr.style.display = matches ? '' : 'none';
+                });
+            });
+
+            criarCampos();
+            window.addEventListener('load', criarCampos);
+
+            const observer = new MutationObserver(criarCampos);
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true
+            });
+        })();
+    </script>
+      <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
+        {{-- Dados dinâmicos enviados pelo controller para o gráfico. --}}
+        <script>
+            window.salesChartsData = {{ Illuminate\Support\Js::from([
+                'labels' => $chartLabels ?? [],
+                'sales' => $salesChartData ?? [],
+                'purchases' => $purchaseChartData ?? [],
+            ]) }};
+            window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
+        </script>
+        {{-- Configuração original do gráfico, agora alimentada por dados reais. --}}
+        <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+</body>
+
+
+<!-- Mirrored from https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html by HTTrack Website Copier/3.x [XR&CO], Tue, 24 Nov 2026 19:54:12 GMT -->
+
+</html>

@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a queue.
+
 return [
 
     /*

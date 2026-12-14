@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de categorias.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -21,6 +23,7 @@ class CategoryController extends Controller
         return view('admin.categories.list.index', compact('categories'));
     }
 
+    // Gera o relatório em PDF.
     public function report(): Response
     {
         // Obtém todas as categorias por nome antes de gerar o PDF.
@@ -57,7 +60,7 @@ class CategoryController extends Controller
             'description',
         ]));
 
-        return redirect()->route('products.index')->with('success', 'Categoria criada com sucesso.');
+        return redirect()->route('categories.index')->with('success', 'Categoria criada com sucesso.');
 
     }
 

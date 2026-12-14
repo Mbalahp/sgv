@@ -1,3 +1,4 @@
+{{-- Template do relatório PDF de clientes. --}}
 <!DOCTYPE html>
 <html lang="pt">
 <head>

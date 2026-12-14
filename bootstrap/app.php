@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a app.
+
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

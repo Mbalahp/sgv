@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a logging.
+
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;

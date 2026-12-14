@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de fornecedores.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -20,6 +22,7 @@ class SupplierController extends Controller
         return view('admin.suppliers.list.index', compact('supplier'));
     }
 
+    // Gera o relatório em PDF.
     public function report()
     {
         // Obtém fornecedores por nome antes de gerar o PDF.

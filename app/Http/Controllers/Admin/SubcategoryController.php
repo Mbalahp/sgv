@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de subcategorias.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -14,10 +16,12 @@ class SubcategoryController extends Controller
     public function index()
     {
         $subcategories = Subcategory::with('category')->latest()->paginate(10);
+        $categories = Category::orderBy('name')->get(['id', 'name']);
 
-        return view('admin.subCategories.list.index', compact('subcategories'));
+        return view('admin.subCategories.list.index', compact('subcategories', 'categories'));
     }
 
+    // Gera o relatório em PDF.
     public function report()
     {
         // Obtém subcategorias e categorias para montar o relatório PDF.
@@ -33,6 +37,7 @@ class SubcategoryController extends Controller
         ]);
     }
 
+    // Exibe o formulário de criação.
     public function create()
     {
         // Carrega as categorias disponíveis para o formulário.
@@ -41,6 +46,7 @@ class SubcategoryController extends Controller
         return view('admin.subCategories.create.index', compact('categories'));
     }
 
+    // Valida e cria um novo registro.
     public function store(Request $request)
     {
         // Cria a subcategoria com os campos aceitos pelo formulário.
@@ -50,9 +56,10 @@ class SubcategoryController extends Controller
             'description',
         ]));
 
-        return redirect()->route('products.index')->with('success', 'Subcategoria criada com sucesso.');
+        return redirect()->route('subcategories.index')->with('success', 'Subcategoria criada com sucesso.');
     }
 
+    // Exibe os detalhes do registro.
     public function show(Subcategory $subcategory)
     {
         // Carrega a categoria pai antes de exibir os detalhes.
@@ -61,6 +68,7 @@ class SubcategoryController extends Controller
         return view('admin.subCategories.details.index', compact('subcategory'));
     }
 
+    // Exibe o formulário de edição.
     public function edit(Subcategory $subcategory)
     {
         // Carrega categorias para permitir trocar a categoria pai.
@@ -69,6 +77,7 @@ class SubcategoryController extends Controller
         return view('admin.subCategories.edit.index', compact('subcategory', 'categories'));
     }
 
+    // Atualiza o registro existente.
     public function update(Request $request, Subcategory $subcategory)
     {
         // Atualiza a subcategoria com os campos aceitos pelo formulário.
@@ -81,6 +90,7 @@ class SubcategoryController extends Controller
         return redirect()->route('subcategories.index')->with('success', 'Subcategoria atualizada com sucesso.');
     }
 
+    // Remove o registro.
     public function destroy(Subcategory $subcategory)
     {
         // Remove a subcategoria e redireciona com mensagem de sucesso.

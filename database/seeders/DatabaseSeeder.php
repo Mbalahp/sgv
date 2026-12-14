@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a DatabaseSeeder.
+
 namespace Database\Seeders;
 
 use App\Models\User;

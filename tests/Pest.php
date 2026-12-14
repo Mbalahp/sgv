@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a Pest.
+
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

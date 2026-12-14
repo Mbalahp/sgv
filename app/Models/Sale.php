@@ -1,5 +1,7 @@
 <?php
 
+// Model responsável pelas vendas.
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -13,9 +15,12 @@ class Sale extends Model
         'client_id',
         'saleDate',
         'total',
+        'amountPaid',
+        'changeAmount',
         'notes',
     ];
 
+    // Converte a data e os valores monetários.
     protected function casts(): array
     {
         // Converte a data e o total para tipos adequados ao uso.
@@ -25,18 +30,21 @@ class Sale extends Model
         ];
     }
 
+    // Uma venda pode pertencer a um cliente.
     public function client(): BelongsTo
     {
         // Uma venda pode pertencer a um cliente.
         return $this->belongsTo(Client::class);
     }
 
+    // Uma venda pode conter vários itens.
     public function items(): HasMany
     {
         // Uma venda pode conter vários itens.
         return $this->hasMany(SaleItem::class);
     }
 
+    // Uma venda pode receber vários pagamentos.
     public function payments(): HasMany
     {
         // Uma venda pode receber vários pagamentos.

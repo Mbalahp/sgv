@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de listagem dos fornecedores. --}}
+@extends('layouts.admin.main')
 @section('title', 'Suppliers')
 @section('content')
     {{-- Esta blade serve pra listagem dos fornecedores e para apresentar as funções do CRUD --}}

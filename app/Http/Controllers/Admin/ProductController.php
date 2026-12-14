@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de produtos.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -15,6 +17,7 @@ use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
+    // Lista os registros e envia os dados para a view.
     public function index(Request $request)
     {
         $filters = [
@@ -85,6 +88,7 @@ class ProductController extends Controller
         ));
     }
 
+    // Gera o relatório em PDF.
     public function report()
     {
         $products = Product::with(['category', 'subcategory', 'supplier'])->orderBy('name')->get();
@@ -98,8 +102,10 @@ class ProductController extends Controller
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
         ]);
+
     }
 
+    // Exibe o formulário de criação.
     public function create()
     {
         $categories = Category::orderBy('name')->get();
@@ -109,14 +115,15 @@ class ProductController extends Controller
         return view('admin.products.create.index', compact('categories', 'subcategories', 'suppliers'));
     }
 
+    // Valida e cria um novo registro.
     public function store(Request $request)
     {
         // Valida os dados antes de gravar o produto e garante que a subcategoria pertence à categoria escolhida.
         $request->validate([
-            'name'              => ['required', 'string', 'max:255'],
-            'supplier_id'       => ['required', 'integer', 'exists:suppliers,id'],
-            'categories_id'     => ['required', 'integer', 'exists:categories,id'],
-            'subcategory_id'    => [
+            'name' => ['required', 'string', 'max:255'],
+            'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
+            'categories_id' => ['required', 'integer', 'exists:categories,id'],
+            'subcategory_id' => [
                 'required',
                 'integer',
                 Rule::exists('subcategories', 'id')->where(
@@ -148,11 +155,14 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Produto cadastrado com sucesso.');
     }
 
+    // Exibe os detalhes do registro.
     public function show(Product $product)
     {
+
         return view('admin.products.details.index', compact('product'));
     }
 
+    // Exibe o formulário de edição.
     public function edit(Product $product)
     {
         $categories = Category::orderBy('name')->get();
@@ -162,46 +172,67 @@ class ProductController extends Controller
         return view('admin.products.edit.index', compact('product', 'categories', 'subcategories', 'suppliers'));
     }
 
-   public function update(Request $request, Product $product)
-{
-    $request->validate([
-        'name' => ['required', 'string', 'max:255'],
-        'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
-        'categories_id' => ['required', 'integer', 'exists:categories,id'],
-        'subcategory_id' => [
-            'required',
-            'integer',
-            Rule::exists('subcategories', 'id')->where(
-                function (Builder $query) use ($request): void {
-                    $query->where('category_id', $request->input('categories_id'));
-                }
-            ),
-        ],
-    ]);
+    // Atualiza o registro existente.
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
+            'categories_id' => ['required', 'integer', 'exists:categories,id'],
+            'subcategory_id' => [
+                'required',
+                'integer',
+                Rule::exists('subcategories', 'id')->where(
+                    function (Builder $query) use ($request): void {
+                        $query->where('category_id', $request->input('categories_id'));
+                    }
+                ),
+            ],
+        ]);
 
-    $data = $request->only([
-        'name',
-        'supplier_id',
-        'categories_id',
-        'subcategory_id',
-        'purchasePrice',
-        'quantity',
-        'expirationDate',
-        'manufacturingDate',
-    ]);
+        $data = $request->only([
+            'name',
+            'supplier_id',
+            'categories_id',
+            'subcategory_id',
+            'purchasePrice',
+            'quantity',
+            'expirationDate',
+            'manufacturingDate',
+        ]);
 
-    // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
-    $data['sellingPrice'] = round((float) $data['purchasePrice'] * 1.5, 2);
+        // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
+        $data['sellingPrice'] = round((float) $data['purchasePrice'] * 1.5, 2);
 
-    $product->update($data);
+        $product->update($data);
 
-    return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
-}
+        return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
+    }
 
+    // Remove o registro.
     public function destroy(Product $product)
     {
         $product->delete();
 
         return redirect()->route('products.index')->with('success', 'Produto removido com sucesso.');
+    }
+
+    // Gera o relatório individual em PDF.
+    public function downloadPdf(Product $product)
+    {
+        $product->load(['category', 'subcategory', 'supplier']);
+
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(
+            view('admin.products.single-report.index', compact('product'))->render(),
+            'UTF-8'
+        );
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="ficha-produto-'.$product->id.'.pdf"',
+        ]);
     }
 }

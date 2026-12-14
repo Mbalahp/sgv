@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de criação de cliente. --}}
+@extends('layouts.admin.main')
 @section('title', 'New Client')
 
 

@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a AppServiceProvider.
+
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;

@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de edição da categoria. --}}
+@extends('layouts.admin.main')
 @section('title', 'Edit Category')
 
 @section('content')

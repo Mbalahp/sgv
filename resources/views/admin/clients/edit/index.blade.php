@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de edição do cliente. --}}
+@extends('layouts.admin.main')
 @section('title', 'Edit Clients')
 @section('content')
     <div class="content">

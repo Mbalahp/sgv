@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de clientes.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -21,6 +23,7 @@ class ClientController extends Controller
         return view('admin.clients.list.index', compact('clients'));
     }
 
+    // Gera o relatório em PDF.
     public function report(): Response
     {
         // Obtém os clientes por nome antes de gerar o relatório PDF.

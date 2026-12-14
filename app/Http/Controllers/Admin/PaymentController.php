@@ -1,5 +1,7 @@
 <?php
 
+// Controller administrativo responsável pelas operações de pagamentos.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;

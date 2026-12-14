@@ -1,0 +1,35 @@
+{
+    "files.associations": {
+        "*.blade.php": "blade"
+    },
+    "emmet.includeLanguages": {
+        "blade": "html"
+    },
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "on"
+    },
+    "editor.quickSuggestionsDelay": 0,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    "[php]": {
+        "editor.quickSuggestions": {
+            "other": "on",
+            "comments": "off",
+            "strings": "on"
+        },
+        "editor.suggestOnTriggerCharacters": true
+    },
+    "php.validate.enable": true,
+    "php.validate.executablePath": "C:\\xampp\\php\\php.exe",
+    "intelephense.environment.includePaths": [
+        "vendor",
+        "vendor/laravel/framework/src",
+        "vendor/laravel/framework"
+    ],
+    "intelephense.environment.phpVersion": "8.3.0",
+    "intelephense.completion.insertUseDeclaration": true,
+    "intelephense.completion.fullyQualifyGlobalConstantsAndFunctions": false,
+    "liveServer.settings.multiRootWorkspaceName": "sgv"
+}

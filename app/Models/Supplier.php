@@ -1,5 +1,7 @@
 <?php
 
+// Model responsável pelos fornecedores.
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +22,7 @@ class Supplier extends Model
         'address',
     ];
 
+    // Um fornecedor pode fornecer vários produtos.
     public function products(): HasMany
     {
         // Um fornecedor pode fornecer vários produtos.

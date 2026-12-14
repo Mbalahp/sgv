@@ -1,4 +1,5 @@
-@extends('layouts.blank.blank')
+{{-- Componente de alerta. --}}
+@extends('layouts.admin.main')
 @section('title', 'Error 404')
 @section('body_class', 'error-page')
 

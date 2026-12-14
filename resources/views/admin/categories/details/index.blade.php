@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de detalhes da categoria. --}}
+@extends('layouts.admin.main')
 @section('title', 'Category Details')
 @section('content')
     <div class="content">

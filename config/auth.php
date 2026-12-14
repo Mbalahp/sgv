@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a auth.
+
 use App\Models\User;
 
 return [

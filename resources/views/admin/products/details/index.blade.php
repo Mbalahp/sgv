@@ -1,5 +1,6 @@
-@extends('layouts.main')
-@section('title', 'Product Details')
+{{-- View de detalhes do produto. --}}
+@extends('layouts.admin.main')
+@section('title', 'Detalhes do Produto — ' . $product->name)
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -8,22 +9,37 @@
                     <h4>Detalhes do produto</h4>
                 </div>
             </div>
-            <ul class="table-top-head"></ul>
+            <ul class="table-top-head">
+                <div class="page-btn import">
+                    <a href="{{ route('products.singlepdf', $product->id) }}" class="btn btn-primary color">
+                        <i data-feather="download" class="me-2"></i>Gerar relatorio
+                    </a>
+                </div>
+            </ul>
         </div>
 
         <div class="card">
             <div class="card-body">
                 <div class="row justify-content-between align-items-center border-bottom mb-3 row-gap-4">
                     <div class="col-md-6">
-                        <div class="mb-2 invoice-logo">
-                        </div>
+                        <div class="mb-2 invoice-logo"></div>
                     </div>
                     <div class="col-md-6">
                         <div class="text-end mb-3">
                             <h5 class="text-gray mb-1">Produto <span class="text-primary">#{{ $product->id }}</span></h5>
-                            <p class="mb-1 fw-medium">Data de entrada: <span class="text-dark">{{ $product->created_at?->format('d/m/Y H:i') ?? 'N/A' }}</span></p>
-                            <p class="mb-1 fw-medium">Data de fabrico: <span class="text-dark">{{ $product->manufacturingDate ?: 'N/A' }}</span></p>
-                            <p class="mb-1 fw-medium">Validade: <span class="text-dark">{{ $product->expirationDate ?: 'N/A' }}</span></p>
+                            <p class="mb-1 fw-medium">Data de entrada:
+                                <span class="text-dark">{{ $product->created_at?->format('d/m/Y H:i') ?? 'N/A' }}</span>
+                            </p>
+                            <p class="mb-1 fw-medium">Data de fabrico:
+                                <span class="text-dark">
+                                    {{ $product->manufacturingDate ? \Carbon\Carbon::parse($product->manufacturingDate)->format('d/m/Y') : 'N/A' }}
+                                </span>
+                            </p>
+                            <p class="mb-1 fw-medium">Validade:
+                                <span class="text-dark">
+                                    {{ $product->expirationDate ? \Carbon\Carbon::parse($product->expirationDate)->format('d/m/Y') : 'N/A' }}
+                                </span>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -59,20 +75,18 @@
                     <p class="fw-medium">Preços do produto</p>
                     <div class="table-responsive mb-3">
                         <table class="table">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th></th>
-                                    <th class="text-end"></th>
-                                </tr>
-                            </thead>
                             <tbody>
                                 <tr>
                                     <td><h6>Preço de compra</h6></td>
-                                    <td class="text-gray-9 fw-medium text-end">{{ $product->purchasePrice ?? 'N/A' }}</td>
+                                    <td class="text-gray-9 fw-medium text-end">
+                                        {{ !is_null($product->purchasePrice) ? number_format((float) $product->purchasePrice, 2, ',', '.') . ' Kz' : 'N/A' }}
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><h6>Preço de venda</h6></td>
-                                    <td class="text-gray-9 fw-medium text-end">{{ $product->sellingPrice ?? 'N/A' }}</td>
+                                    <td class="text-gray-9 fw-medium text-end">
+                                        {{ !is_null($product->sellingPrice) ? number_format((float) $product->sellingPrice, 2, ',', '.') . ' Kz' : 'N/A' }}
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>

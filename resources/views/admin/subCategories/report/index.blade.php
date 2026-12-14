@@ -1,3 +1,4 @@
+{{-- Template do relatório PDF de subcategorias. --}}
 <!DOCTYPE html>
 <html lang="pt">
 <head>

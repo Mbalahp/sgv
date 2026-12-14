@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a database.
+
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 

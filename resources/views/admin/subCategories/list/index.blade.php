@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de listagem das subcategorias. --}}
+@extends('layouts.admin.main')
 @section('title', 'Subcategories')
 @section('content')
      <div class="content">
@@ -11,8 +12,10 @@
             </div>
             <ul class="table-top-head">
                 <div class="page-btn">
-                    <a href="{{ route('subcategories.create') }}" class="btn btn-primary"><i
-                            class="ti ti-circle-plus me-1"></i>Nova subcategoria</a>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                        data-bs-target="#add-subcategory">
+                        <i class="ti ti-circle-plus me-2"></i>Nova subcategoria
+                    </button>
                 </div>
                 <div class="page-btn import">
                     <a href="{{ route('subcategories.report') }}" class="btn btn-primary color"><i data-feather="download"
@@ -95,7 +98,54 @@
                     {{ $subcategories->links() }}
                 </div>
             </div>
+               <div class="modal fade" id="add-subcategory">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="page-title">
+                            <h4>Nova Subcategoria</h4>
+                        </div>
+                        <button type="button" class="close bg-danger text-white fs-16" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <form action="{{ route('subcategories.store') }}" method="POST">
+                        @csrf
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="category-name" class="form-label">
+                                    Subcategoria<span class="text-danger ms-1">*</span>
+                                </label>
+                                <input id="category-name" type="text" name="name" class="form-control"
+                                    value="{{ old('name') }}" maxlength="255" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category-description" class="form-label">Descrição</label>
+                                <input id="category-description" type="text" name="description" class="form-control"
+                                    value="{{ old('description') }}" maxlength="255">
+                            </div>
+                            <div class="mb-3">
+                                <label for="category_id" class="form-label">Categoria</label><span
+                                    class="text-danger ms-1">*</span>
+                                <select id="category_id" name="category_id" class="form-select" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}"
+                                            {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                            {{ $category->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Adicionar subcategoria</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-    <!-- Mobile Input -->
+        </div>
 @endsection
 

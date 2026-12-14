@@ -1,5 +1,7 @@
 <?php
 
+// Model responsável pelos usuários autenticados.
+
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;

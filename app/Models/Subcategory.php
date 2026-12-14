@@ -1,5 +1,7 @@
 <?php
 
+// Model responsável pelas subcategorias dos produtos.
+
 namespace App\Models;
 
 use Database\Factories\SubcategoryFactory;
@@ -22,11 +24,13 @@ class Subcategory extends Model
         'description',
     ];
 
+    // A subcategoria pertence a uma categoria.
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    // Uma subcategoria pode possuir vários produtos.
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);

@@ -1,147 +1,216 @@
 <?php
 
+// Controller administrativo responsável pelas operações de vendas.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Product;
 use App\Models\Sale;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class SaleController extends Controller
 {
-    // Lista vendas com cliente e total já pago.
+    // Lista os registros e envia os dados para a view.
     public function index(): View
     {
-        $sales = Sale::query()->with('client')->withSum('payments', 'amount')->latest('saleDate')->latest('id')->paginate(15);
+        $sales = Sale::query()->with('client')->latest('saleDate')->latest('id')->paginate(15);
 
         return view('admin.sales.list.index', compact('sales'));
     }
 
+    // Exibe o formulário de criação.
     public function create(): View
     {
-        // Carrega clientes e produtos para os campos do formulário.
         return view('admin.sales.create.index', [
             'sale' => null,
             'clients' => Client::query()->orderBy('name')->get(['id', 'name']),
-            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice']),
+            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
         ]);
     }
 
+    // Valida e cria um novo registro.
     public function store(Request $request): RedirectResponse
     {
-        // Recebe apenas os campos aceitos pelo formulário.
-        $saleData = $request->only(['client_id', 'sale_date', 'product_id', 'quantity', 'notes']);
-        Validator::make($saleData, [
-            'client_id' => ['nullable', 'integer', Rule::exists('clients_tables', 'id')->whereNull('deleted_at')],
-            'sale_date' => ['required', 'date'],
-            'product_id' => ['required', 'integer', Rule::exists('products', 'id')->whereNull('deleted_at')],
-            'quantity' => ['required', 'integer', 'min:1'],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ])->validate();
+        $saleData = $this->validated($request);
 
-        // A venda e o item são gravados juntos para evitar dados incompletos.
         $sale = DB::transaction(function () use ($saleData): Sale {
-            // Converte o preço para cêntimos para evitar erros de arredondamento.
-            $product = Product::query()->findOrFail($saleData['product_id']);
-            $unitPriceInCents = (int) round((float) $product->sellingPrice * 100);
-            $lineTotalInCents = $unitPriceInCents * (int) $saleData['quantity'];
+            // Bloqueia o produto para duas vendas não usarem o mesmo stock.
+            $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
+            $quantity = (int) $saleData['quantity'];
+
+            $this->checkStock($product, $quantity);
+
+            [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
+            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid']);
+
             $sale = Sale::create([
                 'client_id' => $saleData['client_id'] ?? null,
                 'saleDate' => $saleData['sale_date'],
-                'total' => number_format($lineTotalInCents / 100, 2, '.', ''),
+                'total' => $lineTotal,
+                'amountPaid' => $amountPaid,
+                'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
             $sale->items()->create([
                 'product_id' => $product->id,
                 'productName' => $product->name,
-                'quantity' => $saleData['quantity'],
-                'unitPrice' => number_format($unitPriceInCents / 100, 2, '.', ''),
-                'lineTotal' => number_format($lineTotalInCents / 100, 2, '.', ''),
+                'quantity' => $quantity,
+                'unitPrice' => $unitPrice,
+                'lineTotal' => $lineTotal,
             ]);
+
+            $product->decrement('quantity', $quantity);
 
             return $sale;
         });
 
-        return redirect()->route('sales.show', $sale)->with('success', 'Venda criada com sucesso.');
+        return redirect()->route('sales.show', $sale)->with('success', 'Venda registada e paga com sucesso.');
     }
 
+    // Exibe os detalhes do registro.
     public function show(Sale $sale): View
     {
-        // Carrega todas as relações necessárias à tela de detalhes.
-        $sale->load([
-            'client',
-            'items.product',
-            'payments' => fn (HasMany $query) => $query->latest('paidAt')->latest('id'),
-        ]);
+        $sale->load(['client', 'items.product']);
 
         return view('admin.sales.details.index', compact('sale'));
     }
 
+    // Exibe o formulário de edição.
     public function edit(Sale $sale): View
     {
-        // Carrega o item atual e as opções disponíveis para edição.
         $sale->load('items');
 
         return view('admin.sales.edit.index', [
             'sale' => $sale,
             'clients' => Client::query()->orderBy('name')->get(['id', 'name']),
-            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice']),
+            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
         ]);
     }
 
+    // Atualiza o registro existente.
     public function update(Request $request, Sale $sale): RedirectResponse
     {
-        // Recebe apenas os campos aceitos pelo formulário.
-        $saleData = $request->only(['client_id', 'sale_date', 'product_id', 'quantity', 'notes']);
-        Validator::make($saleData, [
-            'client_id' => ['nullable', 'integer', Rule::exists('clients_tables', 'id')->whereNull('deleted_at')],
-            'sale_date' => ['required', 'date'],
-            'product_id' => ['required', 'integer', Rule::exists('products', 'id')->whereNull('deleted_at')],
-            'quantity' => ['required', 'integer', 'min:1'],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ])->validate();
+        $saleData = $this->validated($request);
 
-        // Bloqueia a venda durante a atualização e recria o item atualizado.
         DB::transaction(function () use ($saleData, $sale): void {
-            $lockedSale = Sale::query()->lockForUpdate()->findOrFail($sale->id);
-            $product = Product::query()->findOrFail($saleData['product_id']);
-            $unitPriceInCents = (int) round((float) $product->sellingPrice * 100);
-            $lineTotalInCents = $unitPriceInCents * (int) $saleData['quantity'];
+            $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
+
+            // Devolve ao stock o que a venda antiga tinha tirado.
+            foreach ($lockedSale->items as $oldItem) {
+                if ($oldItem->product_id) {
+                    Product::whereKey($oldItem->product_id)->increment('quantity', $oldItem->quantity);
+                }
+            }
+
+            $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
+            $quantity = (int) $saleData['quantity'];
+
+            // Se falhar, a transação reverte tudo, incluindo o stock devolvido.
+            $this->checkStock($product, $quantity);
+
+            [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
+            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid']);
 
             $lockedSale->update([
                 'client_id' => $saleData['client_id'] ?? null,
                 'saleDate' => $saleData['sale_date'],
-                'total' => number_format($lineTotalInCents / 100, 2, '.', ''),
+                'total' => $lineTotal,
+                'amountPaid' => $amountPaid,
+                'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
             $lockedSale->items()->delete();
             $lockedSale->items()->create([
                 'product_id' => $product->id,
                 'productName' => $product->name,
-                'quantity' => $saleData['quantity'],
-                'unitPrice' => number_format($unitPriceInCents / 100, 2, '.', ''),
-                'lineTotal' => number_format($lineTotalInCents / 100, 2, '.', ''),
+                'quantity' => $quantity,
+                'unitPrice' => $unitPrice,
+                'lineTotal' => $lineTotal,
             ]);
+
+            $product->decrement('quantity', $quantity);
         });
 
         return redirect()->route('sales.show', $sale)->with('success', 'Venda atualizada com sucesso.');
     }
 
+    // Remove o registro.
     public function destroy(Sale $sale): RedirectResponse
     {
-        // Bloqueia a venda durante a remoção para proteger a operação.
         DB::transaction(function () use ($sale): void {
-            $lockedSale = Sale::query()->lockForUpdate()->findOrFail($sale->id);
+            $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
+
+            // Repõe o stock antes de remover a venda.
+            foreach ($lockedSale->items as $item) {
+                if ($item->product_id) {
+                    Product::whereKey($item->product_id)->increment('quantity', $item->quantity);
+                }
+            }
+
             $lockedSale->delete();
         });
 
         return redirect()->route('sales.index')->with('success', 'Venda removida com sucesso.');
+    }
+
+    // Recebe e valida apenas os campos aceitos pelo formulário.
+    private function validated(Request $request): array
+    {
+        $data = $request->only(['client_id', 'sale_date', 'product_id', 'quantity', 'amount_paid', 'notes']);
+
+        Validator::make($data, [
+            'client_id' => ['nullable', 'integer', Rule::exists('clients', 'id')->whereNull('deleted_at')],
+            'product_id' => ['required', 'integer', Rule::exists('products', 'id')->whereNull('deleted_at')],
+        ])->validate();
+
+        return $data;
+    }
+
+    // Verifica se há stock suficiente.
+    private function checkStock(Product $product, int $quantity): void
+    {
+        if ($product->quantity < $quantity) {
+            throw ValidationException::withMessages([
+                'quantity' => "Stock insuficiente (disponível: {$product->quantity}).",
+            ]);
+        }
+    }
+
+    // Calcula em cêntimos para evitar erros de arredondamento.
+    private function amounts(Product $product, int $quantity): array
+    {
+        $unitInCents = (int) round((float) $product->sellingPrice * 100);
+        $lineInCents = $unitInCents * $quantity;
+
+        return [
+            number_format($unitInCents / 100, 2, '.', ''),
+            number_format($lineInCents / 100, 2, '.', ''),
+        ];
+    }
+
+    // O pagamento é feito na venda, o valor pago tem de cobrir o total e o troco é a diferença.
+    private function payment(string $lineTotal, mixed $amountPaid): array
+    {
+        $totalInCents = (int) round((float) $lineTotal * 100);
+        $paidInCents = (int) round((float) $amountPaid * 100);
+
+        if ($paidInCents < $totalInCents) {
+            throw ValidationException::withMessages([
+                'amount_paid' => 'O valor pago é menor que o total a pagar.',
+            ]);
+        }
+
+        return [
+            number_format($paidInCents / 100, 2, '.', ''),
+            number_format(($paidInCents - $totalInCents) / 100, 2, '.', ''),
+        ];
     }
 }

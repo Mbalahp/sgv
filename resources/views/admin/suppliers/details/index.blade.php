@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de detalhes do fornecedor. --}}
+@extends('layouts.admin.main')
 @section('title', 'Supplier Details')
 @section('content')
     <div class="content">

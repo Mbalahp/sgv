@@ -1,5 +1,7 @@
 <?php
 
+// AUTOCOMMENT: Implementa a lógica relacionada a SubcategoryFactory.
+
 namespace Database\Factories;
 
 use App\Models\Category;

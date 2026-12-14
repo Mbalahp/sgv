@@ -1,4 +1,5 @@
-@extends('layouts.blank.blank')
+{{-- Página de erro 500. --}}
+@extends('layouts.admin.main')
 @section('title', 'Error 500')
 @section('body_class', 'error-page')
 

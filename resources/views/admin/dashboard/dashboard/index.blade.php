@@ -1,6 +1,8 @@
-@extends('layouts.main')
+{{-- View principal do dashboard administrativo. --}}
+@extends('layouts.admin.main')
 @section('title', 'Dashboard')
 @section('content')
+    {{-- Conteúdo principal do dashboard. --}}
     <div class="content">
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-2">
             <div class="mb-3">
@@ -8,6 +10,7 @@
             </div>
            
         </div>
+        {{-- Indicadores gerais de vendas, stock, compras e alertas. --}}
         <div class="row">
             <div class="col-xl-3 col-sm-6 col-12 d-flex">
                 <div class="card bg-primary sale-widget flex-fill">
@@ -18,8 +21,11 @@
                         <div class="ms-2">
                             <p class="text-white mb-1">Total de Vendas</p>
                             <div class="d-inline-flex align-items-center flex-wrap gap-2">
-                                <h4 class="text-white">0,00 Kz</h4>
-                                <span class="badge badge-soft-primary"><i class="ti ti-arrow-up me-1"></i>0%</span>
+                                <h4 class="text-white">{{ number_format($salesTotal ?? 0, 2, ',', '.') }} Kz</h4>
+                                <span class="badge badge-soft-primary">
+                                    <i class="ti ti-arrow-{{ ($salesChange ?? 0) >= 0 ? 'up' : 'down' }} me-1"></i>
+                                    {{ number_format(abs($salesChange ?? 0), 1, ',', '.') }}%
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -78,6 +84,7 @@
         </div>
 
 
+        {{-- Indicadores financeiros, produtos, fornecedores e clientes. --}}
         <div class="row">
 
             <!-- Profit -->
@@ -86,15 +93,20 @@
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
                             <div>
-                                <h4 class="mb-1">0,00 Kz</h4>
-                                <p>Lucro</p>
+                                <h4 class="mb-1">{{ number_format($profit ?? 0, 2, ',', '.') }} Kz</h4>
+                                <p>Balanço</p>
                             </div>
                             <span class="revenue-icon bg-cyan-transparent text-cyan">
                                 <i class="fa-solid fa-layer-group fs-16"></i>
                             </span>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <p class="mb-0"><span class="fs-13 fw-bold text-success">0%</span> face ao mês anterior</p>
+                            <p class="mb-0">
+                                <span class="fs-13 fw-bold {{ ($profitChange ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">
+                                    {{ number_format(abs($profitChange ?? 0), 1, ',', '.') }}%
+                                </span>
+                                face ao mês anterior
+                            </p>
 
                         </div>
                     </div>
@@ -175,6 +187,7 @@
 
         </div>
 
+        {{-- Gráfico dinâmico de compras e vendas. --}}
         <div class="row">
 
             <!-- Sales & Purchase -->
@@ -482,38 +495,36 @@
         </div>
 
         <div class="row">
-            <div class="col-xxl-4 col-md-12 d-flex">
+            <div class="col-xl-12 col-sm-12 col-12 d-flex">
                 <div class="card flex-fill">
-                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div class="d-inline-flex align-items-center">
-                            <span class="title-icon bg-soft-primary fs-16 me-2"><i class="ti ti-shopping-cart"></i></span>
-                            <h5 class="card-title mb-0">Vendas e Compras</h5>
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Compras e Vendas</h5>
+                        <div class="graph-sets">
+                            <ul class="mb-0">
+                                <li><span>Vendas</span></li>
+                                <li><span>Compras</span></li>
+                            </ul>
+                            <div class="dropdown">
+                                <a href="javascript:void(0);" id="sales-chart-period-label"
+                                    class="dropdown-toggle btn btn-sm btn-white"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Mês
+                                </a>
+                                <ul class="dropdown-menu p-3">
+                                    <li><a href="javascript:void(0);" class="dropdown-item"
+                                            data-chart-period="day">Dia</a></li>
+                                    <li><a href="javascript:void(0);" class="dropdown-item"
+                                            data-chart-period="week">Semana</a></li>
+                                    <li><a href="javascript:void(0);" class="dropdown-item"
+                                            data-chart-period="month">Mês</a></li>
+                                    <li><a href="javascript:void(0);" class="dropdown-item"
+                                            data-chart-period="year">Ano</a></li>
+                                </ul>
+                            </div>
                         </div>
-                        <ul class="nav btn-group custom-btn-group">
-                            <a class="btn btn-outline-light" href="javascript:void(0);">1D</a>
-                            <a class="btn btn-outline-light" href="javascript:void(0);">1S</a>
-                            <a class="btn btn-outline-light" href="javascript:void(0);">1M</a>
-                            <a class="btn btn-outline-light" href="javascript:void(0);">3M</a>
-                            <a class="btn btn-outline-light" href="javascript:void(0);">6M</a>
-                            <a class="btn btn-outline-light active" href="javascript:void(0);">1A</a>
-                        </ul>
                     </div>
                     <div class="card-body pb-0">
-                        <div>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="border p-2 br-8">
-                                    <p class="d-inline-flex align-items-center mb-1"><i
-                                            class="ti ti-circle-filled fs-8 text-primary-300 me-1"></i>Total de Compras</p>
-                                    <h4>{{ number_format($stockValue ?? 0, 2, ',', '.') }} Kz</h4>
-                                </div>
-                                <div class="border p-2 br-8">
-                                    <p class="d-inline-flex align-items-center mb-1"><i
-                                            class="ti ti-circle-filled fs-8 text-primary me-1"></i>Total de Vendas</p>
-                                    <h4>0,00 Kz</h4>
-                                </div>
-                            </div>
-                            <div id="sales-daychart"></div>
-                        </div>
+                        <div id="sales_charts"></div>
                     </div>
                 </div>
             </div>
@@ -1302,10 +1313,4 @@
         </div>
 
     </div>
-    @push('scripts')
-        <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
-        <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
-        <script src="{{ asset('build/assets/plugins/chartjs/chart.min.js') }}"></script>
-        <script src="{{ asset('build/assets/plugins/chartjs/chart-data.js') }}"></script>
-    @endpush
 @endsection

@@ -1,3 +1,4 @@
+{{-- Template do relatório PDF de categorias. --}}
 <!DOCTYPE html>
 <html lang="pt">
 <head>

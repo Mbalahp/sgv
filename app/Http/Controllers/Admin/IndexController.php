@@ -1,13 +1,19 @@
 <?php
 
+// Controller responsável pelos dados e indicadores do dashboard administrativo.
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Client;
 use App\Models\Product;
+use App\Models\Sale;
+use App\Models\SaleItem;
 use App\Models\Supplier;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -19,6 +25,7 @@ class IndexController extends Controller
 
     private const EXPIRING_SOON_DAYS = 30;
 
+    // Lista os registros e envia os dados para a view.
     public function index(): View
     {
         // Totais apresentados no dashboard.
@@ -49,6 +56,34 @@ class IndexController extends Controller
         $expiringSoonCount = $expiringSoonProducts->count();
         $products = Product::latest()->get();
 
+        $salesTotal = (float) Sale::sum('total');
+        $salesCost = (float) SaleItem::query()
+            ->join('products', 'sale_items.product_id', '=', 'products.id')
+            ->sum(DB::raw('sale_items.quantity * products.purchasePrice'));
+        $profit = $salesTotal - $salesCost;
+
+        $currentMonthStart = now()->startOfMonth();
+        $currentMonthEnd = now()->endOfMonth();
+        $previousMonthStart = now()->subMonth()->startOfMonth();
+        $previousMonthEnd = now()->subMonth()->endOfMonth();
+        $currentMonthSales = (float) Sale::whereBetween('saleDate', [
+            $currentMonthStart,
+            $currentMonthEnd,
+        ])
+            ->sum('total');
+        $previousMonthSales = (float) Sale::whereBetween('saleDate', [
+            $previousMonthStart,
+            $previousMonthEnd,
+        ])
+            ->sum('total');
+        $currentMonthProfit = $this->profitForPeriod($currentMonthStart, $currentMonthEnd);
+        $previousMonthProfit = $this->profitForPeriod($previousMonthStart, $previousMonthEnd);
+
+        $salesChange = $this->percentageChange($currentMonthSales, $previousMonthSales);
+        $profitChange = $this->percentageChange($currentMonthProfit, $previousMonthProfit);
+
+        $chartData = $this->salesAndPurchasesForPeriod('month');
+
         // Envia os valores para a página do dashboard.
         return view('admin.dashboard.dashboard.index', [
             'clientsCount' => $clientsCount,
@@ -62,9 +97,135 @@ class IndexController extends Controller
             'expiringSoonProducts' => $expiringSoonProducts,
             'expiringSoonCount' => $expiringSoonCount,
             'products' => $products,
+            'salesTotal' => $salesTotal,
+            'profit' => $profit,
+            'salesChange' => $salesChange,
+            'profitChange' => $profitChange,
+            'chartLabels' => $chartData['labels'],
+            'salesChartData' => $chartData['sales'],
+            'purchaseChartData' => $chartData['purchases'],
         ]);
     }
 
+    // Devolve os valores atuais para atualizar o gráfico sem recarregar a página.
+    public function chartData(Request $request): JsonResponse
+    {
+        $filters = $request->validate([
+            'period' => ['nullable', 'in:day,week,month,year'],
+        ]);
+
+        return response()->json(
+            $this->salesAndPurchasesForPeriod($filters['period'] ?? 'month')
+        );
+    }
+
+    /**
+     * Agrupa vendas e compras pelos últimos nove intervalos selecionados no gráfico.
+     *
+     * @param  'day'|'week'|'month'|'year'  $period
+     * @return array{labels: array<int, string>, sales: array<int, float>, purchases: array<int, float>}
+     */
+    private function salesAndPurchasesForPeriod(string $period): array
+    {
+        $now = now();
+        $monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+        $buckets = [];
+
+        for ($offset = 8; $offset >= 0; $offset--) {
+            if ($period === 'day') {
+                $start = $now->copy()->startOfDay()->subDays($offset);
+                $end = $start->copy()->endOfDay();
+                $label = $start->format('d/m');
+            } elseif ($period === 'week') {
+                $start = $now->copy()->startOfWeek()->subWeeks($offset);
+                $end = $start->copy()->endOfWeek();
+                $label = $start->format('d/m').' - '.$end->format('d/m');
+            } elseif ($period === 'month') {
+                $start = $now->copy()->startOfMonth()->subMonths($offset);
+                $end = $start->copy()->endOfMonth();
+                $label = $monthNames[$start->month - 1].' '.$start->format('Y');
+            } else {
+                $start = $now->copy()->startOfYear()->subYears($offset);
+                $end = $start->copy()->endOfYear();
+                $label = $start->format('Y');
+            }
+
+            $buckets[] = [
+                'start' => $start,
+                'key' => $this->chartPeriodKey($start, $period),
+                'label' => $label,
+            ];
+        }
+
+        $chartStart = $buckets[0]['start'];
+        $chartEnd = $now->copy()->endOfDay();
+        $salesByPeriod = Sale::query()
+            ->whereBetween('saleDate', [$chartStart, $chartEnd])
+            ->get(['saleDate', 'total'])
+            ->groupBy(fn (Sale $sale): string => $this->chartPeriodKey($sale->saleDate, $period))
+            ->map(fn ($items): float => (float) $items->sum('total'));
+        // Sem registos de entradas, as compras refletem produtos criados e o respetivo stock atual.
+        $purchasesByPeriod = Product::query()
+            ->whereBetween('created_at', [$chartStart, $chartEnd])
+            ->get(['created_at', 'purchasePrice', 'quantity'])
+            ->groupBy(fn (Product $product): string => $this->chartPeriodKey($product->created_at, $period))
+            ->map(fn ($items): float => (float) $items->sum(
+                fn (Product $product): float => (float) $product->purchasePrice * (int) $product->quantity
+            ));
+
+        $labels = [];
+        $salesData = [];
+        $purchaseData = [];
+
+        foreach ($buckets as $bucket) {
+            $labels[] = $bucket['label'];
+            $salesData[] = (float) ($salesByPeriod[$bucket['key']] ?? 0);
+            $purchaseData[] = (float) ($purchasesByPeriod[$bucket['key']] ?? 0);
+        }
+
+        return [
+            'labels' => $labels,
+            'sales' => $salesData,
+            'purchases' => $purchaseData,
+        ];
+    }
+
+    /**
+     * Gera uma chave consistente para agrupar registros dentro do intervalo selecionado.
+     *
+     * @param  'day'|'week'|'month'|'year'  $period
+     */
+    private function chartPeriodKey(CarbonInterface $date, string $period): string
+    {
+        return match ($period) {
+            'day' => $date->format('Y-m-d'),
+            'week' => $date->format('o-W'),
+            'month' => $date->format('Y-m'),
+            'year' => $date->format('Y'),
+        };
+    }
+
+    // Calcula o balanço de um período.
+    private function profitForPeriod(CarbonInterface $start, CarbonInterface $end): float
+    {
+        return (float) SaleItem::query()
+            ->join('sales', 'sale_items.sale_id', '=', 'sales.id')
+            ->join('products', 'sale_items.product_id', '=', 'products.id')
+            ->whereBetween('sales.saleDate', [$start, $end])
+            ->sum(DB::raw('sale_items.lineTotal - sale_items.quantity * products.purchasePrice'));
+    }
+
+    // Calcula a variação percentual entre dois valores.
+    private function percentageChange(float $current, float $previous): float
+    {
+        if ($previous === 0.0) {
+            return $current > 0 ? 100.0 : 0.0;
+        }
+
+        return (($current - $previous) / $previous) * 100;
+    }
+
+    // Calcula os dados e filtros do inventário.
     public function inventory(Request $request): View
     {
         // Lê os filtros da URL e verifica se os valores são válidos.

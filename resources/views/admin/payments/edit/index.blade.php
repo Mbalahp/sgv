@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de edição do pagamento. --}}
+@extends('layouts.admin.main')
 @section('title', 'Editar pagamento')
 @section('content')
     <div class="content">

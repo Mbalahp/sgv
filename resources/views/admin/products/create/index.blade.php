@@ -1,4 +1,5 @@
-@extends('layouts.main')
+{{-- View de criação de produto. --}}
+@extends('layouts.admin.main')
 @section('title', 'New Product')
 @section('content')
     <div class="content">
