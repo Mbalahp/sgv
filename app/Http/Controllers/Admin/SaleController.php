@@ -26,17 +26,17 @@ class SaleController extends Controller
 
         return view('admin.sales.list.index', compact('sales'));
     }
-     public function report()
+    public function report()
     {
+        $sales = Sale::orderBy('id')->get();
         $dompdf = new Dompdf;
-        $dompdf->loadHtml(view('admin.sales.report.index', ['products' => $sales])->render(), 'UTF-8');
+        $dompdf->loadHtml(view('admin.sales.report.index', ['sales' => $sales])->render(), 'UTF-8');
         $dompdf->setPaper('A4', 'landscape');
         $dompdf->render();
         return response($dompdf->output(), 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
         ]);
-
     }
 
 

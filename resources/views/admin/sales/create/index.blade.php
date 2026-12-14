@@ -27,16 +27,8 @@
             @csrf
             <div class="card">
                 <div class="card-body">
-                    @if ($errors->any())
-                        <div class="alert alert-danger">
-                            @foreach ($errors->all() as $error)
-                                <div>{{ $error }}</div>
-                            @endforeach
-                        </div>
-                    @endif
-
                     <div class="row">
-                        {{-- Input de pesqusia dos clientes--}}
+                        {{-- Input de pesqusia dos clientes --}}
                         <div class="row align-items-end g-3 mb-2">
                             <div class="col-md-10">
                                 <label for="client_type" class="form-label">Cliente</label>
@@ -62,7 +54,7 @@
                             </div>
                         </div>
 
-                        {{-- Barra de pesquisa--}}
+                        {{-- Barra de pesquisa --}}
                         <div class="row g-3 mb-3 d-none" id="registered_client_box">
                             <div class="col-md-12">
                                 <label for="client_search" class="form-label">Pesquisar cliente</label>
@@ -120,11 +112,14 @@
                     </div>
                 </div>
 
-                <div class="card-footer d-flex justify-content-end">
-                    <a href="{{ route('sales.index') }}" class="btn btn-secondary me-2">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Registar venda</button>
-                </div>
-            </div>
+                <div class="col-lg-12">
+                    <div class="d-flex align-items-center justify-content-end mb-4">
+                        <div class="page-btn">
+                            <button type="submit" class="btn btn-primary">Registar venda</button>
+                        </div>
+                       
+                    </div>
         </form>
     </div>
+
 @endsection

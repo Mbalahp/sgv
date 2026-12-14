@@ -26,6 +26,8 @@ Route::get('categories/report', [CategoryController::class, 'report'])->name('ca
 Route::get('subcategories/report', [SubcategoryController::class, 'report'])->name('subcategories.report');
 // Rota para gerar o relatório PDF de clientes.
 Route::get('clients/report', [ClientController::class, 'report'])->name('clients.report');
+// Rota para gerar o relatório PDF de vendas.
+Route::get('sales/report', [SaleController::class, 'report'])->name('sales.report');
 
 // Recursos CRUD dos módulos administrativos.
 // Rotas CRUD de fornecedores.

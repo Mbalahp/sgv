@@ -8,10 +8,16 @@
                 <h4 class="fw-bold">Vendas</h4>
                 <h6>Listagem de vendas registadas</h6>
             </div>
-            <div class="page-btn">
-                <a href="{{ route('sales.create') }}" class="btn btn-primary">
-                    <i class="ti ti-circle-plus me-1"></i>Nova venda
-                </a>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="page-btn">
+                    <a href="{{ route('sales.create') }}" class="btn btn-primary">
+                        <i class="ti ti-circle-plus me-1"></i>Nova venda
+                    </a>
+                </div>
+                <div class="page-btn import">
+                    <a href="{{ route('sales.report') }}" class="btn btn-primary color"><i data-feather="download"
+                            class="me-2"></i>Gerar relatorio</a>
+                </div>
             </div>
         </div>
 
@@ -67,8 +73,7 @@
                                                 <i data-feather="trash-2" class="feather-trash-2"></i>
                                             </a>
                                             <form id="delete-form-{{ $sale->id }}"
-                                                action="{{ route('sales.destroy', $sale) }}" method="POST"
-                                                class="d-none">
+                                                action="{{ route('sales.destroy', $sale) }}" method="POST" class="d-none">
                                                 @csrf
                                                 @method('DELETE')
                                             </form>
@@ -76,6 +81,35 @@
                                     </td>
                                 </tr>
                             @empty
+                            <td colspan="4">
+									<table class="table-borderless w-100 table-fit">
+										<tr>
+											<td class="fw-bold">Sub Total :</td>
+											<td class="text-end">$700.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Discount :</td>
+											<td class="text-end">-$50.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Shipping :</td>
+											<td class="text-end">0.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Tax (5%) :</td>
+											<td class="text-end">$5.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Total Bill :</td>
+											<td class="text-end">$655.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Due :</td>
+											<td class="text-end">$0.00</td>
+										</tr>
+										<tr>
+											<td class="fw-bold">Total Payable :</td>
+											<td class="text-end">$655.00</td>
                                 <tr>
                                     <td colspan="7" class="text-center text-muted py-4">Ainda não existem vendas.</td>
                                 </tr>
