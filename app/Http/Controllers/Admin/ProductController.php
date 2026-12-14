@@ -136,7 +136,7 @@ class ProductController extends Controller
 
         // O preço de venda é calculado no servidor; ignora qualquer valor vindo do formulário.
         $request->merge([
-            'sellingPrice' => round((float) $request->input('purchasePrice') * 1.5, 2),
+            'sellingPrice' => round((float) $request->input('purchasePrice') * 1.3, 2),
         ]);
 
         Product::create($request->only([

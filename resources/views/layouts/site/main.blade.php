@@ -21,6 +21,7 @@
        
     </div>
     @include('layouts.site.header')
+    @include('layouts.site.navbar')
     @yield('content')
     @include('layouts.site.footer')
     <script src="{{ asset('siteAssets/js/jquery-3.3.1.min.js') }}"></script>

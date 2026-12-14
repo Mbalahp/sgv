@@ -1,4 +1,3 @@
-{{-- Layout administrativo principal. --}}
 <!DOCTYPE html>
 <html lang="en" data-layout-mode="light_mode" @yield('html_attrs')>
 
@@ -76,6 +75,15 @@
         .page-wrapper>footer,
         .page-wrapper>.footer {
             margin-top: auto;
+        }
+    </style>
+    <style>
+        .client-search-panel {
+            display: none;
+        }
+
+        .client-search-toggle:checked~.client-search-panel {
+            display: block;
         }
     </style>
     @stack('styles')
@@ -209,48 +217,49 @@
     <script src="{{ asset('build/assets/js/script.js') }}"></script>
 
     @stack('scripts')
+    {{-- Pesquisa de produtos no formularioa de vendas --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-    const nameInput = document.getElementById('product_name');
-    if (!nameInput) return; // página sem formulário de venda
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('product_name');
+            if (!nameInput) return; // página sem formulário de venda
 
-    const idInput = document.getElementById('product_id');
-    const priceEl = document.getElementById('price');
-    const qtyEl = document.getElementById('quantity');
-    const totalEl = document.getElementById('total');
-    const paidEl = document.getElementById('paid');
-    const changeEl = document.getElementById('change');
-    const options = Array.from(document.querySelectorAll('#products-list option'));
+            const idInput = document.getElementById('product_id');
+            const priceEl = document.getElementById('price');
+            const qtyEl = document.getElementById('quantity');
+            const totalEl = document.getElementById('total');
+            const paidEl = document.getElementById('paid');
+            const changeEl = document.getElementById('change');
+            const options = Array.from(document.querySelectorAll('#products-list option'));
 
-    const fmt = n => n.toLocaleString('pt-AO', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+            const fmt = n => n.toLocaleString('pt-AO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
 
-    function atualizar() {
-        const match = options.find(o => o.value === nameInput.value);
-        const price = match ? parseFloat(match.dataset.price) : 0;
-        const stock = match ? parseInt(match.dataset.stock) : 0;
-        const qty = parseInt(qtyEl.value) || 0;
-        const total = price * qty;
-        const paid = parseFloat(paidEl.value) || 0;
+            function atualizar() {
+                const match = options.find(o => o.value === nameInput.value);
+                const price = match ? parseFloat(match.dataset.price) : 0;
+                const stock = match ? parseInt(match.dataset.stock) : 0;
+                const qty = parseInt(qtyEl.value) || 0;
+                const total = price * qty;
+                const paid = parseFloat(paidEl.value) || 0;
 
-        idInput.value = match ? match.dataset.id : '';
-        nameInput.setCustomValidity(!match && nameInput.value ? 'Selecione um produto da lista.' : '');
-        qtyEl.setCustomValidity(match && qty > stock ? `Stock disponível: ${stock}.` : '');
+                idInput.value = match ? match.dataset.id : '';
+                nameInput.setCustomValidity(!match && nameInput.value ? 'Selecione um produto da lista.' : '');
+                qtyEl.setCustomValidity(match && qty > stock ? `Stock disponível: ${stock}.` : '');
 
-        priceEl.value = match ? fmt(price) : '';
-        totalEl.value = fmt(total);
-        changeEl.value = fmt(paid > total ? paid - total : 0);
+                priceEl.value = match ? fmt(price) : '';
+                totalEl.value = fmt(total);
+                changeEl.value = fmt(paid > total ? paid - total : 0);
 
-        paidEl.setCustomValidity(paid < total ? 'O valor pago é menor que o total a pagar.' : '');
-    }
+                paidEl.setCustomValidity(paid < total ? 'O valor pago é menor que o total a pagar.' : '');
+            }
 
-    nameInput.addEventListener('input', atualizar);
-    qtyEl.addEventListener('input', atualizar);
-    paidEl.addEventListener('input', atualizar);
-    atualizar();
-});
+            nameInput.addEventListener('input', atualizar);
+            qtyEl.addEventListener('input', atualizar);
+            paidEl.addEventListener('input', atualizar);
+            atualizar();
+        });
     </script>
     <script>
         (function() {
@@ -373,19 +382,21 @@
             });
         })();
     </script>
-      <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
-        {{-- Dados dinâmicos enviados pelo controller para o gráfico. --}}
-        <script>
-            window.salesChartsData = {{ Illuminate\Support\Js::from([
+    <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
+    {{-- Dados dinâmicos enviados pelo controller para o gráfico. --}}
+    <script>
+        window.salesChartsData =
+            {{ Illuminate\Support\Js::from([
                 'labels' => $chartLabels ?? [],
                 'sales' => $salesChartData ?? [],
                 'purchases' => $purchaseChartData ?? [],
             ]) }};
-            window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
-        </script>
-        {{-- Configuração original do gráfico, agora alimentada por dados reais. --}}
-        <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+        window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
+    </script>
+    {{-- Configuração original do gráfico, agora alimentada por dados dinamicos. --}}
+    <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
 </body>
+
 
 
 <!-- Mirrored from https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html by HTTrack Website Copier/3.x [XR&CO], Tue, 24 Nov 2026 19:54:12 GMT -->

@@ -11,6 +11,7 @@ use App\Models\Sale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Dompdf\Dompdf;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -25,13 +26,38 @@ class SaleController extends Controller
 
         return view('admin.sales.list.index', compact('sales'));
     }
+     public function report()
+    {
+        $dompdf = new Dompdf;
+        $dompdf->loadHtml(view('admin.sales.report.index', ['products' => $sales])->render(), 'UTF-8');
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
+        ]);
+
+    }
+
 
     // Exibe o formulário de criação.
     public function create(): View
     {
+        $clients = Client::query()
+            ->orderBy('name')
+            ->get(['id', 'name', 'phone', 'nif']);
+
+        $consumidorFinal = $clients->first(function ($client) {
+            $name = mb_strtolower(trim((string) $client->name));
+
+            return in_array($name, ['consumidor final', 'cliente final', 'balcao', 'balcão'], true);
+        });
+
         return view('admin.sales.create.index', [
             'sale' => null,
-            'clients' => Client::query()->orderBy('name')->get(['id', 'name']),
+            'clients' => $clients,
+            'consumidorFinalId' => $consumidorFinal?->id ?? '',
             'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
         ]);
     }
@@ -44,21 +70,24 @@ class SaleController extends Controller
         $sale = DB::transaction(function () use ($saleData): Sale {
             // Bloqueia o produto para duas vendas não usarem o mesmo stock.
             $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
-            $quantity = (int) $saleData['quantity'];
+            $quantity = (int) ($saleData['quantity'] ?? 1);
 
             $this->checkStock($product, $quantity);
 
             [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
-            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid']);
+            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
+
+            $clientId = $this->resolveClientId($saleData);
 
             $sale = Sale::create([
-                'client_id' => $saleData['client_id'] ?? null,
-                'saleDate' => $saleData['sale_date'],
+                'client_id' => $clientId,
+                'saleDate' => $saleData['sale_date'] ?? now(),
                 'total' => $lineTotal,
                 'amountPaid' => $amountPaid,
                 'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
+
             $sale->items()->create([
                 'product_id' => $product->id,
                 'productName' => $product->name,
@@ -90,7 +119,7 @@ class SaleController extends Controller
 
         return view('admin.sales.edit.index', [
             'sale' => $sale,
-            'clients' => Client::query()->orderBy('name')->get(['id', 'name']),
+            'clients' => Client::query()->orderBy('name')->get(['id', 'name', 'phone', 'nif']),
             'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
         ]);
     }
@@ -111,22 +140,25 @@ class SaleController extends Controller
             }
 
             $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
-            $quantity = (int) $saleData['quantity'];
+            $quantity = (int) ($saleData['quantity'] ?? 1);
 
             // Se falhar, a transação reverte tudo, incluindo o stock devolvido.
             $this->checkStock($product, $quantity);
 
             [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
-            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid']);
+            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
+
+            $clientId = $this->resolveClientId($saleData);
 
             $lockedSale->update([
-                'client_id' => $saleData['client_id'] ?? null,
-                'saleDate' => $saleData['sale_date'],
+                'client_id' => $clientId,
+                'saleDate' => $saleData['sale_date'] ?? $lockedSale->saleDate,
                 'total' => $lineTotal,
                 'amountPaid' => $amountPaid,
                 'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
+
             $lockedSale->items()->delete();
             $lockedSale->items()->create([
                 'product_id' => $product->id,
@@ -164,14 +196,58 @@ class SaleController extends Controller
     // Recebe e valida apenas os campos aceitos pelo formulário.
     private function validated(Request $request): array
     {
-        $data = $request->only(['client_id', 'sale_date', 'product_id', 'quantity', 'amount_paid', 'notes']);
+        $data = $request->only([
+            'client_type',
+            'client_search',
+            'client_id',
+            'sale_date',
+            'product_id',
+            'quantity',
+            'amount_paid',
+            'notes',
+        ]);
+
+        $data['client_type'] = in_array($data['client_type'] ?? null, ['final', 'registered'], true)
+            ? $data['client_type']
+            : 'final';
+
+        $data['client_search'] = isset($data['client_search'])
+            ? trim((string) $data['client_search'])
+            : null;
 
         Validator::make($data, [
+            'client_type' => ['nullable', Rule::in(['final', 'registered'])],
+            'client_search' => ['nullable', 'string', 'max:255'],
             'client_id' => ['nullable', 'integer', Rule::exists('clients', 'id')->whereNull('deleted_at')],
             'product_id' => ['required', 'integer', Rule::exists('products', 'id')->whereNull('deleted_at')],
         ])->validate();
 
         return $data;
+    }
+
+    // Determina o client_id conforme o tipo de cliente e o termo pesquisado.
+    private function resolveClientId(array $saleData): ?int
+    {
+        if (($saleData['client_type'] ?? 'final') !== 'registered') {
+            return !empty($saleData['client_id']) ? (int) $saleData['client_id'] : null;
+        }
+
+        $term = trim((string) ($saleData['client_search'] ?? ''));
+
+        if ($term !== '') {
+            $client = Client::query()
+                ->where('nif', $term)
+                ->orWhere('phone', $term)
+                ->orWhere('name', 'like', "%{$term}%")
+                ->orderByRaw('CASE WHEN nif = ? OR phone = ? THEN 0 ELSE 1 END', [$term, $term])
+                ->first();
+
+            if ($client) {
+                return (int) $client->id;
+            }
+        }
+
+        return !empty($saleData['client_id']) ? (int) $saleData['client_id'] : null;
     }
 
     // Verifica se há stock suficiente.

@@ -1,7 +1,9 @@
 {{-- Rodapé do layout público. --}}
 <footer>
+
     <div class="subscribe-section">
         <div class="container">
+              <!--
             <div class="row">
                 <div class="col-12">
                     <div class="subscribe-content">
@@ -202,8 +204,11 @@
                     </div>
                 </div>
             </div>
+            
             <div class="row">
+               
                 <div class="col">
+                   
                     <div class="call-us">
                         <img src="{{ asset('siteAssets') }}/images/call-us.jpg" alt="" class="bg-img bg-left">
                         <div class="footer-banner-content">
@@ -257,8 +262,11 @@
                     </div>
                 </div>
             </div>
+        
         </div>
+          -->
     </div>
+  
     <div class="sub-footer">
         <div class="container">
             <div class="row">

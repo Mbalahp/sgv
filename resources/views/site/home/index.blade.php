@@ -5,6 +5,7 @@
 <!-- feature section start -->
 <section class="upper-part">
     <div class="container">
+        <!--
         <div class="row partition">
             <div class="col-xl-4 col-lg-6 col-md-12">
                 <div class="blog-box blog-pattern">
@@ -216,26 +217,12 @@
         </div>
     </div>
 </section>
+-->
 <!-- feature section end -->
 
 
 <!-- banner section start -->
-<section class="section-b-space banner">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="banner-content">
-                    <h6>promoção de verão</h6>
-                    <h2>Já conferiu nossas <span>ofertas da semana?</span></h2>
-                    <h4>sempre economizando seu dinheiro</h4>
-                    <div class="banner-btn">
-                        <h6>use seu código promocional <span>save101</span> e aproveite a oferta</h6>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+
 <!-- banner section start -->
 
 
@@ -3878,220 +3865,17 @@
 
 
 <!-- banner section start -->
-<section class="section-b-space banner-sec landscape-layout ">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-2 col-6 pe-0">
-                <a href="#">
-                    <div class="left-banner">
-                        <h2>5% off</h2>
-                        <img src="{{ asset('siteAssets') }}/images/banner/5.png" class=" img-fluid" alt="">
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-7 col-12 ps-0 order-class">
-                <div class="center-banner">
-                    <div class="center">
-                        <a href="#"><img src="{{ asset('siteAssets') }}/images/banner/4.jpg" alt="" class=" img-fluid"></a>
-                    </div>
-                    <div class="contain-left">
-                        <div>
-                            <h4>hoje</h4>
-                            <h4><span>money savers</span></h4>
-                        </div>
-                    </div>
-                    <div class="contain-right">
-                        <div>
-                            <a href="#"><h6>Richard McClintock</h6></a>
-                            <h5>$963.00</h5>
-                            <h6><span>promocao ending</span></h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-6">
-                <a href="#">
-                    <div class="right-banner">
-                        <div>
-                            <h5>promoção de verão</h5>
-                            <h2>promocao</h2>
-                            <h6>economize 30%</h6>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
+
 <!-- banner section end -->
 
 
 <!-- detail section start -->
-<section class="">
-    <div class="container">
-        <div class="row partition-3">
-            <div class="col-xl-4 col-md-6">
-                <div class="blog-box blog-pattern">
-                    <div class="blog-white contact">
-                        <h5>need help? contact us</h5>
-                        <h3>info@bigboost.com</h3>
-                        <div class="contact-form">
-                            <h5><span>fale conosco</span></h5>
-                            <form class="theme-form">
-                                <div class="form-group">
-                                    <input type="email" class="form-control" id="exampleInputEmail1"  placeholder="Seu nome">
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control" id="exampleInputEmail2" placeholder="Número">
-                                </div>
-                                <div class="form-group">
-                                    <textarea class="form-control" id="exampleFormControlTextarea1" placeholder="mensagem" rows="3"></textarea>
-                                </div>
-                                <button type="submit" class="btn btn-solid btn-block">send um enquary</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-12 order-cls">
-                <div class="blog-box blog-pattern blog">
-                    <div class="blog-white">
-                        <h2 class="title">success story</h2>
-                        <div class="slide-1">
-                            <div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/4.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/5.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/6.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/1.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/2.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="media">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/blog/multi-category/3.jpg" class=" img-fluid me-3" alt=""></a>
-                                    <div class="media-body blog-info blog-vertical">
-                                        <div>
-                                            <a href="#"><h5>25 july 2018</h5></a>
-                                            <h6>pela: admin, 0 comment</h6>
-                                            <p>Um depoimento sobre uma compra segura e satisfatória.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-md-6">
-                <div class="blog-box blog-pattern">
-                    <div class="blog-white app-white">
-                        <h5>download o <span>bigboost app</span></h5>
-                        <div class="app-buttons">
-                            <a href="#"><img src="{{ asset('siteAssets') }}/images/app/app-storw.png" class=" img-fluid" alt=""></a>
-                            <a href="#"><img src="{{ asset('siteAssets') }}/images/app/play-store.png" class=" img-fluid" alt=""></a>
-                        </div>
-                        <img src="{{ asset('siteAssets') }}/images/app/1.png" class=" img-fluid mobile1" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+
 <!-- detail section end -->
 
 
 <!-- logo section start -->
-<section class=" section-b-space logo">
-    <div class="container">
-        <h2 class="title">trusted brand</h2>
-        <div class="logo-4 border-logo">
-            <div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/1.png" class=" img-fluid" alt="">
-                </div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/2.png" class=" img-fluid" alt="">
-                </div>
-            </div>
-            <div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/3.png" class=" img-fluid" alt="">
-                </div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/4.png" class=" img-fluid" alt="">
-                </div>
-            </div>
-            <div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/5.png" class=" img-fluid" alt="">
-                </div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/6.png" class=" img-fluid" alt="">
-                </div>
-            </div>
-            <div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/7.png" class=" img-fluid" alt="">
-                </div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/8.png" class=" img-fluid" alt="">
-                </div>
-            </div>
-            <div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/2.png" class=" img-fluid" alt="">
-                </div>
-                <div class="logo-img">
-                    <img src="{{ asset('siteAssets') }}/images/logo/3.png" class=" img-fluid" alt="">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+
 <!-- logo section end -->
 
 

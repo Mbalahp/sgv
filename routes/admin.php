@@ -44,5 +44,6 @@ Route::get('dashboard/chart-data', [IndexController::class, 'chartData'])->name(
 Route::resource('clients', ClientController::class);
 // Rotas CRUD de vendas.
 Route::resource('sales', SaleController::class);
-// Rotas CRUD de pagamentos.
-Route::resource('payments', PaymentController::class);
+//Rota para Pesquisa dos clientes dentro do input.
+Route::get('/clients/buscar-codigo', [ClientController::class, 'findByCode'])
+    ->name('clients.findByCode');
