@@ -40,7 +40,6 @@
                             <tr>
                                 <th>Venda</th>
                                 <th>Data</th>
-                                <th>Cliente</th>
                                 <th>Total</th>
                                 <th>Pago</th>
                                 <th>Troco</th>
@@ -52,7 +51,6 @@
                                 <tr>
                                     <td>#{{ $sale->id }}</td>
                                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
-                                    <td>{{ $sale->client?->name ?? 'Venda sem cliente' }}</td>
                                     <td>{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
                                     <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>
                                     <td>{{ number_format((float) $sale->changeAmount, 2, ',', '.') }}</td>
@@ -81,35 +79,6 @@
                                     </td>
                                 </tr>
                             @empty
-                            <td colspan="4">
-									<table class="table-borderless w-100 table-fit">
-										<tr>
-											<td class="fw-bold">Sub Total :</td>
-											<td class="text-end">$700.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Discount :</td>
-											<td class="text-end">-$50.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Shipping :</td>
-											<td class="text-end">0.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Tax (5%) :</td>
-											<td class="text-end">$5.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Total Bill :</td>
-											<td class="text-end">$655.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Due :</td>
-											<td class="text-end">$0.00</td>
-										</tr>
-										<tr>
-											<td class="fw-bold">Total Payable :</td>
-											<td class="text-end">$655.00</td>
                                 <tr>
                                     <td colspan="7" class="text-center text-muted py-4">Ainda não existem vendas.</td>
                                 </tr>

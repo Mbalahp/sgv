@@ -9,6 +9,7 @@ use App\Models\Category;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -54,6 +55,12 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
+        ], [
+            'name.unique' => 'Este nome já está cadastrado.',
+        ]);
+
         // Mantém apenas os campos preenchidos no formulário.
         Category::create($request->only([
             'name',
@@ -87,6 +94,12 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique('categories', 'name')->ignore($category->id)],
+        ], [
+            'name.unique' => 'Este nome já está cadastrado.',
+        ]);
+
         // Atualiza somente os campos aceitos pelo formulário.
         $category->update($request->only([
             'name',

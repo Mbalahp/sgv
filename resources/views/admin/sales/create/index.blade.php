@@ -1,19 +1,6 @@
 {{-- View de criação de venda. --}}
 @extends('layouts.admin.main')
 @section('title', 'Nova venda')
-
-@push('styles')
-    <style>
-        .client-search-box {
-            display: none;
-        }
-
-        .client-search-toggle:checked~.client-search-box {
-            display: block;
-        }
-    </style>
-@endpush
-
 @section('content')
     <div class="content">
         <div class="page-header">
@@ -31,38 +18,7 @@
                         {{-- Input de pesqusia dos clientes --}}
                         <div class="row align-items-end g-3 mb-2">
                             <div class="col-md-10">
-                                <label for="client_type" class="form-label">Cliente</label>
-                                <select name="client_type" id="client_type" class="form-select">
-                                    <option value="final" {{ old('client_type', 'final') === 'final' ? 'selected' : '' }}>
-                                        Consumidor Final
-                                    </option>
-                                    <option value="registered" {{ old('client_type') === 'registered' ? 'selected' : '' }}>
-                                        Cliente Registado
-                                    </option>
-                                </select>
-                                <input type="hidden"name="client_id" id="client_id"
-                                    value="{{ old('client_id', $consumidorFinalId ?? '') }}">
-                            </div>
-
-                            <div class="col-md-auto">
-                                <label for="btn-toggle-client-search" class="form-label d-block">&nbsp;</label>
-                                <button type="button" name="toggle_client_search" id="btn-toggle-client-search"
-                                    class="btn btn-outline-secondary text-nowrap"
-                                    onclick="const box = document.getElementById('registered_client_box'); box.classList.toggle('d-none'); const inp = document.getElementById('client_search'); if (!box.classList.contains('d-none') && inp) inp.focus();">
-                                    Pesquisar cliente
-                                </button>
-                            </div>
-                        </div>
-
-                        {{-- Barra de pesquisa --}}
-                        <div class="row g-3 mb-3 d-none" id="registered_client_box">
-                            <div class="col-md-12">
-                                <label for="client_search" class="form-label">Pesquisar cliente</label>
-                                <input type="text"name="client_search" id="client_search"
-                                    value="{{ old('client_search') }}" class="form-control"
-                                    placeholder="Digite o NIF, contacto ou nome do cliente..." autocomplete="off">
-                                <small class="form-text text-muted">Digite o NIF, contacto ou nome do cliente
-                                    registado.</small>
+                              <h4>Consumidor final</h4>
                             </div>
                         </div>
                         <div class="col-md-6 mb-3">
@@ -117,7 +73,7 @@
                         <div class="page-btn">
                             <button type="submit" class="btn btn-primary">Registar venda</button>
                         </div>
-                       
+
                     </div>
         </form>
     </div>

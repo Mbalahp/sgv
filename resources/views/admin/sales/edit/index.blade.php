@@ -2,12 +2,6 @@
 @extends('layouts.admin.main')
 @section('title', 'Editar venda')
 @section('content')
-    @php
-        $item = $sale->items->first();
-        $selectedId = old('product_id', $item?->product_id);
-        $selectedProduct = $products->firstWhere('id', $selectedId);
-    @endphp
-
     <div class="content">
         <div class="page-header">
             <div class="page-title">
@@ -21,26 +15,7 @@
             @method('PUT')
             <div class="card">
                 <div class="card-body">
-                    @if ($errors->any())
-                        <div class="alert alert-danger">
-                            @foreach ($errors->all() as $error)
-                                <div>{{ $error }}</div>
-                            @endforeach
-                        </div>
-                    @endif
-
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="client_id" class="form-label">Cliente</label>
-                            <select id="client_id" name="client_id" class="form-select">
-                                <option value="">Venda sem cliente</option>
-                                @foreach ($clients as $client)
-                                    <option value="{{ $client->id }}" @selected(old('client_id', $sale->client_id) == $client->id)>
-                                        {{ $client->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
                         <div class="col-md-6 mb-3">
                             <label for="sale_date" class="form-label">Data da venda</label>
                             <input id="sale_date" name="sale_date" type="date" class="form-control"
@@ -102,7 +77,6 @@
                 </div>
 
                 <div class="card-footer d-flex justify-content-end">
-                    <a href="{{ route('sales.show', $sale) }}" class="btn btn-secondary me-2">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Guardar alterações</button>
                 </div>
             </div>

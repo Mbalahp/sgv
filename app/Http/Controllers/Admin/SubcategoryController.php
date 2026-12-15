@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Subcategory;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SubcategoryController extends Controller
 {
@@ -49,6 +50,12 @@ class SubcategoryController extends Controller
     // Valida e cria um novo registro.
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:subcategories,name'],
+        ], [
+            'name.unique' => 'Este nome já está cadastrado.',
+        ]);
+
         // Cria a subcategoria com os campos aceitos pelo formulário.
         Subcategory::create($request->only([
             'category_id',
@@ -80,6 +87,12 @@ class SubcategoryController extends Controller
     // Atualiza o registro existente.
     public function update(Request $request, Subcategory $subcategory)
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique('subcategories', 'name')->ignore($subcategory->id)],
+        ], [
+            'name.unique' => 'Este nome já está cadastrado.',
+        ]);
+
         // Atualiza a subcategoria com os campos aceitos pelo formulário.
         $subcategory->update($request->only([
             'category_id',

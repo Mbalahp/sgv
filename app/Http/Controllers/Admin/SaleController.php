@@ -76,10 +76,8 @@ class SaleController extends Controller
             [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
             [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
 
-            $clientId = $this->resolveClientId($saleData);
-
+         
             $sale = Sale::create([
-                'client_id' => $clientId,
                 'saleDate' => $saleData['sale_date'] ?? now(),
                 'total' => $lineTotal,
                 'amountPaid' => $amountPaid,
@@ -147,10 +145,9 @@ class SaleController extends Controller
             [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
             [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
 
-            $clientId = $this->resolveClientId($saleData);
+         
 
             $lockedSale->update([
-                'client_id' => $clientId,
                 'saleDate' => $saleData['sale_date'] ?? $lockedSale->saleDate,
                 'total' => $lineTotal,
                 'amountPaid' => $amountPaid,
@@ -223,32 +220,6 @@ class SaleController extends Controller
 
         return $data;
     }
-
-    // Determina o client_id conforme o tipo de cliente e o termo pesquisado.
-    private function resolveClientId(array $saleData): ?int
-    {
-        if (($saleData['client_type'] ?? 'final') !== 'registered') {
-            return !empty($saleData['client_id']) ? (int) $saleData['client_id'] : null;
-        }
-
-        $term = trim((string) ($saleData['client_search'] ?? ''));
-
-        if ($term !== '') {
-            $client = Client::query()
-                ->where('nif', $term)
-                ->orWhere('phone', $term)
-                ->orWhere('name', 'like', "%{$term}%")
-                ->orderByRaw('CASE WHEN nif = ? OR phone = ? THEN 0 ELSE 1 END', [$term, $term])
-                ->first();
-
-            if ($client) {
-                return (int) $client->id;
-            }
-        }
-
-        return !empty($saleData['client_id']) ? (int) $saleData['client_id'] : null;
-    }
-
     // Verifica se há stock suficiente.
     private function checkStock(Product $product, int $quantity): void
     {

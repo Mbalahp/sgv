@@ -22,6 +22,9 @@
                                 <label for="name" class="form-label">Nome da categoria</label>
                                 <input id="name" type="text" name="name" class="form-control"
                                     value="{{ old('name', $category->name) }}" >
+                                @error('name')
+                                    <div class="text-danger small">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                          <div class="col-sm-6 col-12">

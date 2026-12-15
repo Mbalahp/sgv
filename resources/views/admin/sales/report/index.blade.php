@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Relatório de clientes</title>
+    <title>Relatório de vendas</title>
     <style>
         body {
             font-family: DejaVu Sans, sans-serif;
@@ -58,7 +58,6 @@
                 <tr>
                     <td>#{{ $sale->id }}</td>
                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
-                    <td>{{ $sale->client?->name ?? 'Venda sem cliente' }}</td>
                     <td>{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
                     <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>
                     <td>{{ number_format((float) $sale->changeAmount, 2, ',', '.') }}</td>

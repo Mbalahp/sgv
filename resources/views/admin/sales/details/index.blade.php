@@ -17,10 +17,6 @@
         <div class="card">
             <div class="card-body">
                 <div class="row mb-4">
-                    <div class="col-md-6">
-                        <h6>Cliente</h6>
-                        <p>{{ $sale->client?->name ?? 'Consumidor final' }}</p>
-                    </div>
                     <div class="col-md-6 text-md-end">
                         <p class="mb-1">Total: <strong>{{ number_format((float) $sale->total, 2, ',', '.') }}</strong></p>
                     </div>
@@ -61,15 +57,12 @@
                         <div class="icon-head text-center">
                         </div>
                         <div class="text-center info text-center">
-                            <h6></h6>
-                            <p class="mb-0">{{ $sale->client?->name ?? 'Consumidor final' }}</p>
+                            <h6>Consumidor final</h6>
                         </div>
                         <div class="tax-invoice">
                             <h6 class="text-center">Tax Invoice</h6>
                             <div class="row">
                                 <div class="col-sm-12 col-md-6">
-                                    <div class="invoice-user-name"><span>Nome:
-                                            {{ $sale->client?->name ?? 'Consumidor final' }}</span></div>
                                     <div class="invoice-user-name"><span>Fatura numero: </span>{{ $sale->id }}</div>
                                 </div>
                                 <div class="col-sm-12 col-md-6">
