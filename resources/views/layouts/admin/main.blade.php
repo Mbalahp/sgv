@@ -266,9 +266,6 @@
             const categorySelect = document.getElementById('categories_id');
             const subcategorySelect = document.getElementById('subcategory_id');
             const brandInput = document.getElementById('brand');
-            const purchasePriceInput = document.getElementById('purchasePrice');
-            const sellingPriceInput = document.getElementById('sellingPrice');
-
             if (!categorySelect || !subcategorySelect) {
                 return;
             }
@@ -315,27 +312,10 @@
             }
 
 
-            document.addEventListener('DOMContentLoaded', function() {
-                const purchasePrice = document.getElementById('purchasePrice');
-                const sellingPrice = document.getElementById('sellingPrice');
-
-                function calcularPrecoVenda() {
-                    const compra = parseFloat(purchasePrice.value) || 0;
-                    // Preço de venda = preço de compra + 50%
-                    sellingPrice.value = (compra * 1.5).toFixed(2);
-                }
-
-                purchasePrice.addEventListener('input', calcularPrecoVenda);
-                calcularPrecoVenda();
-            });
-
-
             categorySelect.addEventListener('change', () => updateSubcategories(false));
             subcategorySelect.addEventListener('change', updateBrandAvailability);
-            purchasePriceInput?.addEventListener('input', updateSellingPrice);
             // Restaura a seleção ao carregar a página e aplica as regras iniciais.
             updateSubcategories(true);
-            updateSellingPrice();
         })();
     </script>
 

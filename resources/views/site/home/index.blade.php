@@ -1,3883 +1,445 @@
-{{-- View da página inicial pública. --}}
+{{-- Página inicial pública da loja. --}}
 @extends('layouts.site.main')
-@section('title', 'BigBoost')
+@section('title', 'Início')
 @section('content')
-<!-- feature section start -->
-<section class="upper-part">
-    <div class="container">
-        <!--
-        <div class="row partition">
-            <div class="col-xl-4 col-lg-6 col-md-12">
-                <div class="blog-box blog-pattern">
-                    <div class="blog-white feature-sec">
-                        <h2 class="title">nossas ofertas em destaque</h2>
-                        <div class="feature-block">
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured1.jpg"  alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>economize 30%</h5></a>
-                                </div>
-                            </div>
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured2.jpg" alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>por apenas $99</h5></a>
-                                </div>
-                            </div>
+
+    <!-- ===== DESTAQUES ===== -->
+    <section class="hero" aria-label="Ofertas em destaque">
+        <div class="wrap">
+            <div class="hero-grid">
+                <div class="deal-carousel" id="dealCarousel" aria-roledescription="carrossel" aria-label="Oferta do dia">
+                    <div class="deal-slide active">
+                        <div class="deal-media">
+                            <img src="{{ asset('siteAssets/img/hero-electronics.jpg') }}"
+                                alt="Portáteis, monitores e aparelhos electrónicos em promoção">
                         </div>
-                        <div class="feature-block">
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured3.jpg"  alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>economize 20%</h5></a>
-                                </div>
+                        <div class="deal-body">
+                            <span class="tag tag-gold">Dias da Tecnologia</span>
+                            <h2>Poupe até 40% em electrónica</h2>
+                            <p>Portáteis, telemóveis, câmaras e muito mais, com preços reduzidos durante uma semana.</p>
+                            <div class="deal-price">Preços a partir de <span class="big">5.000 Kz</span> <s>8.500 Kz</s>
                             </div>
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured4.jpg" alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>entrega em 2 dias</h5></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="feature-block">
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured5.jpg"  alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>60% de desconto</h5></a>
-                                </div>
-                            </div>
-                            <div class="media">
-                                <a href="#"><img class="me-3  img-fluid" src="{{ asset('siteAssets') }}/images/featured/featured6.jpg" alt="Imagem ilustrativa"></a>
-                                <div class="media-body">
-                                    <a href="#"><h5>20% de desconto em brinquedos</h5></a>
-                                </div>
-                            </div>
+                            <a class="btn-bz btn-gold" href="#maisVendidos">Ver electrónica
+                                <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </a>
                         </div>
                     </div>
+
+                    <div class="deal-slide">
+                        <div class="deal-media">
+                            <img src="{{ asset('siteAssets/img/hero-audio.jpg') }}"
+                                alt="Auscultadores e colunas portáteis">
+                        </div>
+                        <div class="deal-body">
+                            <span class="tag tag-gold">Som de qualidade</span>
+                            <h2>Áudio para o dia a dia</h2>
+                            <p>Auscultadores com cancelamento de ruído, colunas portáteis e auriculares sem fios.</p>
+                            <div class="deal-price">Auscultadores Aurora <span class="big">125.000 Kz</span>
+                                <s>185.000 Kz</s>
+                            </div>
+                            <a class="btn-bz btn-gold" href="#maisVendidos">Ver áudio
+                                <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="deal-slide">
+                        <div class="deal-media">
+                            <img src="{{ asset('siteAssets/img/hero-home.jpg') }}"
+                                alt="Electrodomésticos e equipamentos para a casa">
+                        </div>
+                        <div class="deal-body">
+                            <span class="tag tag-gold">Casa renovada</span>
+                            <h2>Tudo para a sua casa</h2>
+                            <p>Aspiradores robô, máquinas de café e iluminação inteligente para facilitar o seu dia.</p>
+                            <div class="deal-price">Artigos para casa desde <span class="big">1.600 Kz</span></div>
+                            <a class="btn-bz btn-gold" href="#destaques">Ver casa
+                                <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <button class="deal-arrow prev" type="button" aria-label="Oferta anterior">
+                        <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 6l-6 6 6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="deal-arrow next" type="button" aria-label="Oferta seguinte">
+                        <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6l6 6-6 6"></path>
+                        </svg>
+                    </button>
+                    <div class="deal-dots" role="tablist" aria-label="Escolher oferta"></div>
                 </div>
-            </div>
-            <div class="col-xl-4 col-md-12 order-lg-1 order-xl-0">
-                <div class="blog-box blog-pattern">
-                    <div class="blog-white review-sec">
-                        <h2 class="title">o que dizem os clientes</h2>
-                        <div class="slide-1">
-                            <div>
-                                <div class="review-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/testimonial/1.jpg"  alt="Imagem ilustrativa">
-                                        <div class="icon"><i class="fa fa-quote-left" aria-hidden="true"></i></div>
-                                        <div class="media-body">
-                                            <h6>Mark Jecno</h6>
-                                            <p>Uma compra segura e uma experiência simples fazem toda a diferença para os nossos clientes.</p>
-                                        </div>
-                                    </div>
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/testimonial/2.jpg"  alt="Imagem ilustrativa">
-                                        <div class="icon"><i class="fa fa-quote-left" aria-hidden="true"></i></div>
-                                        <div class="media-body">
-                                            <h6>Lara Oprt</h6>
-                                            <p>Diversos pacotes de edicao para e web pagina editores agora usam Lorem Ipsum como seu padrao modelo texto, e um buscar por texto.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="review-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/testimonial/1.jpg"  alt="Imagem ilustrativa">
-                                        <div class="icon"><i class="fa fa-quote-left" aria-hidden="true"></i></div>
-                                        <div class="media-body">
-                                            <h6>Mark Jecno</h6>
-                                            <p>Uma compra segura e uma experiência simples fazem toda a diferença para os nossos clientes.</p>
-                                        </div>
-                                    </div>
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/testimonial/2.jpg"  alt="Imagem ilustrativa">
-                                        <div class="icon"><i class="fa fa-quote-left" aria-hidden="true"></i></div>
-                                        <div class="media-body">
-                                            <h6>Lara Oprt</h6>
-                                            <p>Diversos pacotes de edicao para e web pagina editores agora usam Lorem Ipsum como seu padrao modelo texto, e um buscar por texto.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
+                <div class="promo-stack">
+                    {{-- Cartão que dá acesso ao formulário de fornecedor --}}
+                    <article class="promo-card">
+                        <div class="promo-bg" aria-hidden="true">
+                            <img src="{{ asset('siteAssets/img/p-phone.jpg') }}" alt="">
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-lg-6 col-md-12">
-                <div class="blog-box blog-pattern">
-                    <div class="blog-white product-sec">
-                        <h2 class="title">voce pode gostar</h2>
-                        <div class="slide-1">
-                            <div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/1.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>cartao de memoria</h5>
-                                                <p>965 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/2.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>relogio</h5>
-                                                <p>265 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/3.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>impressora</h5>
-                                                <p>653 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/4.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>livros</h5>
-                                                <p>4965 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/1.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>cartao de memoria</h5>
-                                                <p>965 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/2.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>relogio</h5>
-                                                <p>265 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/3.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>impressora</h5>
-                                                <p>653 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="product-block">
-                                    <div class="media">
-                                        <img class="me-3" src="{{ asset('siteAssets') }}/images/may-like/4.jpg"  alt="Imagem ilustrativa">
-                                        <div class="media-body">
-                                            <div>
-                                                <h5>livros</h5>
-                                                <p>4965 produtos</p>
-                                            </div>
-                                            <a href="#" class="btn btn-solid btn-solid-sm">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div>
+                            <span class="tag tag-gold">Parceiros</span>
+                            <h3>Quer vender na nossa loja?</h3>
+                            <p>Torne-se fornecedor e coloque os seus produtos à frente de mais clientes.</p>
                         </div>
-                    </div>
+                        <a class="btn-bz btn-gold" href="{{ url('/fornecedor/registo') }}">
+                            Seja nosso fornecedor
+                            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="promo-card alt">
+                        <div class="promo-bg" aria-hidden="true">
+                            <img src="{{ asset('siteAssets/img/p-vacuum.jpg') }}" alt="">
+                        </div>
+                        <div>
+                            <span class="tag tag-red">Saldos</span>
+                            <h3>Até 60% de desconto</h3>
+                            <p>Artigos testados e com garantia a preços reduzidos. Enquanto houver stock.</p>
+                        </div>
+                        <a class="promo-link" href="#maisVendidos">Ver saldos
+                            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </article>
                 </div>
             </div>
         </div>
-    </div>
-</section>
--->
-<!-- feature section end -->
+    </section>
 
-
-<!-- banner section start -->
-
-<!-- banner section start -->
-
-
-<!-- tab section start -->
-<section class="section-b-space tab-layout1 ratio_square">
-    <div class="theme-tab">
-        <div class="drop-shadow">
-            <div class="left-shadow">
-                <img src="{{ asset('siteAssets') }}/images/left.png" alt="" class=" img-fluid">
-            </div>
-            <div class="right-shadow">
-                <img src="{{ asset('siteAssets') }}/images/right.png" alt="" class=" img-fluid">
-            </div>
-        </div>
-        <ul class="tabs">
-            <li class="current">
-                <a href="#">mais avaliados</a>
-            </li>
-            <li class="">
-                <a href="#">em promoção</a>
-            </li>
-            <li class="">
-                <a href="#">30% off</a>
-            </li>
-            <li class="">
-                <a href="#">mais populares</a>
-            </li>
-            <li class="">
-                <a href="#">popular</a>
-            </li>
-        </ul>
-        <div class="tab-content-cls">
-            <div id="tab-1" class="tab-content active default" >
-                <div class="container">
-                    <div class="row border-row1">
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/20.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/10.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/15.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/2.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/6.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/3.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/8.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/11.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/22.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ===== CATEGORIAS ===== -->
+    <section class="catrail reveal" id="categorias" aria-label="Comprar por categoria">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Explore a loja</span>
+                    <h2>Comprar por categoria</h2>
                 </div>
-            </div>
-            <div id="tab-2" class="tab-content" >
-                <div class="container">
-                    <div class="row border-row1">
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/20.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/8.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/11.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/22.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/10.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/15.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/2.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/6.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/3.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="tab-3" class="tab-content" >
-                <div class="container">
-                    <div class="row border-row1">
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/6.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/3.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/8.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/11.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/22.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/20.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/10.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/15.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/2.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="tab-4" class="tab-content" >
-                <div class="container">
-                    <div class="row border-row1">
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/20.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/10.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/11.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/22.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/15.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/2.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/6.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/3.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/8.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="tab-5" class="tab-content" >
-                <div class="container">
-                    <div class="row border-row1">
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/2.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/6.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/3.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/20.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/10.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/15.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/8.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/11.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/22.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="lable-wrapper">
-                                        <span class="lable1">novo</span>
-                                        <span class="lable2">promocao</span>
-                                    </div>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-4 col-6 p-0">
-                            <div class="product-box">
-                                <div class="img-block">
-                                    <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    <div class="cart-details">
-                                        <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                        <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                    </div>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                    </div>
-                                </div>
-                                <div class="product-info">
-                                    <a href="#"><h6>richard mcClintock</h6></a>
-                                    <h5>$963.00</h5>
-                                </div>
-                                <div class="addtocart_box">
-                                    <div class="addtocart_detail">
-                                        <div>
-                                            <div class="color">
-                                                <h5>cor</h5>
-                                                <ul class="color-variant">
-                                                    <li class="light-purple active"></li>
-                                                    <li class="theme-blue"></li>
-                                                    <li class="theme-color"></li>
-                                                </ul>
-                                            </div>
-                                            <div class="size">
-                                                <h5>tamanho</h5>
-                                                <ul class="size-box">
-                                                    <li class="active">PP</li>
-                                                    <li>P</li>
-                                                    <li>M</li>
-                                                    <li>P</li>
-                                                    <li>GG</li>
-                                                </ul>
-                                            </div>
-                                            <div class="addtocart_btn">
-                                                <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="close-cart">
-                                        <i class="fa fa-times" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- tab section start -->
-
-
-<!-- Category section start -->
-<section class="category no-arrow">
-    <div class="container">
-        <div class="category-6">
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/fashion.png" alt="">
-                    <div class="category-content">
-                        <h6>20% off</h6>
-                        <h5>moda</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/mobile.png" alt="">
-                    <div class="category-content">
-                        <h6>-10% off</h6>
-                        <h5>celular</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/furniture.png" alt="">
-                    <div class="category-content">
-                        <h6>30% off</h6>
-                        <h5>moveis</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/light.png" alt="">
-                    <div class="category-content">
-                        <h6>promocao</h6>
-                        <h5>light</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/bag.png" alt="">
-                    <div class="category-content">
-                        <h6>-5% off</h6>
-                        <h5>bag</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/razer.png" alt="">
-                    <div class="category-content">
-                        <h6>$99</h6>
-                        <h5>razer</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="category-block">
-                    <img src="{{ asset('siteAssets') }}/images/category/layout-1/razer.png" alt="">
-                    <div class="category-content">
-                        <h6>$99</h6>
-                        <h5>razer</h5>
-                        <a href="#" class="btn btn-solid btn-solid-sm">visualizacao mais</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Category section end -->
-
-
-<!-- Category banner section start -->
-<section class="ratio_45">
-    <div class="container">
-        <div class="row partition-3">
-            <div class="col-md-4">
-                <a href="#">
-                    <div class="collection-banner p-left">
-                        <div class="img-part">
-                            <img src="{{ asset('siteAssets') }}/images/banner/1.jpg" class=" img-fluid bg-img" alt="">
-                        </div>
-                        <div class="contain-banner banner-3">
-                            <div>
-                                <div class="banner-deal">
-                                    <h6>save 10% off</h6>
-                                </div>
-                                <h3>leather bag</h3>
-                                <h6>comprar agora</h6>
-                            </div>
-                        </div>
-                    </div>
+                <a class="see-all" href="#maisVendidos">Ver todas
+                    <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
                 </a>
             </div>
-            <div class="col-md-4">
-                <a href="#">
-                    <div class="collection-banner p-left">
-                        <div class="img-part">
-                            <img src="{{ asset('siteAssets') }}/images/banner/2.jpg" class=" img-fluid bg-img" alt="">
-                        </div>
-                        <div class="contain-banner banner-3">
-                            <div>
-                                <div class="banner-deal">
-                                    <h6>-50% off</h6>
-                                </div>
-                                <h3>esportes shoes</h3>
-                                <h6>comprar agora</h6>
-                            </div>
-                        </div>
-                    </div>
+            <div class="catrail-track">
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
+                        </svg></span>
+                    <span class="cat-name">Electrónica</span>
                 </a>
-            </div>
-            <div class="col-md-4">
-                <a href="#">
-                    <div class="collection-banner p-left">
-                        <div class="img-part">
-                            <img src="{{ asset('siteAssets') }}/images/banner/3.jpg" class=" img-fluid bg-img" alt="">
-                        </div>
-                        <div class="contain-banner banner-3">
-                            <div>
-                                <div class="banner-deal">
-                                    <h6>frete gratis</h6>
-                                </div>
-                                <h3>mac livro</h3>
-                                <h6>comprar agora</h6>
-                            </div>
-                        </div>
-                    </div>
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 13v-1a8 8 0 0 1 16 0v1"></path>
+                            <rect x="2" y="13" width="4" height="7" rx="1.5"></rect>
+                            <rect x="18" y="13" width="4" height="7" rx="1.5"></rect>
+                        </svg></span>
+                    <span class="cat-name">Áudio</span>
+                </a>
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="12" rx="1.5"></rect>
+                            <path d="M8 20h8M12 16v4"></path>
+                        </svg></span>
+                    <span class="cat-name">Computadores</span>
+                </a>
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 11l9-7 9 7"></path>
+                            <path d="M5 10v10h14V10"></path>
+                            <rect x="10" y="14" width="4" height="6"></rect>
+                        </svg></span>
+                    <span class="cat-name">Casa e Cozinha</span>
+                </a>
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="7" width="20" height="10" rx="5"></rect>
+                            <path d="M7 10v4M5 12h4"></path>
+                            <circle cx="16" cy="11" r="1"></circle>
+                            <circle cx="18.5" cy="13.5" r="1"></circle>
+                        </svg></span>
+                    <span class="cat-name">Jogos</span>
+                </a>
+                <a class="cat-tile" href="#maisVendidos">
+                    <span class="cat-ic"><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="7" y="2" width="10" height="20" rx="2.5"></rect>
+                            <path d="M11 18h2"></path>
+                        </svg></span>
+                    <span class="cat-name">Telemóveis</span>
                 </a>
             </div>
         </div>
-    </div>
-</section>
-<!-- Category banner section end -->
+    </section>
 
-
-<!-- Product slider section start -->
-<section class="section-b-space slider-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-4 col-lg-5 ratio_asos">
-                <div class="deal-box">
-                    <div >
-                        <h2 class="title">oferta do dia</h2>
-                        <div class="slide-1 border-0">
-                            <div>
-                                <div class="product">
-                                    <div>
-                                        <a href="#"><img src="{{ asset('siteAssets') }}/images/product/p-1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                    </div>
-                                    <div>
-                                        <div class="timer">
-                                            <p id="demo"></p>
-                                        </div>
-                                        <a href="#"><p>Usam Lorem Ipsum como seu padrao modelo texto,</p></a>
-                                        <h5>$63.00 <del>$70.55</del></h5>
-                                        <div class="add-btn">
-                                            <a href="javascript:void(0)" class="btn btn-outline" tabindex="0">comprar agora</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="product">
-                                    <div>
-                                        <img src="{{ asset('siteAssets') }}/images/product/p-1.jpg" class=" img-fluid bg-img" alt="">
-                                    </div>
-                                    <div class="timer">
-                                        <p id="demo1"></p>
-                                    </div>
-                                    <a href="#"><p>Usam Lorem Ipsum como seu padrao modelo texto,</p></a>
-                                    <h5>$63.00 <del>$70.55</del></h5>
-                                    <div class="add-btn">
-                                        <a href="javascript:void(0)" class="btn btn-outline" tabindex="0">comprar agora</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ===== MAIS VENDIDOS ===== -->
+    <section class="section reveal" id="maisVendidos" aria-label="Mais vendidos">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Mais adicionados ao carrinho</span>
+                    <h2>Mais vendidos</h2>
+                    <p class="sub">Os produtos preferidos pelos nossos clientes.</p>
+                </div>
+                <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoria">
+                    <button type="button" data-filter="all" aria-selected="true">Todos</button>
+                    <button type="button" data-filter="electronics" aria-selected="false">Electrónica</button>
+                    <button type="button" data-filter="audio" aria-selected="false">Áudio</button>
+                    <button type="button" data-filter="home" aria-selected="false">Casa</button>
+                    <button type="button" data-filter="gaming" aria-selected="false">Jogos</button>
                 </div>
             </div>
-            <div class="col-xl-2 side-banner side-banner1 pe-0 d-none d-xl-block">
-                <a href="#"><img src="{{ asset('siteAssets') }}/images/side-banner.jpg" alt="" class=" img-fluid "></a>
+
+            <div class="pgrid">
+                <article class="pcard" data-category="audio">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-headphones.jpg') }}"
+                            alt="Auscultadores sem fios Aurora Studio">
+                        <div class="pbadges"><span class="tag tag-red">-32%</span><span class="tag tag-teal">Mais
+                                votado</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Áudio</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Auscultadores Aurora Studio com cancelamento de
+                                ruído</a></h3>
+                        <div class="pprice"><span class="now">125.000 Kz</span><s>185.000 Kz</s><span class="save">Poupe
+                                60.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Auscultadores Aurora Studio">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="electronics">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-laptop.jpg') }}" alt="Portátil Kestrel 14">
+                        <div class="pbadges"><span class="tag tag-red">-18%</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Computadores</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Portátil Kestrel 14 · 16GB / 512GB SSD</a></h3>
+                        <div class="pprice"><span class="now">750.000 Kz</span><s>915.000 Kz</s><span
+                                class="save">Poupe 165.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Portátil Kestrel 14">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="audio">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-speaker.jpg') }}" alt="Coluna portátil Boombox Mini">
+                        <div class="pbadges"><span class="tag tag-red">-34%</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Áudio</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Coluna portátil Boombox Mini</a></h3>
+                        <div class="pprice"><span class="now">49.000 Kz</span><s>74.000 Kz</s><span class="save">Poupe
+                                25.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Coluna Boombox Mini">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="electronics">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-phone.jpg') }}" alt="Telemóvel Nova S12 5G">
+                        <div class="pbadges"><span class="tag tag-teal">Novo</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Telemóveis</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Telemóvel Nova S12 5G · 256GB</a></h3>
+                        <div class="pprice"><span class="now">540.000 Kz</span><s>625.000 Kz</s><span class="save">Poupe
+                                85.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Telemóvel Nova S12">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="gaming">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-keyboard.jpg') }}"
+                            alt="Teclado mecânico Clack">
+                        <div class="pbadges"><span class="tag tag-red">-25%</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Jogos</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Teclado mecânico Clack RGB</a></h3>
+                        <div class="pprice"><span class="now">74.000 Kz</span><s>99.000 Kz</s><span class="save">Poupe
+                                25.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Teclado Clack">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="gaming">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-monitor.jpg') }}" alt="Monitor gaming Vertex de 27 polegadas">
+                        <div class="pbadges"><span class="tag tag-red">-20%</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Jogos</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Monitor gaming Vertex 27" 165Hz</a></h3>
+                        <div class="pprice"><span class="now">232.000 Kz</span><s>290.000 Kz</s><span
+                                class="save">Poupe 58.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Monitor Vertex 27">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="home">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-vacuum.jpg') }}" alt="Aspirador robô Orbit">
+                        <div class="pbadges"><span class="tag tag-red">-21%</span><span class="tag tag-teal">Mais
+                                votado</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Casa e Cozinha</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Aspirador robô Orbit X5 com função de
+                                esfregona</a></h3>
+                        <div class="pprice"><span class="now">215.000 Kz</span><s>273.000 Kz</s><span
+                                class="save">Poupe 58.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Aspirador Orbit X5">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="pcard" data-category="home">
+                    <div class="pframe">
+                        <img src="{{ asset('siteAssets/img/p-coffee.jpg') }}" alt="Máquina de café Brew Master Pro">
+                        <div class="pbadges"><span class="tag tag-red">-25%</span></div>
+                    </div>
+                    <div class="pbody">
+                        <span class="pcat">Casa e Cozinha</span>
+                        <h3 class="pname"><a href="{{ url('/shop') }}">Máquina de café Brew Master Pro</a></h3>
+                        <div class="pprice"><span class="now">99.000 Kz</span><s>132.000 Kz</s><span class="save">Poupe
+                                33.000 Kz</span></div>
+                        <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="button" data-add-cart
+                            data-name="Máquina de café Brew Master Pro">Adicionar ao carrinho</button>
+                    </div>
+                </article>
             </div>
-            <div class="col-xl-6 col-lg-7 ps-0 padding-cls ratio_square">
-                <div class="tab-head">
-                    <h2 class="title">última chance para comprar</h2>
+        </div>
+    </section>
+
+    <!-- ===== DESTAQUES POR DEPARTAMENTO ===== -->
+    <section class="section reveal" id="destaques" aria-label="Departamentos em destaque">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Departamentos em destaque</span>
+                    <h2>Onde estão os melhores preços</h2>
                 </div>
-                <div class="slider-3">
-                    <div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/31.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/1.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="lable-wrapper">
-                                    <span class="lable1">novo</span>
-                                    <span class="lable2">promocao</span>
-                                </div>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
+            </div>
+            <div class="spot-grid">
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/spot-electronics.jpg') }}" alt="">
                     </div>
-                    <div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/29.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/27.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="spot-body">
+                        <span class="tag tag-gold">Semana da Electrónica</span>
+                        <h3>Aparelhos até 85.000 Kz</h3>
+                        <p>Carregadores, câmaras, tomadas inteligentes e pequenos extras que fazem a diferença.</p>
+                        <a class="spot-cta" href="#maisVendidos">Ver aparelhos
+                            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
                     </div>
-                    <div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/25.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/23.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
+                </article>
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/spot-home.jpg') }}" alt="">
                     </div>
+                    <div class="spot-body">
+                        <span class="tag tag-teal">Casa renovada</span>
+                        <h3>Cozinha e sala</h3>
+                        <p>Electrodomésticos e decoração para tornar cada divisão mais prática.</p>
+                        <a class="spot-cta" href="#maisVendidos">Ver casa
+                            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/spot-audio.jpg') }}" alt="">
+                    </div>
+                    <div class="spot-body">
+                        <span class="tag tag-red">Época do som</span>
+                        <h3>Auscultadores e colunas</h3>
+                        <p>Dos auriculares para o trânsito às colunas para a secretária, testados e aprovados.</p>
+                        <a class="spot-cta" href="#maisVendidos">Ver áudio
+                            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VANTAGENS ===== -->
+    <section class="benefits reveal" aria-label="Porquê comprar connosco">
+        <div class="wrap">
+            <div class="benefits-row">
+                <div class="benefit">
+                    <span class="bi" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24">
+                            <path d="M3 6h11v9H3z"></path>
+                            <path d="M14 9h4l3 3v3h-7"></path>
+                            <circle cx="7" cy="18" r="1.8"></circle>
+                            <circle cx="17" cy="18" r="1.8"></circle>
+                        </svg></span>
                     <div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/21.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-box">
-                            <div class="img-block">
-                                <a href="#"><img src="{{ asset('siteAssets') }}/images/product/19.jpg" class=" img-fluid bg-img" alt=""></a>
-                                <div class="cart-details">
-                                    <button title="Adicionar aos favoritos"><i class="ti-heart" aria-hidden="true"></i></button>
-                                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#quick-view"  title="Visualizacao rapida"><i class="ti-search" aria-hidden="true"></i></a>
-                                    <a href="#"  title="Comparar"><i class="ti-reload" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="add-btn">
-                                    <a href="javascript:void(0)" class="btn btn-outline addcart-box" tabindex="0">compra rapida</a>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <a href="#"><h6>richard mcClintock</h6></a>
-                                <h5>$963.00</h5>
-                            </div>
-                            <div class="addtocart_box">
-                                <div class="addtocart_detail">
-                                    <div>
-                                        <div class="color">
-                                            <h5>cor</h5>
-                                            <ul class="color-variant">
-                                                <li class="light-purple active"></li>
-                                                <li class="theme-blue"></li>
-                                                <li class="theme-color"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="size">
-                                            <h5>tamanho</h5>
-                                            <ul class="size-box">
-                                                <li class="active">PP</li>
-                                                <li>P</li>
-                                                <li>M</li>
-                                                <li>P</li>
-                                                <li>GG</li>
-                                            </ul>
-                                        </div>
-                                        <div class="addtocart_btn">
-                                            <a href="javascript:void(0)"  data-bs-toggle="modal" class="closeCartbox" data-bs-target="#addtocart" tabindex="0">adicionar ao carrinho</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="close-cart">
-                                    <i class="fa fa-times" aria-hidden="true"></i>
-                                </div>
-                            </div>
-                        </div>
+                        <h4>Entrega rápida</h4>
+                        <p>Entregamos em Luanda e arredores</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="bi" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24">
+                            <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path>
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg></span>
+                    <div>
+                        <h4>Garantia</h4>
+                        <p>Produtos com garantia do fornecedor</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="bi" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                            <path d="M3 4v4h4"></path>
+                        </svg></span>
+                    <div>
+                        <h4>Devoluções</h4>
+                        <p>Troca ou devolução simples</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="bi" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24">
+                            <path d="M4 13a8 8 0 0 1 16 0"></path>
+                            <rect x="2" y="13" width="4" height="7" rx="1.5"></rect>
+                            <rect x="18" y="13" width="4" height="7" rx="1.5"></rect>
+                            <path d="M20 20a3 3 0 0 1-3 3h-3"></path>
+                        </svg></span>
+                    <div>
+                        <h4>Apoio ao cliente</h4>
+                        <p>Estamos aqui para ajudar</p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-<!-- Product slider section end -->
-
-
-<!-- banner section start -->
-
-<!-- banner section end -->
-
-
-<!-- detail section start -->
-
-<!-- detail section end -->
-
-
-<!-- logo section start -->
-
-<!-- logo section end -->
-
-
+    </section>
 
 @endsection

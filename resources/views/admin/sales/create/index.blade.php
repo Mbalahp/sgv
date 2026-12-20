@@ -15,7 +15,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
-                        {{-- Input de pesqusia dos clientes --}}
+                       
                         <div class="row align-items-end g-3 mb-2">
                             <div class="col-md-10">
                               <h4>Consumidor final</h4>

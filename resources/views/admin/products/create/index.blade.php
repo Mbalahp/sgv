@@ -57,9 +57,8 @@
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Preço de venda</label>
-                                            {{-- Campo somente leitura; o valor é calculado a partir do preço de compra. --}}
                                             <input id="sellingPrice" type="number" name="sellingPrice" class="form-control"
-                                                value="{{ old('sellingPrice') }}" step="0.01" readonly required>
+                                                value="{{ old('sellingPrice') }}" step="0.01" required>
                                         </div>
                                     </div>
                                 </div>

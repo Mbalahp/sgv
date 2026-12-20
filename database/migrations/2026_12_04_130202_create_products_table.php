@@ -20,7 +20,6 @@ return new class extends Migration
             // Categoria e subcategoria são obrigatórias e mantêm o produto organizado.
             $table->foreignId('categories_id')->constrained('categories');
             $table->foreignId('subcategory_id')->constrained('subcategories')->restrictOnDelete();
-            // O preço de venda é calculado como 50% do preço de compra.
             $table->decimal('sellingPrice');
             $table->decimal('purchasePrice');
             $table->integer('quantity');

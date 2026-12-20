@@ -44,6 +44,7 @@
                                 <th>Nome do Fornecedor</th>
                                 <th>Tipo de produto</th>
                                 <th>Email</th>
+                                <th>Estado</th>
                                 <th class="no-sort"></th>
                             </tr>
                         </thead>
@@ -61,10 +62,40 @@
                                             <a href="{{ route('suppliers.show', $item) }}">{{ $item->name }}</a>
                                         </div>
                                     </td>
-                                    <td>{{ $item->productType ?: 'N/A' }}</td>
+                                    <td>{{ $item->produtType }}</td>
                                     <td>{{ $item->email }}</td>
+                                    <td>
+                                        @if ($item->status === 'pendente')
+                                            <span class="badge bg-warning text-dark">Pendente</span>
+                                        @elseif ($item->status === 'rejeitado')
+                                            <span class="badge bg-danger">Rejeitado</span>
+                                        @else
+                                            <span class="badge bg-success">Aprovado</span>
+                                        @endif
+                                    </td>
                                     <td class="action-table-data">
                                         <div class="edit-delete-action">
+                                            {{-- Aceitar pedido de fornecedor --}}
+                                            @if ($item->status === 'pendente')
+                                                <form action="{{ route('suppliers.approve', $item) }}" method="POST"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-success me-1">Aceitar</button>
+                                                </form>
+                                            @endif
+                                            {{-- Rejeitar pedido de fornecedor --}}
+                                            @if ($item->status === 'pendente')
+                                                <form action="{{ route('suppliers.reject', $item) }}" method="POST"
+                                                    class="d-inline"
+                                                    onsubmit="return confirm('Rejeitar este fornecedor?');">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-danger me-2">Rejeitar</button>
+                                                </form>
+                                            @endif
                                             {{-- Metodo para mostrar fornecedores --}}
                                             <a class="me-2 edit-icon p-2" href="{{ route('suppliers.show', $item) }}">
                                                 <i data-feather="eye" class="feather-eye"></i>

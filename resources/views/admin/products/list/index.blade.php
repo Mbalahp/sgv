@@ -80,9 +80,10 @@
                                 <th>Marca</th>
                                 <th>Preço de venda</th>
                                 <th>Preço de compra</th>
-                                <th>Validade</th>
+                                <th>Data EXP</th>
                                 <th class="text-end">Quantidade</th>
                                 <th>Estado</th>
+                                <th>Estado do stock</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -105,7 +106,8 @@
                                         @elseif ($product->expirationDate && $product->expirationDate <= $expirationLimit)
                                             <span class="badge bg-warning">A vencer</span>
                                         @endif
-
+                                    </td>
+                                    <td>
                                         @if ($product->quantity <= 0)
                                             <span class="badge bg-danger">Sem stock</span>
                                         @elseif ($product->quantity <= $lowStockThreshold)

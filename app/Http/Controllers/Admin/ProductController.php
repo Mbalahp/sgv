@@ -36,8 +36,8 @@ class ProductController extends Controller
         ];
 
         $today = Carbon::today()->toDateString();
-        $expirationLimit = Carbon::today()->addDays(7)->toDateString(); // Ex.: alerta a vencer nos próximos 7 dias
-        $lowStockThreshold = 5; // Ajusta o limite mínimo de stock baixo conforme a tua regra
+        $expirationLimit = Carbon::today()->addDays(7)->toDateString();
+        $lowStockThreshold = 5;
 
         $query = Product::query()
             ->with(['category', 'subcategory', 'supplier'])
@@ -56,7 +56,6 @@ class ProductController extends Controller
         }
 
         if (! empty($filters['categories_id'])) {
-            // Ajusta para 'category_id' caso a coluna na tabela products seja singular
             $query->where('categories_id', $filters['categories_id']);
         }
 
@@ -102,7 +101,6 @@ class ProductController extends Controller
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
         ]);
-
     }
 
     // Exibe o formulário de criação.
@@ -118,7 +116,14 @@ class ProductController extends Controller
     // Valida e cria um novo registro.
     public function store(Request $request)
     {
-        // Valida os dados antes de gravar o produto e garante que a subcategoria pertence à categoria escolhida.
+        if ($request->has('purchasePrice')) {
+            $request->merge(['purchasePrice' => str_replace(',', '.', (string) $request->input('purchasePrice'))]);
+        }
+
+        if ($request->has('sellingPrice')) {
+            $request->merge(['sellingPrice' => str_replace(',', '.', (string) $request->input('sellingPrice'))]);
+        }
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
@@ -132,11 +137,12 @@ class ProductController extends Controller
                     }
                 ),
             ],
-        ]);
-
-        // O preço de venda é calculado no servidor; ignora qualquer valor vindo do formulário.
-        $request->merge([
-            'sellingPrice' => round((float) $request->input('purchasePrice') * 1.3, 2),
+            'purchasePrice' => ['required', 'numeric', 'min:0'],
+            'sellingPrice' => ['required', 'numeric', 'min:0'],
+            'quantity' => ['nullable', 'integer', 'min:0'],
+            'brand' => ['nullable', 'string', 'max:255'],
+            'manufacturingDate' => ['nullable', 'date'],
+            'expirationDate' => ['nullable', 'date'],
         ]);
 
         Product::create($request->only([
@@ -158,7 +164,6 @@ class ProductController extends Controller
     // Exibe os detalhes do registro.
     public function show(Product $product)
     {
-
         return view('admin.products.details.index', compact('product'));
     }
 
@@ -175,6 +180,14 @@ class ProductController extends Controller
     // Atualiza o registro existente.
     public function update(Request $request, Product $product)
     {
+        if ($request->has('purchasePrice')) {
+            $request->merge(['purchasePrice' => str_replace(',', '.', (string) $request->input('purchasePrice'))]);
+        }
+
+        if ($request->has('sellingPrice')) {
+            $request->merge(['sellingPrice' => str_replace(',', '.', (string) $request->input('sellingPrice'))]);
+        }
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
@@ -188,21 +201,26 @@ class ProductController extends Controller
                     }
                 ),
             ],
+            'purchasePrice' => ['required', 'numeric', 'min:0'],
+            'sellingPrice' => ['required', 'numeric', 'min:0'],
+            'quantity' => ['nullable', 'integer', 'min:0'],
+            'brand' => ['nullable', 'string', 'max:255'],
+            'manufacturingDate' => ['nullable', 'date'],
+            'expirationDate' => ['nullable', 'date'],
         ]);
 
         $data = $request->only([
             'name',
+            'brand',
             'supplier_id',
             'categories_id',
             'subcategory_id',
             'purchasePrice',
+            'sellingPrice',
             'quantity',
             'expirationDate',
             'manufacturingDate',
         ]);
-
-        // Recalcula o preço de venda para manter a regra de 50% após qualquer alteração.
-        $data['sellingPrice'] = round((float) $data['purchasePrice'] * 1.5, 2);
 
         $product->update($data);
 

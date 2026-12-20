@@ -1,37 +1,42 @@
-{{-- Layout público principal. --}}
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="BigBoost">
-    <title>@yield('title', 'Site')</title>
-    <link rel="icon" href="{{ asset('siteAssets/images/favicon/1.png') }}" type="image/x-icon">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/fontawesome.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/slick.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/slick-theme.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/bootstrap.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/themify-icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('siteAssets/css/color1.css') }}">
-    @stack('styles')
+    <title>@yield('title')</title>
+    <meta name="description" content="Loja online multi-categoria.">
+    <meta name="theme-color" content="#0d5c63">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('siteAssets/css/vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('siteAssets/css/style.css') }}">
 </head>
+
 <body>
-    <div class="loader-wrapper">
-       
-    </div>
-    @include('layouts.site.header')
+    <a class="skip-link" href="#main"></a>
+
     @include('layouts.site.navbar')
-    @yield('content')
+    @include('layouts.site.header')
+
+    <main id="main">
+        @yield('content')
+    </main>
+
     @include('layouts.site.footer')
-    <script src="{{ asset('siteAssets/js/jquery-3.3.1.min.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/menu.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/slick.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/timer.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/bootstrap-notify.min.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/script.js') }}"></script>
-    <script src="{{ asset('siteAssets/js/modal.js') }}"></script>
-    @stack('scripts')
+
+    <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+        <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6"></path>
+        </svg>
+    </button>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="{{ asset('siteAssets/js/vendor/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('siteAssets/js/main.js') }}"></script>
 </body>
+
 </html>

@@ -21,8 +21,9 @@ return new class extends Migration
             $table->string('phone');
             $table->string('nif');
             $table->string('email');
-            // Tipo de produto fornecido é usado nos filtros do estoque.
             $table->string('productType');
+            $table->string('code')->unique();
+            $table->string('status');
             $table->softDeletes();
             $table->timestamps();
         });

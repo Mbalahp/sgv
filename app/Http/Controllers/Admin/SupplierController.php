@@ -12,9 +12,6 @@ use Illuminate\Http\Request;
 class SupplierController extends Controller
 {
     // Lista todos os fornecedores para a tabela administrativa.
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $supplier = Supplier::latest()->get();
@@ -25,7 +22,6 @@ class SupplierController extends Controller
     // Gera o relatório em PDF.
     public function report()
     {
-        // Obtém fornecedores por nome antes de gerar o PDF.
         $suppliers = Supplier::orderBy('name')->get();
 
         $dompdf = new Dompdf;
@@ -39,85 +35,140 @@ class SupplierController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Exibe o formulário vazio de criação.
     public function create()
     {
-        // Exibe o formulário vazio de criação.
         return view('admin.suppliers.create.index');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        // O tipo de produto é obrigatório para manter o cadastro consistente.
-        $request->validate([
-            'productType' => ['required', 'string', 'max:255'],
-        ]);
-
         Supplier::create($request->only([
             'name',
-            'productType',
             'email',
             'phone',
             'nif',
+            'productType',
             'address',
         ]));
 
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor criado com sucesso.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // Usa o route model binding para exibir o fornecedor.
     public function show(Supplier $supplier)
     {
-        // Usa o route model binding para exibir o fornecedor.
         return view('admin.suppliers.details.index', compact('supplier'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // Envia o fornecedor existente para o formulário de edição.
     public function edit(Supplier $supplier)
     {
-        // Envia o fornecedor existente para o formulário de edição.
         return view('admin.suppliers.edit.index', compact('supplier'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Supplier $supplier)
     {
-        // Valida o tipo de produto antes de atualizar o fornecedor.
-        $request->validate([
-            'productType' => ['required', 'string', 'max:255'],
-        ]);
-
         $supplier->update($request->only([
             'name',
-            'productType',
             'email',
             'phone',
             'nif',
+            'productType',
             'address',
         ]));
 
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor editado com sucesso.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Remove o fornecedor e redireciona com mensagem de sucesso.
     public function destroy(Supplier $supplier)
     {
-        // Remove o fornecedor e redireciona com mensagem de sucesso.
         $supplier->delete();
 
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor removido com sucesso.');
+    }
+
+    // Recebe o pedido de registo feito pelo fornecedor na página pública.
+    public function storeRequest(Request $request)
+    {
+        $data = $request->validate([
+            'name'        => 'required|string|max:255',
+            'productType' => 'required|string|max:255',
+            'email'       => 'required|email|max:255|unique:suppliers,email',
+            'phone'       => 'required|string|max:30',
+            'nif'         => 'required|string|max:50',
+            'address'     => 'required|string|max:255',
+        ]);
+
+        // Gera um código único (sem 0, O, 1, I, L para não haver confusão no papel).
+        $alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+        do {
+            $parte = '';
+            for ($i = 0; $i < 6; $i++) {
+                $parte .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+            }
+            $code = 'FORN-' . $parte;
+        } while (Supplier::withTrashed()->where('code', $code)->exists());
+
+        $data['status'] = 'pendente';
+        $data['code'] = $code;
+
+        $supplier = Supplier::create($data);
+
+        // Vai direto para a ficha de registo imprimível.
+        return redirect()->route('supplier.sheet', $supplier->code);
+    }
+
+    // Ficha de registo imprimível do pedido.
+    public function sheet(string $code)
+    {
+        $supplier = Supplier::where('code', strtoupper($code))->firstOrFail();
+
+        return view('site.code.index', compact('supplier'));
+    }
+
+    // Aceita o pedido do fornecedor.
+    public function approve(Supplier $supplier)
+    {
+        $supplier->status = 'aprovado';
+        $supplier->save();
+
+        return redirect()->route('suppliers.index')->with('success', 'Fornecedor aceite com sucesso.');
+    }
+
+    // Rejeita o pedido do fornecedor.
+    public function reject(Supplier $supplier)
+    {
+        $supplier->status = 'rejeitado';
+        $supplier->save();
+
+        return redirect()->route('suppliers.index')->with('success', 'Fornecedor rejeitado.');
+    }
+
+    // Consulta o estado do pedido apenas pelo código.
+    public function checkStatus(Request $request)
+    {
+        $request->validate([
+            'search' => 'required|string|max:30',
+        ]);
+
+        $supplier = Supplier::where('code', strtoupper(trim($request->search)))->first();
+
+        if (! $supplier) {
+            return redirect()->route('check')->withInput()->with('estado', [
+                'type' => 'danger',
+                'text' => 'Código não encontrado. Confirme o código que consta na ficha de registo.',
+            ]);
+        }
+
+        $estado = match ($supplier->status) {
+            'aprovado'  => ['type' => 'success', 'text' => 'O seu pedido foi aceite! Entraremos em contacto consigo.'],
+            'rejeitado' => ['type' => 'danger',  'text' => 'Lamentamos, o seu pedido foi rejeitado.'],
+            default     => ['type' => 'warning', 'text' => 'O seu pedido está em análise.'],
+        };
+
+        return view('site.check.index', compact('supplier', 'estado'));
     }
 }

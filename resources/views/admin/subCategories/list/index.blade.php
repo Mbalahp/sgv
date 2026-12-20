@@ -113,19 +113,7 @@
                     <form action="{{ route('subcategories.store') }}" method="POST">
                         @csrf
                         <div class="modal-body">
-                            <div class="mb-3">
-                                <label for="category-name" class="form-label">
-                                    Subcategoria<span class="text-danger ms-1">*</span>
-                                </label>
-                                <input id="category-name" type="text" name="name" class="form-control"
-                                    value="{{ old('name') }}" maxlength="255" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="category-description" class="form-label">Descrição</label>
-                                <input id="category-description" type="text" name="description" class="form-control"
-                                    value="{{ old('description') }}" maxlength="255">
-                            </div>
-                            <div class="mb-3">
+                             <div class="mb-3">
                                 <label for="category_id" class="form-label">Categoria</label><span
                                     class="text-danger ms-1">*</span>
                                 <select id="category_id" name="category_id" class="form-select" required>
@@ -137,6 +125,18 @@
                                         </option>
                                     @endforeach
                                 </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category-name" class="form-label">
+                                    Subcategoria<span class="text-danger ms-1">*</span>
+                                </label>
+                                <input id="category-name" type="text" name="name" class="form-control"
+                                    value="{{ old('name') }}" maxlength="255" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category-description" class="form-label">Descrição</label>
+                                <input id="category-description" type="text" name="description" class="form-control"
+                                    value="{{ old('description') }}" maxlength="255">
                             </div>
                         </div>
                         <div class="modal-footer">
