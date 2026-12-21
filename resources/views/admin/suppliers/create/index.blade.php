@@ -31,14 +31,14 @@
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Fornecdeor</label>
+                                            <label class="form-label">Fornecedor</label>
                                             <input type="text" name="name" class="form-control"
                                                 value="{{ old('name') }}"required>
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Email do fornecdeor</label>
+                                            <label class="form-label">Email do fornecedor</label>
                                             <input type="text" name="email" class="form-control"
                                                 value="{{ old('email') }}"required>
                                         </div>
@@ -47,21 +47,21 @@
                                 <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Contacto do fornecdeor</label>
+                                            <label class="form-label">Contacto do fornecedor</label>
                                             <input type="tel" name="phone" class="form-control"
                                                 value="{{ old('phone') }}"required  maxlength="16" >
                                         </div>
                                     </div>
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Endereço do fornecdeor</label>
+                                            <label class="form-label">Endereço do fornecedor</label>
                                             <input type="text" name="address" class="form-control"
                                                 value="{{ old('address') }}"required>
                                         </div>
                                     </div>
                                      <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">NIF do fornecdeor</label>
+                                            <label class="form-label">NIF do fornecedor</label>
                                             <input type="text" name="nif" class="form-control"
                                                 value="{{ old('nif') }}" maxlength="10" required>
                                         </div>

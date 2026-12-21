@@ -15,10 +15,23 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
-                       
+
                         <div class="row align-items-end g-3 mb-2">
-                            <div class="col-md-10">
-                              <h4>Consumidor final</h4>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Cliente</label>
+                                    {{-- Selecionar um cliente. --}}
+                                    <select id="categories_id" name="categories_id" class="form-select" required>
+                                        <option value="">Selecione um cliente</option>
+                                        <option value="consumidorFinalId">consumidor final</option>
+                                        @foreach ($clients as $client)
+                                            <option value="{{ $client->name }}"
+                                                {{ old('name') == $client->name ? 'selected' : '' }}>
+                                                {{ $client->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-6 mb-3">
@@ -73,8 +86,9 @@
                         <div class="page-btn">
                             <button type="submit" class="btn btn-primary">Registar venda</button>
                         </div>
-
                     </div>
+                </div>
+            </div>
         </form>
     </div>
 

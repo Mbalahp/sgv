@@ -27,6 +27,7 @@
                         <thead class="thead-light">
                             <tr>
                                 <th>Produto</th>
+                                <th>Cliente</th>
                                 <th>Preço unitário</th>
                                 <th>Quantidade</th>
                                 <th>Subtotal</th>
