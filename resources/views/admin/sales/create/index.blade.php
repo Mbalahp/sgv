@@ -23,7 +23,7 @@
                                     {{-- Selecionar um cliente. --}}
                                     <select id="categories_id" name="categories_id" class="form-select" required>
                                         <option value="">Selecione um cliente</option>
-                                        <option value="consumidorFinalId">consumidor final</option>
+                                        <option value="consumidorFinalId">Consumidor final</option>
                                         @foreach ($clients as $client)
                                             <option value="{{ $client->name }}"
                                                 {{ old('name') == $client->name ? 'selected' : '' }}>
