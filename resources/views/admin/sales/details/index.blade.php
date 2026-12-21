@@ -43,7 +43,7 @@
                         <p class="text-dark mb-2 fw-semibold">Cliente</p>
                         <div>
                             <h4 class="mb-1">{{ $sale->client?->name ?? 'Consumidor final' }}</h4>
-                            <p class="mb-1">Email: <span class="text-dark">{{ $sale->client?->email ?: 'N/A' }}</span></p>
+                            <p class="mb-1">NIf<span class="text-dark">{{ $sale->client?->nif ?: 'N/A' }}</span></p>
                             <p class="mb-1">Telefone: <span class="text-dark">{{ $sale->client?->phone ?: 'N/A' }}</span></p>
                         </div>
                     </div>

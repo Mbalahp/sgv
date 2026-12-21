@@ -20,11 +20,6 @@
                 </div>
             </div>
         </div>
-
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
         <div class="card">
             <div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
                 <div class="search-set">
@@ -51,7 +46,7 @@
                             @forelse ($sales as $sale)
                                 <tr>
                                     <td>#{{ $sale->id }}</td>
-                                   <td>{{ $sale->client?->name ?? $sale->clientName ?? 'Consumidor final' }}</td>
+                                   <td>{{ $sale->client_id ?? $sale->clientName ?? 'Consumidor final' }}</td>
                                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
                                     <td>{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
                                     <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>

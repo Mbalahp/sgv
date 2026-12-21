@@ -113,8 +113,6 @@ class SaleController extends Controller
 
             // Cabeçalho da venda.
             $sale = Sale::create([
-                // CORRECÇÃO: o cliente nunca era gravado, por isso aparecia sempre
-                // "Consumidor final". Agora grava o id (ou null se for consumidor final).
                 'client_id' => $this->resolveClientId($saleData),
                 'saleDate' => $saleData['sale_date'] ?? now(),
                 'total' => $lineTotal,
