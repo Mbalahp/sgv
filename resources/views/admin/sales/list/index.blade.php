@@ -51,7 +51,7 @@
                             @forelse ($sales as $sale)
                                 <tr>
                                     <td>#{{ $sale->id }}</td>
-                                <td>{{ $sale->client?->name ?? 'Consumidor final' }}</td>
+                                    <td>{{ $sale->client?->name ?? 'Consumidor final' }}</td>
                                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
                                     <td>{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
                                     <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>
