@@ -66,7 +66,12 @@
                     <div class="col-md-2">
                         <p class="text-dark mb-2 fw-semibold">Stock</p>
                         <div>
-                            <p class="mb-1">Quantidade: <span class="text-dark">{{ $product->quantity }}</span></p>
+                            <p class="mb-1">Quantidade:
+                                <span class="text-dark">{{ $product->quantity ?? 0 }} {{ $product->unit }}</span>
+                            </p>
+                            <p class="mb-1">Unidade:
+                                <span class="text-dark">{{ \App\Models\Product::UNIDADES[$product->unit] ?? 'N/A' }}</span>
+                            </p>
                         </div>
                     </div>
                 </div>

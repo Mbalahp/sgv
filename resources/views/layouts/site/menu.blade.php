@@ -1,7 +1,7 @@
 <div class="mnav-backdrop" id="mnavBackdrop"></div>
   <aside class="mnav" id="mnav" aria-label="Mobile menu">
     <div class="mnav-head">
-      <span class="brand-word" style="font-size:1.5rem;">Baza<b style="color:var(--marigold)">a</b>r</span>
+      <span class="brand-word" style="font-size:1.5rem;"><b style="color:var(--marigold)"></b></span>
       <button class="mnav-close" id="mnavClose" type="button" aria-label="Close menu">
         <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>

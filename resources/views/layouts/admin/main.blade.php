@@ -375,6 +375,39 @@
     </script>
     {{-- Configuração original do gráfico, agora alimentada por dados dinamicos. --}}
     <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+     <script>
+        (function () {
+            const unidade = document.getElementById('unidade');
+            const campo = document.getElementById('quantity-field');
+            const label = document.getElementById('quantity-label');
+            const quantidade = document.getElementById('quantity');
+
+            // Unidades que aceitam casas decimais (ex.: 2.5 kg).
+            const decimais = ['kg', 'l', 'm'];
+
+            function actualizarQuantidade() {
+                const escolhida = unidade.value;
+
+                // Sem unidade, o campo fica escondido e não é enviado.
+                campo.classList.toggle('d-none', escolhida === '');
+                quantidade.disabled = escolhida === '';
+
+                if (escolhida === '') return;
+
+                label.textContent = 'Quantidade (' + escolhida + ')';
+                quantidade.step = decimais.includes(escolhida) ? '0.001' : '1';
+            }
+
+            unidade.addEventListener('change', function () {
+                // Ao trocar de unidade, o valor anterior deixa de fazer sentido.
+                quantidade.value = '';
+                actualizarQuantidade();
+            });
+
+            // Mantém o campo visível quando a validação falha e a página volta.
+            actualizarQuantidade();
+        })();
+    </script>
 </body>
 
 

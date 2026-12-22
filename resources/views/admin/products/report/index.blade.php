@@ -46,7 +46,7 @@
                     <td>{{ $product->manufacturingDate }}</td>
                     <td>{{ $product->expirationDate }}</td>
                     <td>{{ $product->created_at?->format('d/m/Y H:i') ?? 'N/A' }}</td>
-                </tr>
+                </tr> 
             @empty
                 <tr>
                     <td colspan="11">Nenhum produto cadastrado.</td>

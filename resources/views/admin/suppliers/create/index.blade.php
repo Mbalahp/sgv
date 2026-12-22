@@ -66,13 +66,6 @@
                                                 value="{{ old('nif') }}" maxlength="10" required>
                                         </div>
                                     </div>
-                                     <div class="col-sm-6 col-12">
-                                         <div class="mb-3">
-                                             <label class="form-label">Tipo de produto</label>
-                                             <input type="text" name="productType" class="form-control"
-                                                 value="{{ old('productType') }}" maxlength="255" required>
-                                         </div>
-                                     </div>
                                 </div>
                                 <div class="col-lg-12">
                                     <button type="submit" class="btn btn-primary">

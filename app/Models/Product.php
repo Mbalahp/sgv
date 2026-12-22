@@ -12,6 +12,18 @@ class Product extends Model
 {
     use SoftDeletes;
 
+    // Unidades disponíveis: valor guardado => texto mostrado.
+    public const UNIDADES = [
+        'un'  => 'Unidade',
+        'kg'  => 'Quilograma (kg)',
+        'g'   => 'Grama (g)',
+        'l'   => 'Litro (L)',
+        'ml'  => 'Mililitro (ml)',
+        'm'   => 'Metro (m)',
+        'cx'  => 'Caixa',
+        'pct' => 'Pacote',
+    ];
+
     // Permite atribuição em massa somente aos campos do formulário de produto.
     protected $fillable = [
         'name',
@@ -23,27 +35,30 @@ class Product extends Model
         'quantity',
         'expirationDate',
         'brand',
+        'unit',
         'manufacturingDate',
+    ];
+
+    // Evita que a quantidade apareça como "5.000".
+    protected $casts = [
+        'quantity' => 'float',
     ];
 
     // Cada produto pertence a um fornecedor.
     public function supplier(): BelongsTo
     {
-        // Cada produto pertence a um fornecedor.
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
     // Cada produto pertence a uma categoria.
     public function category(): BelongsTo
     {
-        // Cada produto pertence a uma categoria.
         return $this->belongsTo(Category::class, 'categories_id');
     }
 
     // Cada produto pertence a uma subcategoria.
     public function subcategory(): BelongsTo
     {
-        // Cada produto pertence a uma subcategoria.
         return $this->belongsTo(Subcategory::class);
     }
 }

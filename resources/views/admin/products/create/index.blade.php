@@ -11,7 +11,7 @@
                 </div>
             </div>
             <ul class="table-top-head">
-               
+
             </ul>
         </div>
         <form action="{{ route('products.store') }}" method="POST" class="add-product-form">
@@ -23,30 +23,52 @@
                             <div class="bg-white p-3">
                                 <div class="d-flex align-items-center justify-content-between flex-fill">
                                     <h5 class="d-flex align-items-center"><i data-feather="info"
-                                            class="text-primary me-2"></i><span>Informacoes do produto</span></h5>
+                                            class="text-primary me-2"></i><span>Informações do produto</span></h5>
                                 </div>
                             </div>
                         </h2>
                         <div aria-labelledby="headingSpacingOne">
                             <div class="accordion-body border-top">
                                 <div class="row">
-                                    <div class="col-sm-6 col-12">
+                                    <div class="col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Nome do produtos</label>
                                             <input type="text" name="name" class="form-control"
                                                 value="{{ old('name') }}" required>
                                         </div>
                                     </div>
+                                </div>
+                                {{-- Primeiro escolhe-se a unidade; só depois aparece o campo do valor. --}}
+                                <div class="row">
                                     <div class="col-sm-6 col-12">
                                         <div class="mb-3">
-                                            <label class="form-label">Quantidade</label>
-                                            <input type="number" name="quantity" class="form-control"
-                                                value="{{ old('quantity') }}" required>
+                                            <label for="unidade" class="form-label">Unidade</label>
+                                            <select id="unidade" name="unit" class="form-select" required>
+                                                <option value="">Selecione uma unidade</option>
+                                                @foreach (\App\Models\Product::UNIDADES as $valor => $texto)
+                                                    <option value="{{ $valor }}" @selected(old('unit') === $valor)>
+                                                        {{ $texto }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('unit')
+                                                <small class="text-danger">{{ $message }}</small>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12 d-none" id="quantity-field">
+                                        <div class="mb-3">
+                                            <label for="quantity" class="form-label" id="quantity-label">Quantidade</label>
+                                            <input id="quantity" type="number" name="quantity" class="form-control"
+                                                value="{{ old('quantity') }}" min="0" required disabled>
+                                            @error('quantity')
+                                                <small class="text-danger">{{ $message }}</small>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
-                                     <div class="col-sm-6 col-12">
+                                    <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Preço de compra</label>
                                             <input id="purchasePrice" type="number" name="purchasePrice"
@@ -150,4 +172,5 @@
             </div>
         </form>
     </div>
+
 @endsection

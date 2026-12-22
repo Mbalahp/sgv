@@ -23,31 +23,52 @@
                             <div class="bg-white p-3">
                                 <div class="d-flex align-items-center justify-content-between flex-fill">
                                     <h5 class="d-flex align-items-center"><i data-feather="info"
-                                            class="text-primary me-2"></i><span>Informacoes do produto</span></h5>
+                                            class="text-primary me-2"></i><span>Informações do produto</span></h5>
                                 </div>
                             </div>
                         </h2>
                         <div aria-labelledby="headingSpacingOne">
                             <div class="accordion-body border-top">
                                 <div class="row">
-                                    <div class="col-sm-6 col-12">
+                                    <div class="col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Nome do produto</label>
                                             <input type="text" name="name" class="form-control"
                                                 value="{{ old('name', $product->name) }}" required>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6 col-12">
-                                        <div class="mb-3">
-                                            <label class="form-label">Quantidade</label>
-                                            <input type="number" name="quantity" class="form-control"
-                                                value="{{ old('quantity', $product->quantity) }}" required>
-                                        </div>
-                                    </div>
-                                   
                                 </div>
                                 <div class="row">
-                                     <div class="col-sm-6 col-12">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label for="unidade" class="form-label">Unidade</label>
+                                            <select id="unidade" name="unit" class="form-select" required>
+                                                <option value="">Selecione uma unidade</option>
+                                                @foreach (\App\Models\Product::UNIDADES as $valor => $texto)
+                                                    <option value="{{ $valor }}" @selected(old('unit', $product->unit) === $valor)>
+                                                        {{ $texto }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('unit')
+                                                <div class="text-danger small">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12 d-none" id="quantity-field">
+                                        <div class="mb-3">
+                                            <label for="quantity" class="form-label" id="quantity-label">Quantidade</label>
+                                            <input id="quantity" type="number" name="quantity" class="form-control"
+                                                value="{{ old('quantity', $product->quantity) }}" min="0" required
+                                                disabled>
+                                            @error('quantity')
+                                                <div class="text-danger small">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
                                         <div class="mb-3">
                                             <label class="form-label">Preço de compra</label>
                                             <input id="purchasePrice" type="number" name="purchasePrice"

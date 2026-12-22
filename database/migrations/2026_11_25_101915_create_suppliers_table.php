@@ -21,9 +21,8 @@ return new class extends Migration
             $table->string('phone');
             $table->string('nif');
             $table->string('email');
-            $table->string('productType');
-            $table->string('code')->unique();
-            $table->string('status');
+            $table->string('code')->unique()->nullable();
+            $table->string('status')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

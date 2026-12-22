@@ -6,13 +6,18 @@
     <title>Ficha de registo {{ $supplier->code }}</title>
     <style>
         :root {
-            --teal: #0d5c63;
-            --teal-dark: #083f44;
-            --gold: #f6a609;
-            --ink: #1b2a2c;
-            --muted: #6b7b7d;
-            --line: #d5e0e1;
-            --bg: #eef3f3;
+            --ink: #000000;
+            --muted: #000000;
+            --line: #999999;
+            --bg: #eeeeee;
+
+            /* Cores do sistema (só nos botões): confirmar os valores */
+            --teal: #0b5d63;
+            --teal-deep: #083f44;
+            --marigold: #f2a900;
+            --marigold-dk: #d39200;
+            --radius: 8px;
+            --f-body: "Segoe UI", Roboto, Arial, sans-serif;
         }
 
         * { box-sizing: border-box; }
@@ -36,25 +41,22 @@
             justify-content: center;
         }
 
-        .toolbar a,
-        .toolbar button {
-            font: inherit;
-            font-weight: 600;
-            font-size: .8rem;
-            padding: 8px 14px;
-            border-radius: 8px;
-            border: 2px solid var(--teal);
-            background: #fff;
-            color: var(--teal);
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .toolbar .primary {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: #1b1300;
-        }
+        .btn-bz { --bg: var(--teal); --fg: #fff;
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            font-family: var(--f-body); font-weight: 600; font-size: .92rem; letter-spacing: .01em;
+            padding: 12px 22px; border-radius: var(--radius); border: 1.5px solid var(--bg);
+            background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; transition: background .16s, border-color .16s, color .16s, transform .1s; }
+        .btn-bz:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+        .btn-bz:active { transform: translateY(1px); }
+        .btn-bz svg { width: 18px; height: 18px; }
+        .btn-gold { --bg: var(--marigold); --fg: #1b1403; }
+        .btn-gold:hover { background: var(--marigold-dk); border-color: var(--marigold-dk); color: #1b1403; }
+        .btn-ghost { --bg: transparent; --fg: var(--teal); border-color: var(--line); }
+        .btn-ghost:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+        .btn-outline { background: transparent; color: var(--teal); }
+        .btn-outline:hover { background: var(--teal); color: #fff; }
+        .btn-block { width: 100%; }
+        .btn-sm { padding: 9px 16px; font-size: .85rem; }
 
         /* ===== TALÃO ===== */
         .ticket {
@@ -62,18 +64,14 @@
             max-width: 320px;
             margin: 0 auto;
             background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 8px 28px rgba(8, 63, 68, .15);
+            border: 1px solid var(--line);
             font-size: 12px;
         }
 
         .head {
             padding: 16px 16px 14px;
             text-align: center;
-            color: #fff;
-            background: linear-gradient(135deg, var(--teal-dark), var(--teal));
-            border-bottom: 4px solid var(--gold);
+            border-bottom: 2px solid var(--ink);
         }
 
         .brand-name {
@@ -85,16 +83,14 @@
         .head h1 {
             margin: 4px 0 2px;
             font-size: .8rem;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            opacity: .9;
         }
 
         .head p {
             margin: 0;
             font-size: .7rem;
-            opacity: .75;
         }
 
         .body { padding: 14px 16px 6px; }
@@ -102,9 +98,7 @@
         .code-box {
             text-align: center;
             padding: 10px 8px;
-            border: 1.5px dashed var(--teal);
-            border-radius: 8px;
-            background: #f4fafa;
+            border: 1.5px dashed var(--ink);
             margin-bottom: 12px;
         }
 
@@ -114,7 +108,6 @@
             letter-spacing: 1.5px;
             font-size: .6rem;
             font-weight: 700;
-            color: var(--muted);
             margin-bottom: 3px;
         }
 
@@ -123,7 +116,6 @@
             font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: 2px;
-            color: var(--teal-dark);
         }
 
         .section-title {
@@ -131,7 +123,6 @@
             font-size: .62rem;
             text-transform: uppercase;
             letter-spacing: 1.3px;
-            color: var(--teal);
             font-weight: 800;
         }
 
@@ -148,10 +139,7 @@
             border-bottom: 1px dashed var(--line);
         }
 
-        .row span {
-            color: var(--muted);
-            white-space: nowrap;
-        }
+        .row span { white-space: nowrap; }
 
         .row b {
             font-weight: 600;
@@ -160,13 +148,9 @@
         }
 
         .status {
-            display: inline-block;
-            padding: 1px 9px;
-            border-radius: 999px;
-            background: #fff3d6;
-            color: #8a5a00;
             font-size: .7rem;
             font-weight: 700;
+            text-transform: uppercase;
         }
 
         .how {
@@ -174,7 +158,6 @@
             padding-left: 16px;
             font-size: .72rem;
             line-height: 1.5;
-            color: var(--ink);
         }
 
         .foot {
@@ -182,7 +165,6 @@
             border-top: 1px dashed var(--line);
             text-align: center;
             font-size: .65rem;
-            color: var(--muted);
             line-height: 1.5;
         }
 
@@ -191,13 +173,9 @@
             border-top: 1px solid var(--ink);
             padding-top: 4px;
             font-size: .62rem;
-            color: var(--ink);
         }
 
-        .stripe {
-            height: 6px;
-            background: repeating-linear-gradient(135deg, var(--teal) 0 10px, var(--gold) 10px 20px);
-        }
+        .stripe { border-top: 2px solid var(--ink); }
 
         /* ===== IMPRESSÃO ===== */
         @page { size: 80mm auto; margin: 0; }
@@ -208,8 +186,7 @@
             .ticket {
                 max-width: none;
                 width: 80mm;
-                border-radius: 0;
-                box-shadow: none;
+                border: 0;
             }
         }
     </style>
@@ -217,14 +194,14 @@
 <body>
 
     <div class="toolbar">
-        <a href="{{ url('/home') }}">Voltar à loja</a>
-        <a href="{{ route('check') }}">Consultar estado</a>
-        <button class="primary" type="button" onclick="window.print()">Imprimir ficha</button>
+        <a class="btn-bz btn-ghost btn-sm" href="{{ url('/home') }}">Voltar à loja</a>
+        <a class="btn-bz btn-outline btn-sm" href="{{ route('check') }}">Consultar estado</a>
+        <button class="btn-bz btn-gold btn-sm" type="button" onclick="window.print()">Imprimir ficha</button>
     </div>
 
     <main class="ticket">
         <header class="head">
-            <div class="brand-name">{{ config('app.name') }}</div>
+            <div class="brand-name"></div>
             <h1>Ficha de Registo de Fornecedor</h1>
             <p>Emitida em {{ $supplier->created_at->format('d/m/Y \à\s H:i') }}</p>
         </header>

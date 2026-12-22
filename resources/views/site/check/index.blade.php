@@ -4,7 +4,6 @@
 @section('content')
     <div class="wrap">
         <nav class="breadcrumb-bz" aria-label="Caminho de navegação">
-            <a href="{{ url('/home') }}">Início</a>
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6"></path>
             </svg>

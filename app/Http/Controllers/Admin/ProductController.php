@@ -209,7 +209,13 @@ class ProductController extends Controller
             'purchasePrice' => ['required', 'numeric', 'min:0'],
             'sellingPrice' => ['required', 'numeric', 'min:0'],
             // Campos opcionais: "nullable" permite deixá-los vazios.
-            'quantity' => ['nullable', 'integer', 'min:0'],
+            'quantity' => [
+                'nullable', 'numeric', 'min:0',
+                // Estas unidades só aceitam números inteiros.
+                Rule::when(in_array($request->input('unit'), ['un', 'g', 'ml', 'cx', 'pct']), ['integer']),
+            ],
+            // A unidade tem de ser uma das definidas no model Product.
+            'unit' => ['required', Rule::in(array_keys(Product::UNIDADES))],
             'brand' => ['nullable', 'string', 'max:255'],
             'manufacturingDate' => ['nullable', 'date'],
             'expirationDate' => ['nullable', 'date'],
@@ -226,6 +232,7 @@ class ProductController extends Controller
             'purchasePrice',
             'sellingPrice',
             'quantity',
+            'unit',
             'manufacturingDate',
             'expirationDate',
             'brand',
@@ -289,7 +296,12 @@ class ProductController extends Controller
             ],
             'purchasePrice' => ['required', 'numeric', 'min:0'],
             'sellingPrice' => ['required', 'numeric', 'min:0'],
-            'quantity' => ['nullable', 'integer', 'min:0'],
+            'quantity' => [
+                'nullable', 'numeric', 'min:0',
+                // Estas unidades só aceitam números inteiros.
+                Rule::when(in_array($request->input('unit'), ['un', 'g', 'ml', 'cx', 'pct']), ['integer']),
+            ],
+            'unit' => ['required', Rule::in(array_keys(Product::UNIDADES))],
             'brand' => ['nullable', 'string', 'max:255'],
             'manufacturingDate' => ['nullable', 'date'],
             'expirationDate' => ['nullable', 'date'],
@@ -305,6 +317,7 @@ class ProductController extends Controller
             'purchasePrice',
             'sellingPrice',
             'quantity',
+            'unit',
             'expirationDate',
             'manufacturingDate',
         ]);

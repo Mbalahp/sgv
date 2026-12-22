@@ -4,7 +4,7 @@
 @section('content')
     <div class="wrap">
         <nav class="breadcrumb-bz" aria-label="Caminho de navegação">
-            <a href="{{ url('/') }}">Início</a>
+            <a href="{{ url('/home') }}">Início</a>
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6"></path>
             </svg>
@@ -12,16 +12,12 @@
         </nav>
 
         <div class="page-head">
-            <p>Quer tornar-se fornecedor da nossa loja?</p>
         </div>
 
         <div class="contact-layout">
             <section class="panel" aria-labelledby="supplierTitle">
-                <h2 class="panel-title" id="supplierTitle">Envie-nos o seu pedido</h2>
-
                 <form method="POST" action="{{ url('/pedidoFornecedor') }}">
                     @csrf
-
                     <div class="form-grid">
                         <div class="field">
                             <label for="name">Nome da empresa</label>
@@ -73,15 +69,6 @@
                             @enderror
                         </div>
 
-                        <div class="field">
-                            <label for="productType">Tipo de produto</label>
-                            <input class="form-control @error('productType') is-invalid @enderror" id="productType"
-                                name="productType" type="text" placeholder="Ex.: electrónica, vestuário"
-                                value="{{ old('productType') }}" required />
-                            @error('productType')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
 
                         <div class="field full">
                             <label for="message">Mensagem (opcional)</label>
@@ -93,7 +80,7 @@
                         </div>
                     </div>
 
-                  <button class="btn-bz btn-gold" type="submit">Enviar pedido</button>
+                  <button class="btn-bz btn-gold" type="submit" target="_blank">Enviar pedido</button>
                 </form>
             </section>
 

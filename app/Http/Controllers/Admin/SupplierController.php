@@ -47,8 +47,9 @@ class SupplierController extends Controller
             'name',
             'email',
             'phone',
+            'status',
             'nif',
-            'productType',
+            'code',
             'address',
         ]));
 
@@ -74,7 +75,8 @@ class SupplierController extends Controller
             'email',
             'phone',
             'nif',
-            'productType',
+            'code',
+            'status',
             'address',
         ]));
 
@@ -94,7 +96,6 @@ class SupplierController extends Controller
     {
         $data = $request->validate([
             'name'        => 'required|string|max:255',
-            'productType' => 'required|string|max:255',
             'email'       => 'required|email|max:255|unique:suppliers,email',
             'phone'       => 'required|string|max:30',
             'nif'         => 'required|string|max:50',
@@ -109,7 +110,7 @@ class SupplierController extends Controller
             for ($i = 0; $i < 6; $i++) {
                 $parte .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
             }
-            $code = 'FORN-' . $parte;
+            $code = 'FORN-' . $parte . now()->format('y');
         } while (Supplier::withTrashed()->where('code', $code)->exists());
 
         $data['status'] = 'pendente';

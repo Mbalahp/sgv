@@ -3,10 +3,9 @@
         <div class="footer-top">
             <div class="f-brand">
                 <span class="brand-word"><b style="color:var(--marigold)"></span>
-                <p>O marketplace de tudo — mais de 40.000 produtos em eletrónica, casa, áudio e gaming, com envio rápido e preços justos.</p>
+                <p></p>
                 <ul class="f-contact">
-                    <li><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><br></span></li>
-                    <li><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L18 13l4 1v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 0-2z"></path></svg><span></span></li>
+                    <li><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L18 13l4 1v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 0-2z"></path></svg><span>Help:923-345-678</span></li>
                     <li><svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>help@gmail.example</span></li>
                 </ul>
                 <div class="f-social">
@@ -19,14 +18,7 @@
         </div>
 
         <div class="footer-bar">
-            <p>© 2026. Modelo gratuito por <a class="uc" href="https://uicookies.com">uiCookies</a>. Conteúdo de demonstração — não é uma loja real.</p>
-            <div class="pay-row" aria-label="Métodos de pagamento aceites">
-                <span class="pay" title="Visa"><svg viewBox="0 0 40 14" role="img" aria-label="Visa"><text x="20" y="11" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="#1a1f71" text-anchor="middle">VISA</text></svg></span>
-                <span class="pay" title="Mastercard"><svg viewBox="0 0 40 14" role="img" aria-label="Mastercard"><circle cx="16" cy="7" r="6" fill="#eb001b"/><circle cx="24" cy="7" r="6" fill="#f79e1b" opacity="0.85"/></svg></span>
-                <span class="pay" title="PayPal"><svg viewBox="0 0 40 14" role="img" aria-label="PayPal"><text x="20" y="11" font-family="IBM Plex Sans,sans-serif" font-size="8" font-weight="700" fill="#003087" text-anchor="middle">PayPal</text></svg></span>
-                <span class="pay" title="Amex"><svg viewBox="0 0 40 14" role="img" aria-label="American Express"><rect width="40" height="14" rx="2" fill="#006fcf"/><text x="20" y="10" font-family="IBM Plex Sans,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">AMEX</text></svg></span>
-                <span class="pay" title="Apple Pay"><svg viewBox="0 0 40 14" role="img" aria-label="Apple Pay"><text x="20" y="11" font-family="IBM Plex Sans,sans-serif" font-size="8" font-weight="700" fill="#000" text-anchor="middle">Pay</text></svg></span>
-            </div>
+            <p>© 2026. Modelo gratuito por <a class="uc" href="https://uicookies.com">uiCookies</a>.</p>
         </div>
     </div>
 </footer>

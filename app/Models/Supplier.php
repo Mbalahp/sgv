@@ -13,7 +13,7 @@ class Supplier extends Model
     use SoftDeletes;
 
     // Permite atribuição em massa somente aos campos do fornecedor.
-  protected $fillable = ['name', 'email', 'phone', 'address', 'nif', 'status', 'code','productType'];
+  protected $fillable = ['name', 'email', 'phone', 'address', 'nif', 'status', 'code'];
 
     // Um fornecedor pode fornecer vários produtos.
     public function products(): HasMany

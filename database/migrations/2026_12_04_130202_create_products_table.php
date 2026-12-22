@@ -23,9 +23,9 @@ return new class extends Migration
             $table->decimal('sellingPrice');
             $table->decimal('purchasePrice');
             $table->integer('quantity');
+            $table->string('unit');
             $table->date('expirationDate');
             $table->date('manufacturingDate');
-            // A marca guarda o nome textual da marca do produto.
             $table->string('brand');
             $table->softDeletes();
             $table->timestamps();
