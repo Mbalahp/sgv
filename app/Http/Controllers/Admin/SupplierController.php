@@ -95,11 +95,11 @@ class SupplierController extends Controller
     public function storeRequest(Request $request)
     {
         $data = $request->validate([
-            'name'        => 'required|string|max:255',
-            'email'       => 'required|email|max:255|unique:suppliers,email',
-            'phone'       => 'required|string|max:30',
-            'nif'         => 'required|string|max:50',
-            'address'     => 'required|string|max:255',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:suppliers,email',
+            'phone' => 'required|string|max:30',
+            'nif' => 'required|string|max:50',
+            'address' => 'required|string|max:255',
         ]);
 
         // Gera um código único (sem 0, O, 1, I, L para não haver confusão no papel).
@@ -110,7 +110,7 @@ class SupplierController extends Controller
             for ($i = 0; $i < 6; $i++) {
                 $parte .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
             }
-            $code = 'FORN-' . $parte . now()->format('y');
+            $code = 'FORN-'.$parte.now()->format('y');
         } while (Supplier::withTrashed()->where('code', $code)->exists());
 
         $data['status'] = 'pendente';
@@ -165,13 +165,13 @@ class SupplierController extends Controller
             ->where(function ($query) use ($term, $upperTerm, $lowerTerm, $nifDigits) {
                 $query->whereRaw('UPPER(code) = ?', [$upperTerm])
                     ->orWhereRaw('LOWER(email) = ?', [$lowerTerm])
-                    ->orWhere('name', 'like', '%' . $term . '%')
-                    ->orWhere('nif', 'like', '%' . $term . '%');
+                    ->orWhere('name', 'like', '%'.$term.'%')
+                    ->orWhere('nif', 'like', '%'.$term.'%');
 
                 if ($nifDigits !== '' && strlen($nifDigits) >= 4) {
                     $query->orWhereRaw(
                         "REPLACE(REPLACE(REPLACE(nif, '.', ''), '-', ''), ' ', '') LIKE ?",
-                        ['%' . $nifDigits . '%']
+                        ['%'.$nifDigits.'%']
                     );
                 }
             })
@@ -186,9 +186,9 @@ class SupplierController extends Controller
         }
 
         $estado = match ($supplier->status) {
-            'aprovado'  => ['type' => 'success', 'text' => 'O seu pedido foi aceite! Entraremos em contacto consigo.'],
+            'aprovado' => ['type' => 'success', 'text' => 'O seu pedido foi aceite! Entraremos em contacto consigo.'],
             'rejeitado' => ['type' => 'danger',  'text' => 'Lamentamos, o seu pedido foi rejeitado.'],
-            default     => ['type' => 'warning', 'text' => 'O seu pedido está em análise.'],
+            default => ['type' => 'warning', 'text' => 'O seu pedido está em análise.'],
         };
 
         return view('site.check.index', compact('supplier', 'estado'));

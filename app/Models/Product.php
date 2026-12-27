@@ -7,6 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
@@ -14,13 +15,13 @@ class Product extends Model
 
     // Unidades disponíveis: valor guardado => texto mostrado.
     public const UNIDADES = [
-        'un'  => 'Unidade',
-        'kg'  => 'Quilograma (kg)',
-        'g'   => 'Grama (g)',
-        'l'   => 'Litro (L)',
-        'ml'  => 'Mililitro (ml)',
-        'm'   => 'Metro (m)',
-        'cx'  => 'Caixa',
+        'un' => 'Unidade',
+        'kg' => 'Quilograma (kg)',
+        'g' => 'Grama (g)',
+        'l' => 'Litro (L)',
+        'ml' => 'Mililitro (ml)',
+        'm' => 'Metro (m)',
+        'cx' => 'Caixa',
         'pct' => 'Pacote',
     ];
 
@@ -36,6 +37,9 @@ class Product extends Model
         'expirationDate',
         'brand',
         'unit',
+        'code',
+        'barcode',
+        'imagePath',
         'manufacturingDate',
     ];
 
@@ -60,5 +64,24 @@ class Product extends Model
     public function subcategory(): BelongsTo
     {
         return $this->belongsTo(Subcategory::class);
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($produto) {
+            // Garante que o código gerado é 100% único no banco
+            do {
+                $code = 'PRD-'.strtoupper(Str::random(6));
+            } while (self::where('code', $code)->exists());
+
+            $produto->code = $code;
+        });
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'code';
     }
 }

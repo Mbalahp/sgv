@@ -14,7 +14,7 @@
 
             </ul>
         </div>
-        <form action="{{ route('products.store') }}" method="POST" class="add-product-form">
+        <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" class="add-product-form">
             @csrf
             <div class="add-product">
                 <div class="accordions-items-seperate" id="accordionSpacingExample">
@@ -35,6 +35,35 @@
                                             <label class="form-label">Nome do produtos</label>
                                             <input type="text" name="name" class="form-control"
                                                 value="{{ old('name') }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label for="barcode" class="form-label">Código de barras</label>
+                                            <div class="input-group">
+                                                <input id="barcode" type="text" name="barcode" class="form-control"
+                                                    value="{{ old('barcode') }}" maxlength="80" autocomplete="off">
+                                                <button id="generate-barcode" type="button" class="btn btn-primary">
+                                                    Gerar EAN-13
+                                                </button>
+                                            </div>
+                                            <small class="text-muted">Gera um código EAN-13 interno com prefixo 20.</small>
+                                            @error('barcode')
+                                                <small class="text-danger">{{ $message }}</small>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label for="image" class="form-label">Imagem do produto</label>
+                                            <input id="image" type="file" name="image" class="form-control"
+                                                accept="image/jpeg,image/png,image/webp">
+                                            <small class="text-muted">JPG, PNG ou WEBP; máximo 5 MB.</small>
+                                            @error('image')
+                                                <small class="text-danger d-block">{{ $message }}</small>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>

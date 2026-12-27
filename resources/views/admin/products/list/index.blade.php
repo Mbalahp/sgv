@@ -78,12 +78,14 @@
                                 <th>Produto</th>
                                 {{-- A marca é mostrada ao lado do nome do produto. --}}
                                 <th>Marca</th>
+                                <th>Código de barras</th>
                                 <th>Preço de venda</th>
                                 <th>Preço de compra</th>
                                 <th>Data EXP</th>
                                 <th class="text-end">Quantidade</th>
                                 <th>Estado</th>
                                 <th>Estado do stock</th>
+                                <th>Acções</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -94,8 +96,9 @@
                                     </td>
                                     {{-- Usa N/A quando o produto antigo não tiver marca registrada. --}}
                                     <td>{{ $product->brand ?: 'N/A' }}</td>
-                                    <td>{{ $product->sellingPrice ?? 'N/A' }}</td>
-                                    <td>{{ $product->purchasePrice ?? 'N/A' }}</td>
+                                    <td>{{ $product->barcode ?: 'N/A' }}</td>
+                                    <td>{{ $product->sellingPrice !== null ? number_format((float) $product->sellingPrice, 2, ',', '.') . ' Kz' : 'N/A' }}</td>
+                                    <td>{{ $product->purchasePrice !== null ? number_format((float) $product->purchasePrice, 2, ',', '.') . ' Kz' : 'N/A' }}</td>
                                     <td>
                                         {{ $product->expirationDate ? \Illuminate\Support\Carbon::parse($product->expirationDate)->format('d/m/Y') : 'N/A' }}
                                     </td>
@@ -143,7 +146,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="text-center text-muted py-4">
+                                    <td colspan="10" class="text-center text-muted py-4">
                                         Nenhum produto encontrado.
                                     </td>
                                 </tr>

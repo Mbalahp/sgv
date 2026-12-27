@@ -43,11 +43,4 @@ class Sale extends Model
         // Uma venda pode conter vários itens.
         return $this->hasMany(SaleItem::class);
     }
-
-    // Uma venda pode receber vários pagamentos.
-    public function payments(): HasMany
-    {
-        // Uma venda pode receber vários pagamentos.
-        return $this->hasMany(Payment::class);
-    }
 }

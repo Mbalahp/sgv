@@ -43,7 +43,7 @@
                         <p class="text-dark mb-2 fw-semibold">Cliente</p>
                         <div>
                             <h4 class="mb-1">{{ $sale->client?->name ?? 'Consumidor final' }}</h4>
-                            <p class="mb-1">NIf<span class="text-dark">{{ $sale->client?->nif ?: 'N/A' }}</span></p>
+                            <p class="mb-1">NIF<span class="text-dark">{{ $sale->client?->nif ?: 'N/A' }}</span></p>
                             <p class="mb-1">Telefone: <span class="text-dark">{{ $sale->client?->phone ?: 'N/A' }}</span></p>
                         </div>
                     </div>
@@ -124,74 +124,112 @@
         </div>
 
         {{-- Modal da fatura --}}
+        @php
+    // Troca pelos dados da tua loja.
+    $empresa = [
+        'nome' => config('app.name'),
+        'nif' => '0000000000',
+        'endereco' => 'Rua, Bairro, Luanda',
+        'telefone' => '900 000 000',
+    ];
+    $taxaIva = 14; // assume que o preço de venda já inclui IVA
+    $base = round((float) $sale->total / (1 + $taxaIva / 100), 2);
+    $iva = (float) $sale->total - $base;
+    $kz = fn ($v) => number_format((float) $v, 2, ',', '.');
+    $numero = 'FT ' . ($sale->saleDate?->format('Y') ?? now()->year) . '/' . str_pad($sale->id, 6, '0', STR_PAD_LEFT);
+@endphp
+
+<style>
+    #print-receipt .modal-body { color: #111; font-size: 13px; background: #fff; }
+    #print-receipt table { width: 100%; border-collapse: collapse; }
+    #print-receipt .items th { background: #f1f1f1; border: 1px solid #999; padding: 6px; }
+    #print-receipt .items td { border: 1px solid #ccc; padding: 6px; }
+    #print-receipt .resumo td { padding: 3px 6px; }
+    #print-receipt .assinatura { border-top: 1px solid #111; width: 40%; text-align: center; padding-top: 4px; }
+
+    @media print {
+        @page { size: A4; margin: 12mm; }
+        body * { visibility: hidden; }
+        #print-receipt, #print-receipt * { visibility: visible; }
+        #print-receipt { position: absolute; inset: 0; display: block !important; opacity: 1; overflow: visible; }
+        #print-receipt .modal-dialog { max-width: 100%; margin: 0; transform: none; }
+        #print-receipt .modal-content { border: 0; box-shadow: none; }
+        #print-receipt .modal-body { padding: 0; }
+        #print-receipt .no-print { display: none !important; }
+    }
+</style>
+
         <div class="modal fade modal-default" id="print-receipt" tabindex="-1" aria-labelledby="print-receipt-label"
             aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
-                    <div class="modal-body">
-                        <div class="text-center info">
-                            <h6 id="print-receipt-label">{{ $sale->client?->name ?? 'Consumidor final' }}</h6>
-                        </div>
-
-                        <div class="tax-invoice">
-                            <h6 class="text-center">Fatura</h6>
-                            <div class="row">
-                                <div class="col-sm-12 col-md-6">
-                                    <div class="invoice-user-name"><span>Fatura número: </span>{{ $sale->id }}</div>
-                                </div>
-                                <div class="col-sm-12 col-md-6">
-                                    <div class="invoice-user-name"><span>Cliente: </span>{{ $sale->client?->name ?? 'Consumidor final' }}</div>
-                                    <div class="invoice-user-name"><span>Data: </span>{{ $sale->saleDate?->format('d/m/Y') }}</div>
-                                </div>
+                    <div class="modal-body p-4">
+                        <div class="d-flex justify-content-between border-bottom border-2 border-dark pb-3 mb-3">
+                            <div class="text-end">
+                                <h4 class="fw-bold mb-1" id="print-receipt-label">FATURA</h4>
+                                <div class="fw-bold"></div>
+                                <div>Data: {{ $sale->saleDate?->format('d/m/Y') }}</div>
+                                <div>Hora: {{ $sale->created_at?->timezone('Africa/Luanda')->format('H:i') }}</div>
                             </div>
                         </div>
 
-                        <table class="table-borderless w-100 table-fit">
+                        <div class="border p-2 mb-3">
+                            <div><strong>Cliente:</strong> {{ $sale->client?->name ?? 'Consumidor final' }}</div>
+                            <div><strong>NIF:</strong> {{ $sale->client?->nif ?: '—' }}</div>
+                            <div><strong>Telefone:</strong> {{ $sale->client?->phone ?: '—' }}</div>
+                        </div>
+
+                        <table class="items mb-3">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descrição</th>
+                                    <th class="text-center">Qtd.</th>
+                                    <th class="text-end">Preço unit.</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
                             <tbody>
                                 @foreach ($sale->items as $item)
                                     <tr>
-                                        <td colspan="4">
-                                            <table class="table-borderless w-100 table-fit">
-                                                <tr>
-                                                    <td class="fw-bold">Produto :</td>
-                                                    <td class="text-end">{{ $item->productName }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fw-bold">Preço unitário :</td>
-                                                    <td class="text-end">{{ number_format((float) $item->unitPrice, 2, ',', '.') }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fw-bold">Quantidade :</td>
-                                                    <td class="text-end">{{ $item->quantity }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="fw-bold">Subtotal :</td>
-                                                    <td class="text-end">{{ number_format((float) $item->lineTotal, 2, ',', '.') }}</td>
-                                                </tr>
-                                            </table>
-                                        </td>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->productName }}</td>
+                                        <td class="text-center">{{ $item->quantity }}</td>
+                                        <td class="text-end">{{ $kz($item->unitPrice) }}</td>
+                                        <td class="text-end">{{ $kz($item->lineTotal) }}</td>
                                     </tr>
                                 @endforeach
-                                <tr>
-                                    <td colspan="4">
-                                        <table class="table-borderless w-100 table-fit">
-                                            <tr>
-                                                <td class="fw-bold">Total :</td>
-                                                <td class="text-end">{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="fw-bold">Total pago :</td>
-                                                <td class="text-end">{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="fw-bold">Troco :</td>
-                                                <td class="text-end">{{ number_format((float) $sale->changeAmount, 2, ',', '.') }}</td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
                             </tbody>
                         </table>
+
+                        <div class="ms-auto" style="max-width: 300px;">
+                            <table class="resumo">
+                                <tr><td>Incidência</td><td class="text-end">{{ $kz($base) }} Kz</td></tr>
+                                <tr><td>IVA ({{ $taxaIva }}%)</td><td class="text-end">{{ $kz($iva) }} Kz</td></tr>
+                                <tr class="fw-bold fs-5 border-top border-dark">
+                                    <td>TOTAL</td><td class="text-end">{{ $kz($sale->total) }} Kz</td>
+                                </tr>
+                                <tr><td>Valor pago</td><td class="text-end">{{ $kz($sale->amountPaid) }} Kz</td></tr>
+                                <tr><td>Troco</td><td class="text-end">{{ $kz($sale->changeAmount) }} Kz</td></tr>
+                            </table>
+                        </div>
+
+                        @if ($sale->notes)
+                            <p class="mt-3 mb-0"><strong>Observações:</strong> {{ $sale->notes }}</p>
+                        @endif
+
+                        <div class="d-flex justify-content-between mt-5">
+                            <div class="assinatura">O vendedor</div>
+                            <div class="assinatura">O cliente</div>
+                        </div>
+
+                        <p class="text-center small mt-4 mb-0">
+                            Obrigado pela preferência! · Documento de demonstração, sem validade fiscal.
+                        </p>
+
+                        <div class="d-flex justify-content-end gap-2 mt-3 no-print">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Imprimir</button>
+                        </div>
                     </div>
                 </div>
             </div>

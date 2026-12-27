@@ -25,7 +25,7 @@
                         </div>
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Contacto do fornecedor</label>
+                                <label for="name" class="form-label">Contacto</label>
                                 <input id="name" type="tel" name="phone" class="form-control"
                                     value="{{ old('phone', $supplier->phone) }}" required  maxlength="16" >
                             </div>
@@ -34,30 +34,23 @@
                     <div class="row">
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Email do fornecedor</label>
+                                <label for="name" class="form-label">Email</label>
                                 <input id="name" type="text" name="email" class="form-control"
                                     value="{{ old('email', $supplier->email) }}" required >
                             </div>
                         </div>
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Endereço do fornecedor</label>
+                                <label for="name" class="form-label">Endereço</label>
                                 <input id="name" type="text" name="address" class="form-control"
                                     value="{{ old('address', $supplier->address) }}" required >
                             </div>
                         </div>
                         <div class="col-sm-6 col-12">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Endereço do fornecedor</label>
+                                <label for="name" class="form-label">Endereço</label>
                                 <input id="name" type="number" name="nif" class="form-control"
                                     value="{{ old('nif', $supplier->nif) }}" maxlength="10" required >
-                            </div>
-                        </div>
-                        <div class="col-sm-6 col-12">
-                            <div class="mb-3">
-                                <label for="productType" class="form-label">Tipo de produto fornecido</label>
-                                <input id="productType" type="text" name="productType" class="form-control"
-                                    value="{{ old('productType', $supplier->productType) }}" maxlength="255" required>
                             </div>
                         </div>
                     </div>

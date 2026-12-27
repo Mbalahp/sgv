@@ -11,6 +11,7 @@ use App\Models\Sale;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -62,8 +63,6 @@ class SaleController extends Controller
      * Mostra o formulário de nova venda.
      *
      * Envia a lista de clientes e de produtos para os selects do formulário.
-     * Procura entre os clientes um que se chame "consumidor final" (ou variantes),
-     * para o formulário o poder pré-seleccionar.
      */
     public function create(): View
     {
@@ -71,18 +70,12 @@ class SaleController extends Controller
             ->orderBy('name')
             ->get(['id', 'name', 'phone', 'nif']);
 
-        // Procura o cliente "genérico" pelo nome, ignorando maiúsculas e espaços.
-        $consumidorFinal = $clients->first(function ($client) {
-            $name = mb_strtolower(trim((string) $client->name));
-
-            return in_array($name, ['consumidor final', 'cliente final', 'balcao', 'balcão'], true);
-        });
-
         return view('admin.sales.create.index', [
             'sale' => null,
             'clients' => $clients,
-            'consumidorFinalId' => $consumidorFinal?->id ?? '',
-            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
+            'products' => Product::query()->orderBy('name')->get([
+                'id', 'name', 'code', 'barcode', 'sellingPrice', 'quantity',
+            ]),
         ]);
     }
 
@@ -97,47 +90,28 @@ class SaleController extends Controller
         $saleData = $this->validated($request);
 
         $sale = DB::transaction(function () use ($saleData): Sale {
-            // lockForUpdate() bloqueia a linha do produto até ao fim da transação,
-            // para duas vendas em simultâneo não usarem o mesmo stock.
-            $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
-            $quantity = (int) ($saleData['quantity'] ?? 1);
+            [$items, $total, $products] = $this->prepareItems($saleData['items']);
+            [$amountPaid, $change] = $this->cashTender($total, $saleData['amount_paid']);
 
-            // Lança erro de validação se não houver stock suficiente.
-            $this->checkStock($product, $quantity);
-
-            // Preço unitário e total da linha (calculados em cêntimos).
-            [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
-
-            // Valor pago e troco; lança erro se o valor pago não cobrir o total.
-            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
-
-            // Cabeçalho da venda.
             $sale = Sale::create([
                 'client_id' => $this->resolveClientId($saleData),
                 'saleDate' => $saleData['sale_date'] ?? now(),
-                'total' => $lineTotal,
+                'total' => $total,
                 'amountPaid' => $amountPaid,
                 'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
 
-            // Linha da venda. Guarda o nome e o preço do produto no momento da venda,
-            // para o histórico não mudar se o produto for alterado mais tarde.
-            $sale->items()->create([
-                'product_id' => $product->id,
-                'productName' => $product->name,
-                'quantity' => $quantity,
-                'unitPrice' => $unitPrice,
-                'lineTotal' => $lineTotal,
-            ]);
+            $sale->items()->createMany($items);
 
-            // Retira do stock a quantidade vendida.
-            $product->decrement('quantity', $quantity);
+            foreach ($items as $item) {
+                $products->get($item['product_id'])->decrement('quantity', $item['quantity']);
+            }
 
             return $sale;
         });
 
-        return redirect()->route('sales.show', $sale)->with('success', 'Venda registada e paga com sucesso.');
+        return redirect()->route('sales.show', $sale)->with('success', 'Venda registada com sucesso.');
     }
 
     /**
@@ -164,7 +138,9 @@ class SaleController extends Controller
         return view('admin.sales.edit.index', [
             'sale' => $sale,
             'clients' => Client::query()->orderBy('name')->get(['id', 'name', 'phone', 'nif']),
-            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'sellingPrice', 'quantity']),
+            'products' => Product::query()->orderBy('name')->get([
+                'id', 'name', 'code', 'barcode', 'sellingPrice', 'quantity',
+            ]),
         ]);
     }
 
@@ -179,49 +155,32 @@ class SaleController extends Controller
         $saleData = $this->validated($request);
 
         DB::transaction(function () use ($saleData, $sale): void {
-            // Bloqueia a venda e carrega as linhas antigas.
             $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
 
-            // 1) Devolve ao stock o que a venda antiga tinha tirado.
             foreach ($lockedSale->items as $oldItem) {
                 if ($oldItem->product_id) {
-                    Product::whereKey($oldItem->product_id)->increment('quantity', $oldItem->quantity);
+                    Product::withTrashed()->whereKey($oldItem->product_id)->increment('quantity', $oldItem->quantity);
                 }
             }
 
-            // 2) Bloqueia o produto escolhido agora (pode ser o mesmo ou outro).
-            $product = Product::query()->lockForUpdate()->findOrFail($saleData['product_id']);
-            $quantity = (int) ($saleData['quantity'] ?? 1);
+            [$items, $total, $products] = $this->prepareItems($saleData['items']);
+            [$amountPaid, $change] = $this->cashTender($total, $saleData['amount_paid']);
 
-            // Se falhar, a transação reverte tudo, incluindo o stock devolvido acima.
-            $this->checkStock($product, $quantity);
-
-            [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
-            [$amountPaid, $change] = $this->payment($lineTotal, $saleData['amount_paid'] ?? 0);
-
-            // 3) Actualiza o cabeçalho.
             $lockedSale->update([
-                // CORRECÇÃO: também grava o cliente na edição.
                 'client_id' => $this->resolveClientId($saleData),
                 'saleDate' => $saleData['sale_date'] ?? $lockedSale->saleDate,
-                'total' => $lineTotal,
+                'total' => $total,
                 'amountPaid' => $amountPaid,
                 'changeAmount' => $change,
                 'notes' => $saleData['notes'] ?? null,
             ]);
 
-            // 4) Substitui as linhas antigas pela nova.
             $lockedSale->items()->delete();
-            $lockedSale->items()->create([
-                'product_id' => $product->id,
-                'productName' => $product->name,
-                'quantity' => $quantity,
-                'unitPrice' => $unitPrice,
-                'lineTotal' => $lineTotal,
-            ]);
+            $lockedSale->items()->createMany($items);
 
-            // 5) Tira do stock a nova quantidade.
-            $product->decrement('quantity', $quantity);
+            foreach ($items as $item) {
+                $products->get($item['product_id'])->decrement('quantity', $item['quantity']);
+            }
         });
 
         return redirect()->route('sales.show', $sale)->with('success', 'Venda atualizada com sucesso.');
@@ -238,7 +197,7 @@ class SaleController extends Controller
             // Repõe o stock antes de remover a venda.
             foreach ($lockedSale->items as $item) {
                 if ($item->product_id) {
-                    Product::whereKey($item->product_id)->increment('quantity', $item->quantity);
+                    Product::withTrashed()->whereKey($item->product_id)->increment('quantity', $item->quantity);
                 }
             }
 
@@ -261,11 +220,17 @@ class SaleController extends Controller
             'client_search', // texto da pesquisa de cliente (não é gravado)
             'client_id',     // id do cliente escolhido
             'sale_date',
-            'product_id',
-            'quantity',
+            'items',
             'amount_paid',
             'notes',
         ]);
+
+        if (! isset($data['items']) && $request->filled('product_id')) {
+            $data['items'] = [[
+                'product_id' => $request->input('product_id'),
+                'quantity' => $request->input('quantity'),
+            ]];
+        }
 
         // Qualquer valor diferente de 'final' ou 'registered' vira 'final'.
         $data['client_type'] = in_array($data['client_type'] ?? null, ['final', 'registered'], true)
@@ -281,10 +246,15 @@ class SaleController extends Controller
             'client_search' => ['nullable', 'string', 'max:255'],
             // O cliente tem de existir e não pode estar apagado (soft delete).
             'client_id' => ['nullable', 'integer', Rule::exists('clients', 'id')->whereNull('deleted_at')],
-            'product_id' => ['required', 'integer', Rule::exists('products', 'id')->whereNull('deleted_at')],
-            // Regras que faltavam: sem elas, dava para enviar quantidade 0 ou negativa
-            // (uma quantidade negativa aumentava o stock em vez de o diminuir).
-            'quantity' => ['required', 'integer', 'min:1'],
+            'items' => ['required', 'array', 'min:1'],
+            'items.*' => ['required', 'array'],
+            'items.*.product_id' => [
+                'required',
+                'integer',
+                'distinct',
+                Rule::exists('products', 'id')->whereNull('deleted_at'),
+            ],
+            'items.*.quantity' => ['required', 'integer', 'min:1'],
             'amount_paid' => ['required', 'numeric', 'min:0'],
             'sale_date' => ['nullable', 'date'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -310,15 +280,61 @@ class SaleController extends Controller
     }
 
     /**
-     * Verifica se há stock suficiente; se não, devolve erro no campo "quantity".
+     * Lock all selected products, calculate line totals and verify available stock.
+     *
+     * @return array{0: array<int, array{product_id: int, productName: string, quantity: int, unitPrice: string, lineTotal: string}>, 1: string, 2: Collection<int, Product>}
      */
-    private function checkStock(Product $product, int $quantity): void
+    private function prepareItems(array $items): array
     {
-        if ($product->quantity < $quantity) {
+        $productIds = collect($items)
+            ->pluck('product_id')
+            ->map(static fn ($id): int => (int) $id)
+            ->unique()
+            ->sort()
+            ->values();
+
+        $products = Product::query()
+            ->whereIn('id', $productIds)
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('id');
+
+        if ($products->count() !== $productIds->count()) {
             throw ValidationException::withMessages([
-                'quantity' => "Stock insuficiente (disponível: {$product->quantity}).",
+                'items' => 'Um ou mais produtos já não estão disponíveis.',
             ]);
         }
+
+        $preparedItems = [];
+        $totalCents = 0;
+
+        foreach ($items as $item) {
+            $product = $products->get((int) $item['product_id']);
+            $quantity = (int) $item['quantity'];
+
+            if ($product->quantity < $quantity) {
+                throw ValidationException::withMessages([
+                    'items' => "Stock insuficiente para {$product->name} (disponível: {$product->quantity}).",
+                ]);
+            }
+
+            [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
+            $preparedItems[] = [
+                'product_id' => $product->id,
+                'productName' => $product->name,
+                'quantity' => $quantity,
+                'unitPrice' => $unitPrice,
+                'lineTotal' => $lineTotal,
+            ];
+            $totalCents += (int) round((float) $lineTotal * 100);
+        }
+
+        return [
+            $preparedItems,
+            number_format($totalCents / 100, 2, '.', ''),
+            $products,
+        ];
     }
 
     /**
@@ -344,9 +360,9 @@ class SaleController extends Controller
      * O valor pago tem de cobrir o total; o troco é a diferença.
      * Também em cêntimos, pelo mesmo motivo de cima.
      */
-    private function payment(string $lineTotal, mixed $amountPaid): array
+    private function cashTender(string $total, mixed $amountPaid): array
     {
-        $totalInCents = (int) round((float) $lineTotal * 100);
+        $totalInCents = (int) round((float) $total * 100);
         $paidInCents = (int) round((float) $amountPaid * 100);
 
         if ($paidInCents < $totalInCents) {

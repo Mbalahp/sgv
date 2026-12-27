@@ -13,7 +13,7 @@
             <ul class="table-top-head">
             </ul>
         </div>
-        <form action="{{ route('products.update', $product) }}" method="POST" class="add-product-form">
+        <form action="{{ route('products.update', $product) }}" method="POST" enctype="multipart/form-data" class="add-product-form">
             @csrf
             @method('PUT')
             <div class="add-product">
@@ -35,6 +35,41 @@
                                             <label class="form-label">Nome do produto</label>
                                             <input type="text" name="name" class="form-control"
                                                 value="{{ old('name', $product->name) }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label for="barcode" class="form-label">Código de barras</label>
+                                            <div class="input-group">
+                                                <input id="barcode" type="text" name="barcode" class="form-control"
+                                                    value="{{ old('barcode', $product->barcode) }}" maxlength="80"
+                                                    autocomplete="off">
+                                                <button id="generate-barcode" type="button" class="btn btn-primary">
+                                                    Gerar EAN-13
+                                                </button>
+                                            </div>
+                                            <small class="text-muted">Gera um código EAN-13 interno com prefixo 20.</small>
+                                            @error('barcode')
+                                                <small class="text-danger">{{ $message }}</small>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <label for="image" class="form-label">Imagem do produto</label>
+                                            @if ($product->imagePath)
+                                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
+                                                    alt="{{ $product->name }}" class="img-thumbnail d-block mb-2"
+                                                    style="max-width: 160px; max-height: 120px; object-fit: cover;">
+                                            @endif
+                                            <input id="image" type="file" name="image" class="form-control"
+                                                accept="image/jpeg,image/png,image/webp">
+                                            <small class="text-muted">Deixe vazio para manter a imagem actual. Máximo 5 MB.</small>
+                                            @error('image')
+                                                <small class="text-danger d-block">{{ $message }}</small>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>

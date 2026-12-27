@@ -23,6 +23,17 @@
             </form>
            
             <div class="header-actions" style="margin-left:auto; justify-self:end;">
+                <a class="hact cart" href="{{ route('cart.index') }}" aria-label="Abrir carrinho">
+                    <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.6"></circle>
+                        <circle cx="18" cy="20" r="1.6"></circle>
+                        <path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L23 7H6"></path>
+                    </svg>
+                    <span class="hact-txt">Carrinho</span>
+                    @if (count(session('cart', [])))
+                        <span class="count">{{ array_sum(session('cart', [])) }}</span>
+                    @endif
+                </a>
                 <a target="_blank"  class="btn-bz btn-gold btn-sm" href="{{ url('register') }}"
                     title="Registe a sua empresa como fornecedor">
                     <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">

@@ -185,4 +185,71 @@
         </div>
     </section>
 
+    <section class="section reveal" id="produtos" aria-label="Produtos disponíveis">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Loja online</span>
+                    <h2>Produtos disponíveis</h2>
+                </div>
+            </div>
+
+            <div class="pgrid shop-grid" id="shopGrid">
+                @forelse ($products as $product)
+                    <article class="pcard" data-price="{{ $product->sellingPrice }}">
+                        <div class="pframe">
+                            @if ($product->imagePath)
+                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
+                                    alt="{{ $product->name }}" loading="lazy">
+                            @else
+                                <span class="pbadge">Sem imagem</span>
+                            @endif
+                            @if ($product->quantity > 0)
+                                <div class="pbadges">
+                                    <span class="tag tag-teal">Disponível</span>
+                                </div>
+                            @else
+                                <div class="pbadges">
+                                    <span class="tag tag-ink">Esgotado</span>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="pbody">
+                            <span class="pcat">{{ $product->category?->name ?? 'Produto' }}</span>
+                            <h3 class="pname">
+                                <a href="#produtos">{{ $product->name }}</a>
+                            </h3>
+                            <div class="rating">
+                                <span class="rc">Stock: {{ rtrim(rtrim(number_format((float) $product->quantity, 3, ',', '.'), '0'), ',') }} {{ $product->unit }}</span>
+                            </div>
+                            <div class="pprice">
+                                <span class="now">{{ number_format((float) $product->sellingPrice, 2, ',', '.') }} Kz</span>
+                            </div>
+                            @if ($product->quantity > 0)
+                                <form action="{{ route('cart.add', $product) }}" method="POST">
+                                    @csrf
+                                    <button class="btn-bz btn-outline btn-sm btn-block add-cart" type="submit">
+                                        Adicionar ao carrinho
+                                    </button>
+                                </form>
+                            @else
+                                <button class="btn-bz btn-ghost btn-sm btn-block add-cart" type="button" disabled>
+                                    Indisponível
+                                </button>
+                            @endif
+                        </div>
+                    </article>
+                @empty
+                    <div class="shop-empty">
+                        <p>Não há produtos disponíveis de momento.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            @if ($products->hasPages())
+                <div class="pager">{{ $products->links() }}</div>
+            @endif
+        </div>
+    </section>
+
 @endsection

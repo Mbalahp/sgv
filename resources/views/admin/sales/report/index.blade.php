@@ -1,4 +1,4 @@
-{{-- Template do relatório PDF de produtos. --}}
+{{-- Template do relatório PDF de vendas. --}}
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -40,7 +40,7 @@
 </head>
 
 <body>
-    <h1>Relatório de produtos</h1>
+    <h1>Relatório de vendas</h1>
     <p class="generated">Gerado em {{ now()->format('d/m/Y H:i') }}</p>
     <table>
         <thead>
@@ -58,13 +58,14 @@
                 <tr>
                     <td>#{{ $sale->id }}</td>
                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
-                    <td>{{ number_format((float) $sale->total, 2, ',', '.') }}</td>
-                    <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }}</td>
-                    <td>{{ number_format((float) $sale->changeAmount, 2, ',', '.') }}</td>
+                    <td>{{ $sale->client?->name ?? 'Consumidor final' }}</td>
+                    <td>{{ number_format((float) $sale->total, 2, ',', '.') }} Kz</td>
+                    <td>{{ number_format((float) $sale->amountPaid, 2, ',', '.') }} Kz</td>
+                    <td>{{ number_format((float) $sale->changeAmount, 2, ',', '.') }} Kz</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="11">Nenhum produto cadastrado.</td>
+                    <td colspan="6">Nenhuma venda registada.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -52,15 +52,15 @@
 							<div class="search-info">
 								<h6><span><i data-feather="search" class="feather-16"></i></span>Pesquisas recentes</h6>
 								<ul class="search-tags">
-									<li><a href="{{route('suppliers.index')}}">Fornecedores</a></li>
+									<li><a href="{{ route('suppliers.index') }}">Fornecedores</a></li>
 								</ul>
 							</div>
-							{{---
+							{{--
 							<div class="search-info">
 								<h6><span><i data-feather="help-circle" class="feather-16"></i></span>Help</h6>
 								<p>How to Change Product Volume from 0 to 200 on Inventory management</p>
 								<p>Change Product Name</p>
-							-}}</div>{{--
+							</div>
 							<div class="search-info">
 								<h6><span><i data-feather="user" class="feather-16"></i></span>Customers</h6>
 								<ul class="customers">
@@ -68,7 +68,8 @@
 									<li><a href="javascript:void(0);">Jonita<img src="{{ asset('assets/img/profiles/avatar-01.jpg') }}" alt="Img" class="img-fluid"></a></li>
 									<li><a href="javascript:void(0);">Aaron<img src="{{ asset('assets/img/profiles/avatar-10.jpg') }}" alt="Img" class="img-fluid"></a></li>
 								</ul>
-							</div>--}}
+							</div>
+							--}}
 						</div>
 					</form>
 				</div>
@@ -266,19 +267,6 @@
 								<a href="activities.html" class="recent-msg">
 									<div class="media d-flex">
 										<span class="avatar flex-shrink-0">
-											<img alt="Img" src="{{ asset('assets/img/profiles/avatar-17.jpg') }}">
-										</span>
-										<div class="flex-grow-1">
-											<p class="noti-details">Payment of $50 received for Order #67890 from <span class="noti-title">Antonio Engle</span></p>
-											<p class="noti-time">05 mins ago</p>
-										</div>
-									</div>
-								</a>
-							</li>
-							<li class="notification-message">
-								<a href="activities.html" class="recent-msg">
-									<div class="media d-flex">
-										<span class="avatar flex-shrink-0">
 											<img alt="Img" src="{{ asset('assets/img/profiles/avatar-02.jpg') }}">
 										</span>
 										<div class="flex-grow-1">
@@ -298,48 +286,44 @@
 			</li>
 			--}}
 
-			{{-- Definições e perfil (desactivado)
-			<li class="nav-item nav-item-box">
-				<a href="general-settings.html"><i class="ti ti-settings"></i></a>
-			</li>
-			<li class="nav-item dropdown has-arrow main-drop profile-nav">
-				<a href="javascript:void(0);" class="nav-link userset" data-bs-toggle="dropdown">
-					<span class="user-info p-0">
-						<span class="user-letter">
-							<img src="{{ asset('assets/img/profiles/avator1.jpg') }}" alt="Img" class="img-fluid">
-						</span>
-					</span>
-				</a>
-				<div class="dropdown-menu menu-drop-user">
-					<div class="profileset d-flex align-items-center">
-						<span class="user-img me-2">
-							<img src="{{ asset('assets/img/profiles/avator1.jpg') }}" alt="Img">
-						</span>
-						<div>
-							<h6 class="fw-medium">John Smilga</h6>
-							<p>Admin</p>
+			{{-- Perfil e logout (desktop) --}}
+			@auth
+				<li class="nav-item dropdown has-arrow main-drop profile-nav">
+					<a href="javascript:void(0);" class="nav-link userset" data-bs-toggle="dropdown">
+						<i class="ti ti-user-circle fs-24"></i>
+					</a>
+					<div class="dropdown-menu menu-drop-user">
+						<div class="profileset">
+							<h6 class="fw-medium">{{ auth()->user()->name }}</h6>
+							<p>{{ auth()->user()->email }}</p>
 						</div>
+						<hr class="my-2">
+						<form method="POST" action="{{ route('logout') }}">
+							@csrf
+							<button type="submit" class="dropdown-item logout">
+								<i class="ti ti-logout me-2"></i>Logout
+							</button>
+						</form>
 					</div>
-					<a class="dropdown-item" href="profile.html"><i class="ti ti-user-circle me-2"></i>My Profile</a>
-					<a class="dropdown-item" href="sales-report.html"><i class="ti ti-file-text me-2"></i>Reports</a>
-					<a class="dropdown-item" href="general-settings.html"><i class="ti ti-settings-2 me-2"></i>Settings</a>
-					<hr class="my-2">
-					<a class="dropdown-item logout" href="signin.html"><i class="ti ti-logout me-2"></i>Logout</a>
-				</div>
-			</li>
-			--}}
+				</li>
+			@endauth
 		</ul>
 		<!-- /Header Menu -->
 
-		{{-- Mobile Menu (desactivado)
+		{{-- Menu mobile --}}
 		<div class="dropdown mobile-user-menu">
 			<a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
 			<div class="dropdown-menu dropdown-menu-right">
-				<a class="dropdown-item" href="profile.html">My Profile</a>
-				<a class="dropdown-item" href="general-settings.html">Settings</a>
-				<a class="dropdown-item" href="signin.html">Logout</a>
+				<a class="dropdown-item" href="#">My Profile</a>
+				<a class="dropdown-item" href="#">Settings</a>
+				@auth
+					<form method="POST" action="{{ route('logout') }}">
+						@csrf
+						<button type="submit" class="dropdown-item">Logout</button>
+					</form>
+				@endauth
 			</div>
 		</div>
-		--}}
+
 	</div>
 </div>

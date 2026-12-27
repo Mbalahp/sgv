@@ -217,50 +217,13 @@
     <script src="{{ asset('build/assets/js/script.js') }}"></script>
 
     @stack('scripts')
-    {{-- Pesquisa de produtos no formularioa de vendas --}}
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const nameInput = document.getElementById('product_name');
-            if (!nameInput) return; // página sem formulário de venda
-
-            const idInput = document.getElementById('product_id');
-            const priceEl = document.getElementById('price');
-            const qtyEl = document.getElementById('quantity');
-            const totalEl = document.getElementById('total');
-            const paidEl = document.getElementById('paid');
-            const changeEl = document.getElementById('change');
-            const options = Array.from(document.querySelectorAll('#products-list option'));
-
-            const fmt = n => n.toLocaleString('pt-AO', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
-            function atualizar() {
-                const match = options.find(o => o.value === nameInput.value);
-                const price = match ? parseFloat(match.dataset.price) : 0;
-                const stock = match ? parseInt(match.dataset.stock) : 0;
-                const qty = parseInt(qtyEl.value) || 0;
-                const total = price * qty;
-                const paid = parseFloat(paidEl.value) || 0;
-
-                idInput.value = match ? match.dataset.id : '';
-                nameInput.setCustomValidity(!match && nameInput.value ? 'Selecione um produto da lista.' : '');
-                qtyEl.setCustomValidity(match && qty > stock ? `Stock disponível: ${stock}.` : '');
-
-                priceEl.value = match ? fmt(price) : '';
-                totalEl.value = fmt(total);
-                changeEl.value = fmt(paid > total ? paid - total : 0);
-
-                paidEl.setCustomValidity(paid < total ? 'O valor pago é menor que o total a pagar.' : '');
-            }
-
-            nameInput.addEventListener('input', atualizar);
-            qtyEl.addEventListener('input', atualizar);
-            paidEl.addEventListener('input', atualizar);
-            atualizar();
-        });
-    </script>
+    {{--
+        Este script liga a categoria à subcategoria nos formulários de produto.
+        As subcategorias são opções HTML comuns a várias páginas. Aqui os dados
+        categoria_id são usados para esconder as opções que não pertencem à
+        categoria selecionada. A marca é ativada apenas depois de existir uma
+        subcategoria válida, pois ela depende dessa relação.
+    --}}
     <script>
         (function() {
             const categorySelect = document.getElementById('categories_id');
@@ -319,7 +282,13 @@
         })();
     </script>
 
-    <!-- Pesquisa nas tabelas -->
+    {{--
+        Este script cria automaticamente a pesquisa das tabelas administrativas.
+        Um campo de pesquisa só é inserido quando a tabela estiver dentro de um
+        cartão que contenha o elemento search-input. A observação do documento
+        permite adicionar o campo mesmo quando o conteúdo da página muda depois
+        do carregamento inicial.
+    --}}
     <script>
         (function() {
             function criarCampos() {
@@ -363,7 +332,11 @@
         })();
     </script>
     <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
-    {{-- Dados dinâmicos enviados pelo controller para o gráfico. --}}
+    {{--
+        Os dados do dashboard são preparados no servidor e convertidos em
+        JavaScript seguro através de Illuminate\Support\Js. O endpoint separado
+        permite que o gráfico atualize os valores sem recarregar a página.
+    --}}
     <script>
         window.salesChartsData =
             {{ Illuminate\Support\Js::from([
@@ -373,8 +346,14 @@
             ]) }};
         window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
     </script>
-    {{-- Configuração original do gráfico, agora alimentada por dados dinamicos. --}}
+    {{-- O ficheiro ApexCharts recebe os dados globais definidos no bloco anterior. --}}
     <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+     {{--
+        Este script controla o campo quantidade dos formulários de produto.
+        A unidade escolhida define o tipo de número permitido: quilograma, litro
+        e metro aceitam casas decimais; as restantes unidades usam números inteiros.
+        Sem unidade, o campo é ocultado e desativado para não ser enviado.
+     --}}
      <script>
         (function () {
             const unidade = document.getElementById('unidade');
@@ -407,6 +386,40 @@
             // Mantém o campo visível quando a validação falha e a página volta.
             actualizarQuantidade();
         })();
+    </script>
+    {{--
+        Este script gera um código EAN-13 interno no formulário de produto.
+        O corpo do código começa com o prefixo 20 e recebe dez números aleatórios,
+        formando os primeiros doze dígitos. O último dígito é calculado com peso
+        alternado de 1 e 3. Ao preencher o campo, o evento input permite que
+        validações ou scripts adicionais reconheçam imediatamente o novo valor.
+    --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const barcodeInput = document.getElementById('barcode');
+            const generateButton = document.getElementById('generate-barcode');
+
+            if (!barcodeInput || !generateButton) {
+                return;
+            }
+
+            generateButton.addEventListener('click', function () {
+                // O prefixo 20 identifica um código interno da loja. Os dez dígitos
+                // seguintes tornam o código suficientemente único para o cadastro.
+                const barcodeBody = '20' + Math.floor(Math.random() * 10000000000)
+                    .toString()
+                    .padStart(10, '0');
+                // A soma usa peso 1 nos índices pares e peso 3 nos índices ímpares.
+                // Este é o cálculo utilizado pelo padrão EAN-13 para obter o dígito final.
+                const weightedSum = Array.from(barcodeBody).reduce(function (sum, digit, index) {
+                    return sum + Number(digit) * (index % 2 === 0 ? 1 : 3);
+                }, 0);
+                const checkDigit = (10 - (weightedSum % 10)) % 10;
+
+                barcodeInput.value = barcodeBody + checkDigit;
+                barcodeInput.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+        });
     </script>
 </body>
 

@@ -19,6 +19,7 @@
 
         <div class="footer-bar">
             <p>© 2026. Modelo gratuito por <a class="uc" href="https://uicookies.com">uiCookies</a>.</p>
+            <a href="{{ route('admin.dashboard') }}">Área administrativa</a>
         </div>
     </div>
 </footer>

@@ -26,7 +26,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="text-end mb-3">
-                            <h5 class="text-gray mb-1">Produto <span class="text-primary">#{{ $product->id }}</span></h5>
+                            <h5 class="text-gray mb-1">Produto <span class="text-primary">#{{ $product->code }}</span></h5>
                             <p class="mb-1 fw-medium">Data de entrada:
                                 <span class="text-dark">{{ $product->created_at?->format('d/m/Y H:i') ?? 'N/A' }}</span>
                             </p>
@@ -35,7 +35,7 @@
                                     {{ $product->manufacturingDate ? \Carbon\Carbon::parse($product->manufacturingDate)->format('d/m/Y') : 'N/A' }}
                                 </span>
                             </p>
-                            <p class="mb-1 fw-medium">Validade:
+                           <p class="mb-1 fw-medium text-dark fw-semibold">Data de validade:
                                 <span class="text-dark">
                                     {{ $product->expirationDate ? \Carbon\Carbon::parse($product->expirationDate)->format('d/m/Y') : 'N/A' }}
                                 </span>
@@ -48,7 +48,13 @@
                     <div class="col-md-5">
                         <p class="text-dark mb-2 fw-semibold">Produto</p>
                         <div>
+                            @if ($product->imagePath)
+                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
+                                    alt="{{ $product->name }}" class="img-thumbnail mb-3"
+                                    style="max-width: 220px; max-height: 180px; object-fit: cover;">
+                            @endif
                             <h4 class="mb-1">{{ $product->name }}</h4>
+                            <p class="mb-1">Código de barras: <span class="text-dark">{{ $product->barcode ?: 'N/A' }}</span></p>
                             <p class="mb-1">Categoria: <span class="text-dark">{{ $product->category?->name ?? 'N/A' }}</span></p>
                             <p class="mb-1">Subcategoria: <span class="text-dark">{{ $product->subcategory?->name ?? 'N/A' }}</span></p>
                             {{-- Exibe a marca cadastrada ou um texto padrão quando ela não existir. --}}
@@ -66,7 +72,7 @@
                     <div class="col-md-2">
                         <p class="text-dark mb-2 fw-semibold">Stock</p>
                         <div>
-                            <p class="mb-1">Quantidade:
+                            <p class="mb-1 text-dark fw-semibold">Quantidade:
                                 <span class="text-dark">{{ $product->quantity ?? 0 }} {{ $product->unit }}</span>
                             </p>
                             <p class="mb-1">Unidade:

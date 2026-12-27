@@ -483,7 +483,6 @@
 											<span>Financial Settings</span><span class="menu-arrow"></span>
 										</a>
 										<ul>
-											<li><a href="payment-gateway-settings.html">Payment Gateway</a></li>
 											<li><a href="bank-settings-grid.html">Bank Accounts</a></li>
 											<li><a href="tax-rates.html">Tax Rates</a></li>
 											<li><a href="currency-settings.html">Currencies</a></li>

@@ -42,6 +42,11 @@ class IndexController extends Controller
         $suppliers = Supplier::latest()->get();
         $productsCount = Product::count();
 
+        // Calcula o ticket médio diretamente para o mês e ano atuais
+        $averageTicket = Sale::whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->avg('total') ?? 0;
+
         // Soma das unidades em stock de todos os produtos.
         $totalQuantity = Product::sum('quantity');
 
@@ -134,6 +139,7 @@ class IndexController extends Controller
             'expiringSoonProducts' => $expiringSoonProducts,
             'expiringSoonCount' => $expiringSoonCount,
             'products' => $products,
+            'averageTicket' => $averageTicket,
             'salesTotal' => $salesTotal,
             'profit' => $profit,
             'salesChange' => $salesChange,

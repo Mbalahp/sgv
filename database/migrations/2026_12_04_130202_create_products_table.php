@@ -15,6 +15,9 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 20)->unique()->nullable();
+            $table->string('barcode')->nullable()->unique();
+            $table->string('imagePath')->nullable();
             $table->string('name');
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
             // Categoria e subcategoria são obrigatórias e mantêm o produto organizado.

@@ -1,7 +1,5 @@
 <?php
 
-// Controller administrativo responsável pelas operações de produtos.
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -11,35 +9,34 @@ use App\Models\Subcategory;
 use App\Models\Supplier;
 use Dompdf\Dompdf;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    /**
-     * Lista os produtos (página de listagem), com pesquisa e filtros.
-     *
-     * Recebe pela URL (query string) os filtros opcionais:
-     *  - search        → texto a procurar no nome ou no SKU
-     *  - status        → in_stock, low_stock, out_of_stock ou expired
-     *  - supplier_id   → filtra por fornecedor
-     *  - categories_id → filtra por categoria
+    /*
+     * Esta página funciona como a consulta principal dos produtos.
+     * Primeiro reúne os filtros enviados pelo utilizador, depois constrói
+     * a consulta aos produtos e por fim envia o resultado já paginado para a view.
+     * Os filtros são preservados na URL para que a pesquisa não seja perdida
+     * ao avançar ou voltar entre páginas.
      */
     public function index(Request $request)
     {
-        // Reúne os filtros num único array, para a view os poder
-        // voltar a mostrar preenchidos nos campos do formulário.
+        // Cada chave deste array representa um filtro disponível na listagem.
+        // Os valores chegam pela query string e são organizados aqui para serem
+        // usados tanto na consulta como para preencher novamente os campos da página.
         $filters = [
-            // string()->trim()->toString() remove espaços no início e no fim.
             'search' => $request->string('search')->trim()->toString(),
             'status' => $request->string('status')->toString(),
             'supplier_id' => $request->input('supplier_id'),
             'categories_id' => $request->input('categories_id'),
         ];
 
-        // Opções do select "Estado". A chave é o valor enviado no filtro
-        // e o texto é o que aparece no ecrã.
+        // Os estados guardam o valor usado no filtro e o texto mostrado ao utilizador.
         $statusOptions = [
             '' => 'Todos',
             'in_stock' => 'Em stock',
@@ -48,73 +45,64 @@ class ProductController extends Controller
             'expired' => 'Vencido',
         ];
 
-        // Datas de referência (em texto, formato AAAA-MM-DD).
-        // $today serve para saber se um produto já venceu.
-        // $expirationLimit (hoje + 7 dias) serve à view para destacar
-        // produtos que estão perto de vencer.
+        // A data de hoje e o prazo de sete dias sinalizam produtos próximos do vencimento.
         $today = Carbon::today()->toDateString();
         $expirationLimit = Carbon::today()->addDays(7)->toDateString();
 
-        // Até esta quantidade (inclusive) o produto é considerado "stock baixo".
+        // Produtos entre uma unidade e cinco unidades são considerados com stock baixo.
         $lowStockThreshold = 5;
 
-        // Consulta base: carrega categoria, subcategoria e fornecedor de uma só vez
-        // (with evita uma consulta extra por linha, o problema "N+1")
-        // e ordena do mais recente para o mais antigo.
+        // Carrega categoria, subcategoria e fornecedor junto com os produtos.
+        // Isto evita consultas separadas para obter os dados relacionados de cada linha.
         $query = Product::query()
             ->with(['category', 'subcategory', 'supplier'])
             ->latest();
 
-        // --- Filtro de pesquisa: nome ou SKU contém o texto ---
+        // A pesquisa pode encontrar um produto pelo nome ou por qualquer código
+        // reconhecido pelo sistema. O agrupamento mantém o OR dentro deste filtro
+        // e impede que ele altere isoladamente os filtros de fornecedor ou categoria.
         if ($filters['search'] !== '') {
             $search = $filters['search'];
 
-            // O where com função agrupa as duas condições entre parênteses:
-            // (name LIKE ... OR sku LIKE ...). Sem isto, o OR misturava-se
-            // com os restantes filtros e dava resultados errados.
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('sku', 'like', "%{$search}%");
+                    ->orWhere('code', 'like', "%{$search}%")
+                    ->orWhere('barcode', 'like', "%{$search}%");
             });
         }
 
-        // --- Filtro por fornecedor ---
+        // Estes filtros são aplicados separadamente para permitir combinações.
+        // Por exemplo, é possível procurar por fornecedor numa categoria específica.
         if (! empty($filters['supplier_id'])) {
             $query->where('supplier_id', $filters['supplier_id']);
         }
 
-        // --- Filtro por categoria ---
         if (! empty($filters['categories_id'])) {
             $query->where('categories_id', $filters['categories_id']);
         }
 
-        // --- Filtro por estado do stock (só um é aplicado de cada vez) ---
+        // O estado de stock é interpretado em grupos claros:
+        // vencido usa a data de validade, sem stock usa quantidade zero ou negativa,
+        // stock baixo usa entre uma unidade e o limite definido, e em stock usa acima do limite.
         if ($filters['status'] === 'expired') {
-            // Vencido: tem data de validade e essa data já passou.
             $query->whereNotNull('expirationDate')
                 ->where('expirationDate', '<', $today);
         } elseif ($filters['status'] === 'out_of_stock') {
-            // Sem stock: quantidade zero (ou negativa, por segurança).
             $query->where('quantity', '<=', 0);
         } elseif ($filters['status'] === 'low_stock') {
-            // Stock baixo: pelo menos 1 e no máximo o limite definido.
             $query->where('quantity', '>', 0)
                 ->where('quantity', '<=', $lowStockThreshold);
         } elseif ($filters['status'] === 'in_stock') {
-            // Em stock: acima do limite de stock baixo.
             $query->where('quantity', '>', $lowStockThreshold);
         }
 
-        // Pagina 15 produtos por página. withQueryString() mantém os filtros
-        // nos links da paginação (senão, ao mudar de página, perdia-se a pesquisa).
+        // A paginação mostra quinze produtos por página. withQueryString conserva
+        // todos os filtros na barra de endereços para não perder a seleção ao navegar.
         $products = $query->paginate(15)->withQueryString();
 
-        // Listas para preencher os selects de filtro da view.
         $categories = Category::orderBy('name')->get();
         $suppliers = Supplier::orderBy('name')->get();
 
-        // compact() cria um array com as variáveis indicadas, com o mesmo nome,
-        // e envia-as para a view.
         return view('admin.products.list.index', compact(
             'products',
             'categories',
@@ -127,39 +115,35 @@ class ProductController extends Controller
         ));
     }
 
-    /**
-     * Gera o relatório de todos os produtos em PDF (A4 horizontal).
-     *
-     * Usa a biblioteca Dompdf: renderiza uma view Blade para HTML,
-     * converte o HTML em PDF e devolve-o como descarga.
+    /*
+     * Gera um relatório geral dos produtos em PDF.
+     * A view fornece o conteúdo visual e o Dompdf converte esse HTML em A4
+     * horizontal. As relações são carregadas antes da renderização para que
+     * fornecedor, categoria e subcategoria apareçam em cada linha.
      */
     public function report()
     {
-        // Todos os produtos por ordem alfabética, já com as relações carregadas
-        // para o relatório poder mostrar categoria, subcategoria e fornecedor.
+        // Os dados relacionados são carregados para completar o relatório.
         $products = Product::with(['category', 'subcategory', 'supplier'])->orderBy('name')->get();
 
         $dompdf = new Dompdf;
 
-        // render() transforma a view em texto HTML; o 'UTF-8' garante
-        // que os acentos aparecem bem no PDF.
+        // UTF-8 é necessário para preservar nomes, categorias e outros textos
+        // acentuados durante a conversão do HTML para PDF.
         $dompdf->loadHtml(view('admin.products.report.index', ['products' => $products])->render(), 'UTF-8');
         $dompdf->setPaper('A4', 'landscape');
         $dompdf->render();
 
-        // Devolve o PDF. "attachment" faz o browser descarregar o ficheiro
-        // em vez de o abrir no separador.
         return response($dompdf->output(), 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="relatorio-produtos.pdf"',
         ]);
     }
 
-    /**
-     * Mostra o formulário de novo produto.
-     *
-     * Envia as listas de categorias, subcategorias e fornecedores
-     * para os selects do formulário.
+    /*
+     * Prepara os selects do formulário de criação.
+     * As três consultas são independentes porque o utilizador precisa escolher
+     * uma categoria, uma subcategoria e um fornecedor antes de guardar o produto.
      */
     public function create()
     {
@@ -170,15 +154,16 @@ class ProductController extends Controller
         return view('admin.products.create.index', compact('categories', 'subcategories', 'suppliers'));
     }
 
-    /**
-     * Valida e grava um novo produto.
+    /*
+     * Recebe os dados do formulário de criação.
+     * Primeiro normaliza os preços, depois valida todas as informações,
+     * guarda uma imagem opcional no disco público e cria o produto na base.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        // Os preços podem chegar com vírgula decimal (ex.: "12,50").
-        // A validação "numeric" só aceita ponto, por isso troca-se a vírgula
-        // por ponto antes de validar. O has() garante que só se faz
-        // se o campo veio no pedido.
+        // Dependendo da configuração do formulário ou do idioma do dispositivo,
+        // um preço pode chegar com vírgula. A vírgula é trocada por ponto antes
+        // da validação porque o Laravel reconhece números decimais com ponto.
         if ($request->has('purchasePrice')) {
             $request->merge(['purchasePrice' => str_replace(',', '.', (string) $request->input('purchasePrice'))]);
         }
@@ -187,19 +172,16 @@ class ProductController extends Controller
             $request->merge(['sellingPrice' => str_replace(',', '.', (string) $request->input('sellingPrice'))]);
         }
 
-        // Regras de validação. Se alguma falhar, o Laravel volta ao formulário
-        // com as mensagens de erro e os valores antigos (old()).
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            // exists:tabela,coluna → o valor tem de existir na base de dados.
             'supplier_id' => ['required', 'integer', 'exists:suppliers,id'],
             'categories_id' => ['required', 'integer', 'exists:categories,id'],
             'subcategory_id' => [
                 'required',
                 'integer',
-                // A subcategoria tem de existir E pertencer à categoria escolhida.
-                // Isto impede combinações inválidas (ex.: categoria "Áudio"
-                // com subcategoria de "Cozinha").
+                // Esta condição evita combinações inválidas entre categorias e
+                // subcategorias. Por exemplo, uma subcategoria de cozinha não pode
+                // ser associada a uma categoria escolhida como eletrónica.
                 Rule::exists('subcategories', 'id')->where(
                     function (Builder $query) use ($request): void {
                         $query->where('category_id', $request->input('categories_id'));
@@ -208,27 +190,29 @@ class ProductController extends Controller
             ],
             'purchasePrice' => ['required', 'numeric', 'min:0'],
             'sellingPrice' => ['required', 'numeric', 'min:0'],
-            // Campos opcionais: "nullable" permite deixá-los vazios.
+            'barcode' => ['nullable', 'string', 'max:80', Rule::unique('products', 'barcode')],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'quantity' => [
                 'nullable', 'numeric', 'min:0',
-                // Estas unidades só aceitam números inteiros.
+                // Unidades individuais não podem ter casas decimais.
+                // As restantes unidades aceitam valores como 0.500 ou 1.25.
                 Rule::when(in_array($request->input('unit'), ['un', 'g', 'ml', 'cx', 'pct']), ['integer']),
             ],
-            // A unidade tem de ser uma das definidas no model Product.
             'unit' => ['required', Rule::in(array_keys(Product::UNIDADES))],
             'brand' => ['nullable', 'string', 'max:255'],
             'manufacturingDate' => ['nullable', 'date'],
             'expirationDate' => ['nullable', 'date'],
         ]);
 
-        // only() grava apenas os campos listados, ignorando qualquer outro
-        // que alguém tente enviar (protecção contra "mass assignment").
-        // Estes campos também têm de estar no $fillable do model Product.
-        Product::create($request->only([
+        // O array only serve como proteção contra campos enviados fora do formulário.
+        // Mesmo que o pedido contenha campos adicionais, apenas estes são usados
+        // na criação do produto e todos precisam estar no $fillable do model.
+        $data = $request->only([
             'name',
             'supplier_id',
             'categories_id',
             'subcategory_id',
+            'barcode',
             'purchasePrice',
             'sellingPrice',
             'quantity',
@@ -236,24 +220,40 @@ class ProductController extends Controller
             'manufacturingDate',
             'expirationDate',
             'brand',
-        ]));
+        ]);
+
+        if ($request->hasFile('image')) {
+            // A imagem é guardada dentro de storage/app/public/products.
+            // O método store devolve o caminho relativo necessário para construir
+            // a URL pública e voltar a localizar o ficheiro posteriormente.
+            $imagePath = $request->file('image')->store('products', 'public');
+
+            if (! is_string($imagePath)) {
+                throw new \RuntimeException('Não foi possível guardar a imagem do produto.');
+            }
+
+            $data['imagePath'] = $imagePath;
+        }
+
+        Product::create($data);
 
         return redirect()->route('products.index')->with('success', 'Produto cadastrado com sucesso.');
     }
 
-    /**
-     * Mostra os detalhes de um produto.
-     *
-     * O Product $product vem do "route model binding": o Laravel procura
-     * o produto pelo id que está na URL e devolve 404 se não existir.
+    /*
+     * A resolução do produto acontece automaticamente pelo Laravel antes de
+     * entrar neste método. Por isso, a página recebe um model já encontrado
+     * e apenas o envia para a view de detalhes.
      */
     public function show(Product $product)
     {
         return view('admin.products.details.index', compact('product'));
     }
 
-    /**
-     * Mostra o formulário de edição, com os dados do produto já preenchidos.
+    /*
+     * O formulário de edição precisa das opções completas de categoria,
+     * subcategoria e fornecedor. Os dados actuais do produto são enviados
+     * pela binding da rota e usados para preencher os campos existentes.
      */
     public function edit(Product $product)
     {
@@ -264,14 +264,16 @@ class ProductController extends Controller
         return view('admin.products.edit.index', compact('product', 'categories', 'subcategories', 'suppliers'));
     }
 
-    /**
-     * Actualiza um produto existente.
-     *
-     * A validação é igual à do store(), por isso as regras estão repetidas.
+    /*
+     * Actualiza um produto já existente.
+     * Os valores são validados novamente porque o utilizador pode enviar
+     * dados directamente pelo navegador. A imagem antiga só é substituída
+     * depois de validar e guardar com sucesso a nova imagem.
      */
-    public function update(Request $request, Product $product)
+    public function update(Request $request, Product $product): RedirectResponse
     {
-        // Mesma troca de vírgula por ponto nos preços (ver store()).
+        // A mesma normalização usada no cadastro mantém coerência entre
+        // criação e edição, permitindo vírgula como separador decimal.
         if ($request->has('purchasePrice')) {
             $request->merge(['purchasePrice' => str_replace(',', '.', (string) $request->input('purchasePrice'))]);
         }
@@ -287,7 +289,6 @@ class ProductController extends Controller
             'subcategory_id' => [
                 'required',
                 'integer',
-                // A subcategoria tem de pertencer à categoria escolhida.
                 Rule::exists('subcategories', 'id')->where(
                     function (Builder $query) use ($request): void {
                         $query->where('category_id', $request->input('categories_id'));
@@ -296,9 +297,10 @@ class ProductController extends Controller
             ],
             'purchasePrice' => ['required', 'numeric', 'min:0'],
             'sellingPrice' => ['required', 'numeric', 'min:0'],
+            'barcode' => ['nullable', 'string', 'max:80', Rule::unique('products', 'barcode')->ignore($product->id)],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'quantity' => [
                 'nullable', 'numeric', 'min:0',
-                // Estas unidades só aceitam números inteiros.
                 Rule::when(in_array($request->input('unit'), ['un', 'g', 'ml', 'cx', 'pct']), ['integer']),
             ],
             'unit' => ['required', Rule::in(array_keys(Product::UNIDADES))],
@@ -307,13 +309,13 @@ class ProductController extends Controller
             'expirationDate' => ['nullable', 'date'],
         ]);
 
-        // Só os campos permitidos; o resto é ignorado.
         $data = $request->only([
             'name',
             'brand',
             'supplier_id',
             'categories_id',
             'subcategory_id',
+            'barcode',
             'purchasePrice',
             'sellingPrice',
             'quantity',
@@ -322,16 +324,40 @@ class ProductController extends Controller
             'manufacturingDate',
         ]);
 
+        $previousImagePath = $product->imagePath;
+
+        // Quando existe um ficheiro novo, guarda-se primeiro no disco público
+        // e usa-se o caminho devolvido para actualizar o campo imagePath.
+        // A imagem antiga continua guardada até o produto ser actualizado,
+        // permitindo uma recuperação segura caso a gravação falhe antes desta etapa.
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('products', 'public');
+
+            if (! is_string($imagePath)) {
+                throw new \RuntimeException('Não foi possível guardar a imagem do produto.');
+            }
+
+            $data['imagePath'] = $imagePath;
+        }
+
         $product->update($data);
+
+        // Depois da atualização bem-sucedida, o ficheiro anterior é removido
+        // quando já não é usado pelo produto. Se a exclusão falhar, a operação
+        // continua registada e o utilizador recebe uma informação clara do problema.
+        if ($request->hasFile('image') && $previousImagePath && Storage::disk('public')->exists($previousImagePath)) {
+            if (! Storage::disk('public')->delete($previousImagePath)) {
+                throw new \RuntimeException('O produto foi atualizado, mas não foi possível remover a imagem anterior.');
+            }
+        }
 
         return redirect()->route('products.index')->with('success', 'Produto atualizado com sucesso.');
     }
 
-    /**
-     * Remove um produto.
-     *
-     * Se o model usar SoftDeletes, o produto não é apagado de verdade:
-     * fica marcado com "deleted_at" e deixa de aparecer nas listagens.
+    /*
+     * O soft delete oculta o produto das listagens normais sem apagar
+     * imediatamente todos os dados relacionados da base de dados.
+     * Isto permite manter históricos de vendas e outros registos associados.
      */
     public function destroy(Product $product)
     {
@@ -340,15 +366,14 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Produto removido com sucesso.');
     }
 
-    /**
-     * Gera a ficha de um único produto em PDF (A4 vertical).
-     *
-     * É o botão "Gerar relatorio" da página de detalhes.
+    /*
+     * Gera uma ficha vertical para um único produto.
+     * As relações são carregadas, o HTML da view é renderizado e o Dompdf
+     * coloca o resultado em formato A4. O nome do ficheiro inclui o id
+     * para não confundir fichas de produtos diferentes.
      */
     public function downloadPdf(Product $product)
     {
-        // load() carrega as relações deste produto, para a ficha
-        // poder mostrar categoria, subcategoria e fornecedor.
         $product->load(['category', 'subcategory', 'supplier']);
 
         $dompdf = new Dompdf;
@@ -359,7 +384,6 @@ class ProductController extends Controller
         $dompdf->setPaper('A4', 'portrait');
         $dompdf->render();
 
-        // O nome do ficheiro inclui o id do produto (ex.: ficha-produto-12.pdf).
         return response($dompdf->output(), 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="ficha-produto-'.$product->id.'.pdf"',
