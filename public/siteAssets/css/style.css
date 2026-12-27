@@ -762,3 +762,48 @@ button { font-family: inherit; }
         min-height: 200px;
     }
 }
+
+/* ============================================================
+   IMAGE OVERLAY / OPACITY RESET
+   ============================================================ */
+/* Tira o efeito escuro/opaco das imagens da página inicial */
+.hero .deal-media img,
+.hero .promo-bg img,
+.spot .spot-bg img,
+.pframe img,
+.cat-ic img {
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+/* Remove as películas (degradês) por cima das imagens */
+.deal-media::before,
+.deal-media::after,
+.promo-bg::before,
+.promo-bg::after,
+.promo-card::before,
+.promo-card::after,
+.spot-bg::before,
+.spot-bg::after,
+.spot::before,
+.spot::after,
+.pframe::before,
+.pframe::after {
+    content: none !important;
+    background: none !important;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza o conteúdo horizontalmente */
+}
+
+article img {
+  display: block;
+  max-width: 100%;     /* Garante que a imagem não ultrapasse a largura do article */
+  height: auto;        /* Mantém a proporção original sem distorcer */
+  margin: 0 auto;      /* Centraliza a imagem caso o article não use flex */
+  object-fit: cover;   /* Preenche o espaço de forma limpa se você definir uma altura fixa */
+  border-radius: 12px; /* Opcional: mantém o visual arredondado da sua página */
+}

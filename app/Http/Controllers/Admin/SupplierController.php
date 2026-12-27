@@ -149,18 +149,39 @@ class SupplierController extends Controller
     }
 
     // Consulta o estado do pedido apenas pelo código.
+    // Consulta o estado do pedido por código, nome, email ou NIF.
     public function checkStatus(Request $request)
     {
         $request->validate([
-            'search' => 'required|string|max:30',
+            'search' => 'required|string|max:255',
         ]);
 
-        $supplier = Supplier::where('code', strtoupper(trim($request->search)))->first();
+        $term = trim($request->search);
+        $upperTerm = mb_strtoupper($term);
+        $lowerTerm = mb_strtolower($term);
+        $nifDigits = preg_replace('/\D+/', '', $term);
+
+        $supplier = Supplier::query()
+            ->where(function ($query) use ($term, $upperTerm, $lowerTerm, $nifDigits) {
+                $query->whereRaw('UPPER(code) = ?', [$upperTerm])
+                    ->orWhereRaw('LOWER(email) = ?', [$lowerTerm])
+                    ->orWhere('name', 'like', '%' . $term . '%')
+                    ->orWhere('nif', 'like', '%' . $term . '%');
+
+                if ($nifDigits !== '' && strlen($nifDigits) >= 4) {
+                    $query->orWhereRaw(
+                        "REPLACE(REPLACE(REPLACE(nif, '.', ''), '-', ''), ' ', '') LIKE ?",
+                        ['%' . $nifDigits . '%']
+                    );
+                }
+            })
+            ->latest()
+            ->first();
 
         if (! $supplier) {
             return redirect()->route('check')->withInput()->with('estado', [
                 'type' => 'danger',
-                'text' => 'Código não encontrado. Confirme o código que consta na ficha de registo.',
+                'text' => 'Nenhum pedido encontrado. Confirme o código, nome da empresa, email ou NIF.',
             ]);
         }
 

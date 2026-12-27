@@ -88,12 +88,14 @@
             <aside class="cart-side" aria-label="Pesquisa e estado">
                 <form class="coupon" method="POST" action="{{ route('estadoPedido') }}">
                     @csrf
-                    <label class="visually-hidden" for="search">Código do pedido</label>
-                    <input id="search" name="search" type="text" placeholder="Ex.: FORN-7K3MQ9"
-                        value="{{ old('search') }}" autocomplete="off" style="text-transform:uppercase" required>
+                    <label class="visually-hidden" for="search">Código, empresa, email ou NIF</label>
+                    <input id="search" name="search" type="text" placeholder="Código, empresa, email ou NIF"
+                        value="{{ old('search') }}" autocomplete="off" required>
                     <button class="btn-bz btn-gold" type="submit">Consultar</button>
                 </form>
-                <p class="coupon-msg" role="status">O código está na ficha de registo que recebeu ao fazer o pedido.</p>
+                <p class="coupon-msg" role="status">
+                    Pesquise pelo código da ficha (ex.: FORN-7K3MQ9), nome da empresa, email ou NIF.
+                </p>
 
                 <h2 class="side-title">Estado</h2>
                 <div class="panel summary-card">

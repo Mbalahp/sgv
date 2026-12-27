@@ -153,11 +153,16 @@
                     <h6 class="submenu-hdr"></h6>
                     <ul>
                         <li class="submenu">
-                            <a href="javascript:void(0);"><i class="ti ti-stack-3 fs-16 me-2"></i><span>Stock</span><span class="menu-arrow"></span></a>
+                            <a href="javascript:void(0);"><i
+                                    class="ti ti-stack-3 fs-16 me-2"></i><span>Stock</span><span
+                                    class="menu-arrow"></span></a>
                             <ul>
-								<li><a href="{{ route('products.index') }}"><i class="ti ti-box fs-16 me-2"></i><span>Produtos</span></a>
-                                <li><a href="{{ route('categories.index') }}"><i class="ti ti-list-details fs-16 me-2"></i><span>Categoria</span></a></li>
-                                <li><a href="{{ route('subcategories.index') }}"><i class="ti ti-carousel-vertical fs-16 me-2"></i><span>Subcategorias</span></a>
+                                <li><a href="{{ route('products.index') }}"><i
+                                            class="ti ti-box fs-16 me-2"></i><span>Produtos</span></a>
+                                <li><a href="{{ route('categories.index') }}"><i
+                                            class="ti ti-list-details fs-16 me-2"></i><span>Categoria</span></a></li>
+                                <li><a href="{{ route('subcategories.index') }}"><i
+                                            class="ti ti-carousel-vertical fs-16 me-2"></i><span>Subcategorias</span></a>
                             </ul>
                         </li>
                 </li>
@@ -165,8 +170,11 @@
                             class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedor</span></a></li>
                 <li><a href="{{ route('clients.index') }}"><i
                             class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span></a></li>
+                <li><a href="employees-grid.html"><i class="ti ti-user fs-16 me-2"></i><span>Employees</span></a></li>
                 <li class="submenu">
-                    <a href="javascript:void(0);"><i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span><span class="menu-arrow"></span></a>
+                    <a href="javascript:void(0);"><i
+                            class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span><span
+                            class="menu-arrow"></span></a>
                     <ul>
                         <li><a href="{{ route('sales.index') }}">Listagem de vendas</a></li>
                         <li><a href="{{ route('sales.create') }}">Nova venda</a></li>

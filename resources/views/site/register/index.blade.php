@@ -59,7 +59,7 @@
                             @enderror
                         </div>
 
-                        <div class="field">
+                        <div class="field full">
                             <label for="address">Endereço</label>
                             <input class="form-control @error('address') is-invalid @enderror" id="address"
                                 name="address" type="text" placeholder="Bairro, rua, município"
@@ -68,7 +68,6 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-
 
                         <div class="field full">
                             <label for="message">Mensagem (opcional)</label>
@@ -80,7 +79,7 @@
                         </div>
                     </div>
 
-                  <button class="btn-bz btn-gold" type="submit" target="_blank">Enviar pedido</button>
+                    <button class="btn-bz btn-gold" type="submit">Enviar pedido</button>
                 </form>
             </section>
 

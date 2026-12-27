@@ -4,19 +4,103 @@
 @section('content')
 
     <!-- ===== DESTAQUES ===== -->
-    <section class="hero" aria-label="Ofertas em destaque">
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-label="Featured deals">
         <div class="wrap">
             <div class="hero-grid">
-                       
-               
+                <div class="deal-carousel" id="dealCarousel" aria-roledescription="carousel" aria-label="Deal of the day">
+                    <div class="deal-slide active">
+                        <div class="deal-media"><img src="{{ asset('siteAssets/img/art1.jpg') }}"
+                                alt="A workspace with laptops, monitors and gadgets on sale"></div>
+                        <div class="deal-body">
+
+                            <h2></h2>
+                            <p><br><br><br><br><br></p>
+                            <div class="deal-price"><br><br><br><br><br></div>
+
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <div class="deal-media"><img src="{{ asset('siteAssets/img/art2.jpg') }}"
+                                alt="Over-ear headphones and portable speakers"></div>
+                        <div class="deal-body">
+
+                            <h2></h2>
+                            <p><br><br><br><br><br></p>
+                            <div class="deal-price"><br><br><br><br><br></div>
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <div class="deal-media"><img src="{{ asset('siteAssets/img/art3.jpg') }}"
+                                alt="Modern home appliances and living room gadgets"></div>
+                        <div class="deal-body">
+
+                            <h2></h2>
+                            <p><br><br><br><br><br></p>
+                            <div class="deal-price"><br><br><br><br><br></div>
+                        </div>
+                    </div>
+                    <button class="deal-arrow prev" type="button" aria-label="Previous deal"><svg class="svg-ico"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 6l-6 6 6 6"></path>
+                        </svg></button>
+                    <button class="deal-arrow next" type="button" aria-label="Next deal"><svg class="svg-ico"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6l6 6-6 6"></path>
+                        </svg></button>
+                    <div class="deal-dots" role="tablist" aria-label="Choose deal"></div>
+                </div>
+
+                <div class="promo-stack">
+                    <article class="promo-card">
+                        <div class="promo-bg" aria-hidden="true"><img src="{{ asset('siteAssets/img/art7.jpg') }}"
+                                alt=""></div>
+                        <div>
+                            <h3></h3>
+                            <p></p>
+                        </div>
+
+                    </article>
+                    <article class="promo-card alt">
+                        <div class="promo-bg" aria-hidden="true"><img src="{{ asset('siteAssets/img/art8.jpg') }}"
+                                alt=""></div>
+                        <div>
+                            <h3></h3>
+                            <p></p>
+                        </div>
+
+                    </article>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ===== CATEGORIAS ===== -->
-    <!-- ===== MAIS VENDIDOS ===== -->
-
-
+    <section class="catrail reveal" id="categorias" aria-label="Comprar por categoria">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow"></span>
+                    <h2></h2>
+                </div>
+            </div>
+            <div class="catrail-track">
+                {{-- Repete este bloco para cada categoria --}}
+                <a class="cat-tile" href="#">
+                    <span class="cat-ic"><img src="{{ asset('siteAssets/img/cat-2.jpg') }}" alt=""></span>
+                    <span class="cat-name"></span>
+                </a>
+                <a class="cat-tile" href="#">
+                    <span class="cat-ic"><img src="{{ asset('siteAssets/img/cat-3.jpg') }}" alt=""></span>
+                    <span class="cat-name"></span>
+                </a>
+                <a class="cat-tile" href="#">
+                    <span class="cat-ic"><img src="{{ asset('siteAssets/img/cat-4.jpg') }}" alt=""></span>
+                    <span class="cat-name"></span>
+                </a>
+            </div>
+        </div>
+    </section>
     <!-- ===== DESTAQUES POR DEPARTAMENTO ===== -->
     <section class="section reveal" id="destaques" aria-label="Departamentos em destaque">
         <div class="wrap">
@@ -27,6 +111,24 @@
                 </div>
             </div>
             <div class="spot-grid">
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/art4.jpg') }}" alt="">
+                    </div>
+                    <div class="spot-body"></div>
+                </article>
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/art5.jpg') }}" alt="">
+                    </div>
+                    <div class="spot-body"></div>
+                </article>
+                <article class="spot">
+                    <div class="spot-bg" aria-hidden="true">
+                        <img src="{{ asset('siteAssets/img/art6.jpg') }}" alt="">
+                    </div>
+                    <div class="spot-body"></div>
+                </article>
             </div>
         </div>
     </section>
