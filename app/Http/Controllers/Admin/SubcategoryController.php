@@ -1,7 +1,5 @@
 <?php
 
-// Controller administrativo responsável pelas operações de subcategorias.
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -13,7 +11,10 @@ use Illuminate\Validation\Rule;
 
 class SubcategoryController extends Controller
 {
-    // Lista subcategorias com a categoria pai associada.
+    /**
+     * Lista subcategorias com a categoria pai já carregada e prepara as opções
+     * usadas pelo filtro da tabela administrativa.
+     */
     public function index()
     {
         $subcategories = Subcategory::with('category')->latest()->paginate(10);
@@ -22,10 +23,12 @@ class SubcategoryController extends Controller
         return view('admin.subCategories.list.index', compact('subcategories', 'categories'));
     }
 
-    // Gera o relatório em PDF.
+    /**
+     * Gera um PDF com cada subcategoria e a respectiva categoria.
+     * A ordenação e as relações são preparadas antes da conversão pelo Dompdf.
+     */
     public function report()
     {
-        // Obtém subcategorias e categorias para montar o relatório PDF.
         $subcategories = Subcategory::with('category')->orderBy('name')->get();
         $dompdf = new Dompdf;
         $dompdf->loadHtml(view('admin.subCategories.report.index', ['subcategories' => $subcategories])->render(), 'UTF-8');
@@ -38,16 +41,18 @@ class SubcategoryController extends Controller
         ]);
     }
 
-    // Exibe o formulário de criação.
+    /** Abre o formulário e carrega as categorias disponíveis para associação. */
     public function create()
     {
-        // Carrega as categorias disponíveis para o formulário.
         $categories = Category::orderBy('name')->get();
 
         return view('admin.subCategories.create.index', compact('categories'));
     }
 
-    // Valida e cria um novo registro.
+    /**
+     * Valida os dados e cria uma subcategoria associada à categoria escolhida.
+     * O nome é único para manter as opções administrativas sem duplicados.
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -56,7 +61,7 @@ class SubcategoryController extends Controller
             'name.unique' => 'Este nome já está cadastrado.',
         ]);
 
-        // Cria a subcategoria com os campos aceitos pelo formulário.
+        // Só os campos previstos para a subcategoria são gravados.
         Subcategory::create($request->only([
             'category_id',
             'name',
@@ -66,25 +71,26 @@ class SubcategoryController extends Controller
         return redirect()->route('subcategories.index')->with('success', 'Subcategoria criada com sucesso.');
     }
 
-    // Exibe os detalhes do registro.
+    /** Mostra a subcategoria e carrega a sua categoria para a página de detalhes. */
     public function show(Subcategory $subcategory)
     {
-        // Carrega a categoria pai antes de exibir os detalhes.
         $subcategory->load('category');
 
         return view('admin.subCategories.details.index', compact('subcategory'));
     }
 
-    // Exibe o formulário de edição.
+    /** Abre a edição com a subcategoria actual e as categorias disponíveis. */
     public function edit(Subcategory $subcategory)
     {
-        // Carrega categorias para permitir trocar a categoria pai.
         $categories = Category::orderBy('name')->get();
 
         return view('admin.subCategories.edit.index', compact('subcategory', 'categories'));
     }
 
-    // Atualiza o registro existente.
+    /**
+     * Valida e actualiza a subcategoria.
+     * A regra de nome único ignora o próprio registo durante a edição.
+     */
     public function update(Request $request, Subcategory $subcategory)
     {
         $request->validate([
@@ -93,7 +99,7 @@ class SubcategoryController extends Controller
             'name.unique' => 'Este nome já está cadastrado.',
         ]);
 
-        // Atualiza a subcategoria com os campos aceitos pelo formulário.
+        // A associação e os detalhes são limitados aos campos editáveis.
         $subcategory->update($request->only([
             'category_id',
             'name',
@@ -103,10 +109,9 @@ class SubcategoryController extends Controller
         return redirect()->route('subcategories.index')->with('success', 'Subcategoria atualizada com sucesso.');
     }
 
-    // Remove o registro.
+    /** Remove logicamente a subcategoria e volta à listagem. */
     public function destroy(Subcategory $subcategory)
     {
-        // Remove a subcategoria e redireciona com mensagem de sucesso.
         $subcategory->delete();
 
         return redirect()->route('subcategories.index')->with('success', 'Subcategoria removida com sucesso.');

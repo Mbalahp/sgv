@@ -13,6 +13,7 @@ use Illuminate\View\View;
 
 class OrderController extends Controller
 {
+    /** Lista as encomendas mais recentes para acompanhamento administrativo. */
     public function index(): View
     {
         $orders = Order::query()
@@ -22,6 +23,7 @@ class OrderController extends Controller
         return view('admin.orders.list.index', compact('orders'));
     }
 
+    /** Mostra os dados da encomenda e as linhas de produtos que a compõem. */
     public function show(Order $order): View
     {
         $order->load('items');
@@ -29,6 +31,10 @@ class OrderController extends Controller
         return view('admin.orders.details.index', compact('order'));
     }
 
+    /**
+     * Confirma ou cancela uma encomenda dentro de uma transacção.
+     * No cancelamento, o stock reservado é reposto antes da alteração do estado.
+     */
     public function update(Request $request, Order $order): RedirectResponse
     {
         $validated = $request->validate([
@@ -36,6 +42,7 @@ class OrderController extends Controller
         ]);
 
         DB::transaction(function () use ($order, $validated): void {
+            // O bloqueio evita que duas operações administrativas alterem a mesma encomenda ao mesmo tempo.
             $lockedOrder = Order::query()
                 ->lockForUpdate()
                 ->with('items')
@@ -48,6 +55,7 @@ class OrderController extends Controller
             }
 
             if ($validated['status'] === 'cancelled') {
+                // Produtos removidos continuam a ter o stock reposto na linha histórica.
                 foreach ($lockedOrder->items as $item) {
                     if ($item->product_id) {
                         Product::withTrashed()

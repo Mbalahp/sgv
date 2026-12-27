@@ -1,7 +1,5 @@
 <?php
 
-// Controller administrativo responsável pelas operações de clientes.
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -12,10 +10,7 @@ use Illuminate\Http\Response;
 
 class ClientController extends Controller
 {
-    // Lista clientes paginados para a tabela administrativa.
-    /**
-     * Display a listing of the resource.
-     */
+    /** Lista os clientes mais recentes, limitando os resultados por página. */
     public function index()
     {
         $clients = Client::latest()->paginate(10);
@@ -23,10 +18,12 @@ class ClientController extends Controller
         return view('admin.clients.list.index', compact('clients'));
     }
 
-    // Gera o relatório em PDF.
+    /**
+     * Gera um relatório PDF dos clientes ordenados pelo nome.
+     * O HTML da view é convertido para A4 horizontal antes de ser descarregado.
+     */
     public function report(): Response
     {
-        // Obtém os clientes por nome antes de gerar o relatório PDF.
         $clients = Client::orderBy('name')->get();
 
         $dompdf = new Dompdf;
@@ -40,21 +37,18 @@ class ClientController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    /** Abre o formulário vazio de criação de cliente. */
     public function create()
     {
-        // Exibe o formulário vazio de criação.
         return view('admin.clients.create.index');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Cria um cliente apenas com nome, telefone e NIF enviados no pedido.
+     * Os campos adicionais do request não são usados na gravação.
      */
     public function store(Request $request)
     {
-        // Cria o cliente apenas com os campos do formulário.
         Client::create($request->only([
             'name',
             'phone',
@@ -64,30 +58,21 @@ class ClientController extends Controller
         return redirect()->route('clients.index')->with('success', 'Cliente criado com sucesso.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    /** Mostra os dados do cliente resolvido pela rota. */
     public function show(Client $client)
     {
-        // Usa o route model binding para exibir o cliente.
         return view('admin.clients.details.index', compact('client'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    /** Abre o formulário já preenchido com os dados do cliente. */
     public function edit(Client $client)
     {
-        // Envia o cliente existente para o formulário de edição.
         return view('admin.clients.edit.index', compact('client'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    /** Actualiza nome, telefone e NIF sem aceitar campos adicionais do pedido. */
     public function update(Request $request, Client $client)
     {
-        // Atualiza somente os campos aceitos pelo formulário.
         $client->update($request->only([
             'name',
             'phone',
@@ -97,15 +82,11 @@ class ClientController extends Controller
         return redirect()->route('clients.index')->with('success', 'Cliente atualizado com sucesso.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    /** Remove logicamente o cliente e regressa à listagem. */
     public function destroy(Client $client)
     {
-        // Remove o cliente e redireciona com mensagem de sucesso.
         $client->delete();
 
         return redirect()->route('clients.index')->with('success', 'Cliente excluído com sucesso.');
     }
-   
 }

@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Classifica produtos dentro de uma categoria principal.
+ * Soft delete oculta a subcategoria sem apagar a sua referência histórica.
+ */
 class Subcategory extends Model
 {
     /** @use HasFactory<SubcategoryFactory> */
@@ -24,13 +28,13 @@ class Subcategory extends Model
         'description',
     ];
 
-    // A subcategoria pertence a uma categoria.
+    /** Categoria principal desta subcategoria. */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Uma subcategoria pode possuir vários produtos.
+    /** Produtos classificados nesta subcategoria. */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);

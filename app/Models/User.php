@@ -12,6 +12,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * Utilizador autenticável do painel.
+ * Os atributos sensíveis ficam ocultos nas serializações e a password é
+ * convertida para hash pelo cast antes de ser guardada.
+ */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -20,7 +25,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * Get the attributes that should be cast.
+     * Converte a verificação de email em data e protege a password com hash.
      *
      * @return array<string, string>
      */

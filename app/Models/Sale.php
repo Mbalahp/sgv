@@ -8,9 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * Cabeçalho de uma venda presencial: cliente opcional, data, totais e pagamento.
+ * Os produtos vendidos ficam nas linhas relacionadas em SaleItem.
+ */
 class Sale extends Model
 {
-    // Define quais campos podem ser atribuídos em massa.
+    // Limita os campos que podem ser gravados através de atribuição em massa.
     protected $fillable = [
         'client_id',
         'saleDate',
@@ -20,27 +24,29 @@ class Sale extends Model
         'notes',
     ];
 
-    // Converte a data e os valores monetários.
+    // Mantém a data como data e o total com precisão decimal para apresentação.
+    /**
+     * Converte a data da venda e preserva o total como decimal monetário.
+     *
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
-        // Converte a data e o total para tipos adequados ao uso.
         return [
             'saleDate' => 'date',
             'total' => 'decimal:2',
         ];
     }
 
-    // Uma venda pode pertencer a um cliente.
+    /** Cliente registado; null representa um consumidor final. */
     public function client(): BelongsTo
     {
-        // Uma venda pode pertencer a um cliente.
         return $this->belongsTo(Client::class);
     }
 
-    // Uma venda pode conter vários itens.
+    /** Linhas de produtos e quantidades que formam esta venda. */
     public function items(): HasMany
     {
-        // Uma venda pode conter vários itens.
         return $this->hasMany(SaleItem::class);
     }
 }

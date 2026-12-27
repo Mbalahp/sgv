@@ -18,14 +18,14 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Gere vendas presenciais, as respectivas linhas e a movimentação de stock.
+ */
 class SaleController extends Controller
 {
     /**
-     * Lista as vendas (página de listagem).
-     *
-     * with('client') carrega os clientes de todas as vendas numa única consulta,
-     * em vez de fazer uma consulta por linha (problema "N+1").
-     * Ordena pela data da venda e, em caso de empate, pelo id mais recente.
+     * Lista as vendas recentes e carrega os clientes numa consulta conjunta.
+     * A data e o id determinam a ordem, e a paginação limita o tamanho da tabela.
      */
     public function index(): View
     {
@@ -39,9 +39,8 @@ class SaleController extends Controller
     }
 
     /**
-     * Gera o relatório de vendas em PDF (Dompdf, A4 horizontal).
-     *
-     * Carrega também o cliente, para o relatório poder mostrar o nome.
+     * Gera o relatório PDF das vendas com os dados do cliente associados.
+     * O HTML é convertido para uma página A4 horizontal e enviado como descarga.
      */
     public function report()
     {
@@ -60,9 +59,9 @@ class SaleController extends Controller
     }
 
     /**
-     * Mostra o formulário de nova venda.
-     *
-     * Envia a lista de clientes e de produtos para os selects do formulário.
+     * Prepara o formulário de venda com clientes e produtos disponíveis.
+     * A lista de produtos inclui códigos, preços e quantidades para a pesquisa,
+     * leitura de código de barras e verificação de stock no formulário.
      */
     public function create(): View
     {
@@ -80,10 +79,9 @@ class SaleController extends Controller
     }
 
     /**
-     * Valida e grava uma nova venda.
-     *
-     * Tudo corre dentro de uma transação: se qualquer passo falhar (stock
-     * insuficiente, valor pago curto...), nada fica gravado.
+     * Valida e grava uma venda presencial dentro de uma transacção.
+     * As linhas, o total, o valor recebido e a redução do stock são confirmados
+     * juntos; qualquer falha reverte todas estas alterações.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -114,11 +112,7 @@ class SaleController extends Controller
         return redirect()->route('sales.show', $sale)->with('success', 'Venda registada com sucesso.');
     }
 
-    /**
-     * Mostra os detalhes de uma venda.
-     *
-     * Carrega o cliente, as linhas e o produto de cada linha.
-     */
+    /** Mostra a venda com cliente, linhas e dados actuais dos produtos relacionados. */
     public function show(Sale $sale): View
     {
         $sale->load(['client', 'items.product']);
@@ -127,9 +121,8 @@ class SaleController extends Controller
     }
 
     /**
-     * Mostra o formulário de edição.
-     *
-     * Carrega também o cliente, para o formulário o poder pré-seleccionar.
+     * Preenche o formulário de edição com a venda existente, os clientes
+     * disponíveis e o catálogo actual usado para rever as linhas.
      */
     public function edit(Sale $sale): View
     {
@@ -145,10 +138,9 @@ class SaleController extends Controller
     }
 
     /**
-     * Actualiza uma venda existente.
-     *
-     * Estratégia: devolve ao stock o que a venda antiga tinha tirado,
-     * valida e aplica a venda nova, e tira o novo stock.
+     * Substitui os dados e as linhas de uma venda existente.
+     * Primeiro repõe o stock reservado pela versão antiga; depois valida
+     * e reserva os produtos da versão nova, tudo na mesma transacção.
      */
     public function update(Request $request, Sale $sale): RedirectResponse
     {
@@ -187,14 +179,16 @@ class SaleController extends Controller
     }
 
     /**
-     * Remove uma venda e repõe o stock.
+     * Remove uma venda de forma transaccional e repõe cada quantidade vendida.
+     * O bloqueio da venda impede duas operações simultâneas de reporem o stock
+     * mais de uma vez.
      */
     public function destroy(Sale $sale): RedirectResponse
     {
         DB::transaction(function () use ($sale): void {
             $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
 
-            // Repõe o stock antes de remover a venda.
+            // O stock é reposto antes da eliminação para não perder as quantidades das linhas.
             foreach ($lockedSale->items as $item) {
                 if ($item->product_id) {
                     Product::withTrashed()->whereKey($item->product_id)->increment('quantity', $item->quantity);
@@ -208,17 +202,16 @@ class SaleController extends Controller
     }
 
     /**
-     * Recebe e valida apenas os campos aceites pelo formulário.
-     *
-     * Usar only() impede que campos inesperados cheguem ao resto do código.
-     * Devolve o array já limpo.
+     * Filtra e valida os dados usados para criar ou actualizar uma venda.
+     * Também adapta o formato antigo de produto único para a lista de linhas
+     * e normaliza a escolha do cliente antes de validar as relações.
      */
     private function validated(Request $request): array
     {
         $data = $request->only([
-            'client_type',   // 'final' (consumidor final) ou 'registered' (cliente registado)
-            'client_search', // texto da pesquisa de cliente (não é gravado)
-            'client_id',     // id do cliente escolhido
+            'client_type',
+            'client_search',
+            'client_id',
             'sale_date',
             'items',
             'amount_paid',
@@ -232,7 +225,7 @@ class SaleController extends Controller
             ]];
         }
 
-        // Qualquer valor diferente de 'final' ou 'registered' vira 'final'.
+        // Valores não reconhecidos não podem criar uma associação inválida.
         $data['client_type'] = in_array($data['client_type'] ?? null, ['final', 'registered'], true)
             ? $data['client_type']
             : 'final';
@@ -244,7 +237,7 @@ class SaleController extends Controller
         Validator::make($data, [
             'client_type' => ['nullable', Rule::in(['final', 'registered'])],
             'client_search' => ['nullable', 'string', 'max:255'],
-            // O cliente tem de existir e não pode estar apagado (soft delete).
+            // Um cliente removido logicamente não pode ser escolhido numa nova venda.
             'client_id' => ['nullable', 'integer', Rule::exists('clients', 'id')->whereNull('deleted_at')],
             'items' => ['required', 'array', 'min:1'],
             'items.*' => ['required', 'array'],
@@ -264,11 +257,9 @@ class SaleController extends Controller
     }
 
     /**
-     * Decide que client_id gravar.
-     *
-     * - Consumidor final → null (a view mostra "Consumidor final").
-     * - Cliente registado → o id escolhido no formulário.
-     * - Se escolheu "registado" mas não seleccionou ninguém → null.
+     * Converte a escolha da interface para o client_id persistido.
+     * Consumidor final não tem cliente associado; a opção registada usa o id
+     * escolhido, ou null quando nenhum cliente foi seleccionado.
      */
     private function resolveClientId(array $saleData): ?int
     {
@@ -280,7 +271,9 @@ class SaleController extends Controller
     }
 
     /**
-     * Lock all selected products, calculate line totals and verify available stock.
+     * Bloqueia os produtos seleccionados, valida stock e prepara as linhas.
+     * Os ids são ordenados antes do bloqueio para reduzir conflitos entre
+     * operações simultâneas que tentem reservar os mesmos produtos.
      *
      * @return array{0: array<int, array{product_id: int, productName: string, quantity: int, unitPrice: string, lineTotal: string}>, 1: string, 2: Collection<int, Product>}
      */
@@ -340,8 +333,9 @@ class SaleController extends Controller
     /**
      * Calcula preço unitário e total da linha.
      *
-     * Trabalha em cêntimos (inteiros) para evitar erros de arredondamento dos decimais.
-     * Devolve [preço unitário, total da linha] como texto com 2 casas decimais.
+     * Trabalha em cêntimos inteiros para evitar erros de arredondamento.
+     * Devolve preço unitário e subtotal formatados com duas casas decimais,
+     * prontos para serem gravados nos campos monetários.
      */
     private function amounts(Product $product, int $quantity): array
     {
@@ -358,7 +352,8 @@ class SaleController extends Controller
      * Calcula valor pago e troco.
      *
      * O valor pago tem de cobrir o total; o troco é a diferença.
-     * Também em cêntimos, pelo mesmo motivo de cima.
+     * A comparação também é feita em cêntimos inteiros para evitar diferenças
+     * de arredondamento entre o total da venda e o valor recebido.
      */
     private function cashTender(string $total, mixed $amountPaid): array
     {

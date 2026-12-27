@@ -1,7 +1,5 @@
 <?php
 
-// Controller administrativo responsável pelas operações de categorias.
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -13,9 +11,9 @@ use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
-    // Lista categorias paginadas para a tabela administrativa.
     /**
-     * Display a listing of the resource.
+     * Mostra a listagem administrativa, começando pelas categorias mais recentes.
+     * A paginação limita a quantidade enviada à tabela em cada carregamento.
      */
     public function index()
     {
@@ -24,10 +22,12 @@ class CategoryController extends Controller
         return view('admin.categories.list.index', compact('categories'));
     }
 
-    // Gera o relatório em PDF.
+    /**
+     * Cria um relatório PDF com as categorias em ordem alfabética.
+     * A view gera o HTML e o Dompdf converte-o para uma página A4 horizontal.
+     */
     public function report(): Response
     {
-        // Obtém todas as categorias por nome antes de gerar o PDF.
         $categories = Category::orderBy('name')->get();
 
         $dompdf = new Dompdf;
@@ -41,17 +41,15 @@ class CategoryController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    /** Abre o formulário vazio de criação de categoria. */
     public function create()
     {
-        // Exibe o formulário vazio de criação.
         return view('admin.categories.create.index');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Valida o nome e grava os campos permitidos da categoria.
+     * O nome tem de ser único para evitar categorias duplicadas na listagem.
      */
     public function store(Request $request)
     {
@@ -61,7 +59,7 @@ class CategoryController extends Controller
             'name.unique' => 'Este nome já está cadastrado.',
         ]);
 
-        // Mantém apenas os campos preenchidos no formulário.
+        // Apenas estes campos do pedido são aceites para criação.
         Category::create($request->only([
             'name',
             'description',
@@ -71,26 +69,21 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     */
+    /** Mostra os dados da categoria resolvida automaticamente pela rota. */
     public function show(Category $category)
     {
-        // Usa o route model binding para mostrar os dados da categoria.
         return view('admin.categories.details.index', compact('category'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    /** Abre o formulário com os dados actuais da categoria. */
     public function edit(Category $category)
     {
-        // Envia a categoria existente para o formulário de edição.
         return view('admin.categories.edit.index', compact('category'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Valida e actualiza a categoria existente.
+     * A regra de unicidade ignora a própria categoria para permitir conservar o nome.
      */
     public function update(Request $request, Category $category)
     {
@@ -100,7 +93,7 @@ class CategoryController extends Controller
             'name.unique' => 'Este nome já está cadastrado.',
         ]);
 
-        // Atualiza somente os campos aceitos pelo formulário.
+        // Apenas os campos editáveis do formulário são actualizados.
         $category->update($request->only([
             'name',
             'description',
@@ -109,12 +102,9 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('success', 'Categoria atualizada com sucesso.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    /** Remove logicamente a categoria e regressa à listagem com confirmação. */
     public function destroy(Category $category)
     {
-        // Remove a categoria e redireciona com mensagem de sucesso.
         $category->delete();
 
         return redirect()->route('categories.index')->with('success', 'Categoria excluída com sucesso.');

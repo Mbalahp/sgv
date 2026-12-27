@@ -1,10 +1,9 @@
 <?php
 
-// Controller base compartilhado pelos controllers da aplicação.
-
 namespace App\Http\Controllers;
 
-abstract class Controller
-{
-    //
-}
+/**
+ * Base comum aos controllers da aplicação.
+ * Os controllers específicos herdam daqui para usar o fluxo padrão do Laravel.
+ */
+abstract class Controller {}

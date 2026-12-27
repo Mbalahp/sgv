@@ -9,11 +9,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
+/**
+ * Regista os dados comerciais, a imagem e a quantidade disponível do produto.
+ * O soft delete esconde produtos removidos sem quebrar o histórico de vendas.
+ */
 class Product extends Model
 {
     use SoftDeletes;
 
-    // Unidades disponíveis: valor guardado => texto mostrado.
+    // Chave persistida na base => descrição apresentada nos formulários.
     public const UNIDADES = [
         'un' => 'Unidade',
         'kg' => 'Quilograma (kg)',
@@ -25,7 +29,7 @@ class Product extends Model
         'pct' => 'Pacote',
     ];
 
-    // Permite atribuição em massa somente aos campos do formulário de produto.
+    // Apenas estes atributos podem ser definidos através de create() e update().
     protected $fillable = [
         'name',
         'supplier_id',
@@ -43,35 +47,40 @@ class Product extends Model
         'manufacturingDate',
     ];
 
-    // Evita que a quantidade apareça como "5.000".
+    // Quantidades fracionárias são necessárias para unidades como kg, l e m.
     protected $casts = [
         'quantity' => 'float',
     ];
 
-    // Cada produto pertence a um fornecedor.
+    /** Fornecedor que disponibiliza este produto. */
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
-    // Cada produto pertence a uma categoria.
+    /** Categoria principal, guardada em products.categories_id. */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'categories_id');
     }
 
-    // Cada produto pertence a uma subcategoria.
+    /** Subcategoria que refina a classificação da categoria principal. */
     public function subcategory(): BelongsTo
     {
         return $this->belongsTo(Subcategory::class);
     }
 
+    /**
+     * Regista o código interno antes de inserir um produto.
+     * A verificação de duplicados mantém a unicidade mesmo com geração aleatória.
+     */
     protected static function boot()
     {
         parent::boot();
 
+        // O código interno identifica o produto nas rotas e no painel.
+        // A verificação de existência evita colisões antes de o registo ser criado.
         static::creating(function ($produto) {
-            // Garante que o código gerado é 100% único no banco
             do {
                 $code = 'PRD-'.strtoupper(Str::random(6));
             } while (self::where('code', $code)->exists());
@@ -80,8 +89,11 @@ class Product extends Model
         });
     }
 
+    /** Usa o código interno como identificador de produto nas rotas. */
     public function getRouteKeyName()
     {
+        // As rotas públicas e administrativas identificam produtos pelo código,
+        // em vez de expor ou exigir o id numérico da tabela.
         return 'code';
     }
 }

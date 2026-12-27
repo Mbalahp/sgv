@@ -18,6 +18,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/**
+ * Reúne os indicadores do painel, os dados dos gráficos e a consulta de inventário.
+ * Os cálculos partilhados ficam em métodos privados para manter a mesma regra
+ * tanto na página inicial como nos pedidos assíncronos do gráfico.
+ */
 class IndexController extends Controller
 {
     // Quantidade máxima (inclusive) para um produto ser considerado "stock baixo".

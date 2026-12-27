@@ -14,6 +14,7 @@ use Illuminate\View\View;
 
 class OrderController extends Controller
 {
+    /** Monta as linhas e o total a partir do carrinho guardado na sessão. */
     public function cart(Request $request): View
     {
         [$items, $total] = $this->cartData($request);
@@ -21,6 +22,10 @@ class OrderController extends Controller
         return view('site.cart.index', compact('items', 'total'));
     }
 
+    /**
+     * Acrescenta um produto ao carrinho sem ultrapassar o stock disponível.
+     * A quantidade nova considera também unidades desse produto já na sessão.
+     */
     public function add(Request $request, Product $product): RedirectResponse
     {
         if ($product->quantity < 1) {
@@ -49,6 +54,7 @@ class OrderController extends Controller
         return redirect()->route('cart.index')->with('success', 'Produto adicionado ao carrinho.');
     }
 
+    /** Substitui a quantidade de uma linha depois de confirmar o stock disponível. */
     public function update(Request $request, Product $product): RedirectResponse
     {
         $validated = $request->validate([
@@ -66,6 +72,7 @@ class OrderController extends Controller
         return redirect()->route('cart.index')->with('success', 'Carrinho actualizado.');
     }
 
+    /** Retira um produto do carrinho e guarda o carrinho actualizado na sessão. */
     public function remove(Request $request, Product $product): RedirectResponse
     {
         $cart = $request->session()->get('cart', []);
@@ -75,9 +82,14 @@ class OrderController extends Controller
         return redirect()->route('cart.index')->with('success', 'Produto removido do carrinho.');
     }
 
+    /**
+     * Valida o checkout, confirma novamente os preços e o stock na base,
+     * cria a encomenda e reserva as quantidades numa única transacção.
+     * O total nunca é aceite do navegador: é calculado com os preços actuais.
+     */
     public function place(Request $request): RedirectResponse
     {
-        // Os dados do cliente são validados antes de alterar o carrinho ou o stock.
+        // Os dados de entrega e pagamento são validados antes de alterar carrinho ou stock.
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'min:9', 'max:30'],
@@ -104,14 +116,15 @@ class OrderController extends Controller
             ]);
         }
 
-        // A encomenda e a reserva do stock são guardadas numa transacção.
+        // A transacção impede que a encomenda fique gravada sem as suas linhas
+        // ou sem a correspondente redução de stock.
         $order = DB::transaction(function () use ($cart, $validated, $onlinePayment): Order {
             $productIds = collect(array_keys($cart))
                 ->map(static fn ($id): int => (int) $id)
                 ->sort()
                 ->values();
 
-            // Os produtos são bloqueados para evitar que duas encomendas usem o último stock.
+            // O bloqueio serializa encomendas concorrentes e protege o último stock.
             $products = Product::query()
                 ->whereIn('id', $productIds)
                 ->orderBy('id')
@@ -138,7 +151,8 @@ class OrderController extends Controller
                     ]);
                 }
 
-                // Os valores são convertidos em cêntimos para evitar erros de arredondamento.
+                // Preços em cêntimos inteiros evitam erros de arredondamento
+                // ao multiplicar o valor unitário pela quantidade.
                 $unitCents = (int) round((float) $product->sellingPrice * 100);
                 $lineCents = $unitCents * $quantity;
                 $items[] = [
@@ -155,6 +169,8 @@ class OrderController extends Controller
                 $reference = 'ENC-'.Str::upper(Str::random(8));
             } while (Order::query()->where('reference', $reference)->exists());
 
+            // A referência é gerada no servidor e verificada antes de criar a encomenda.
+            // As linhas guardam uma cópia do nome e do preço para preservar o histórico.
             $order = Order::create([
                 'reference' => $reference,
                 'customer_name' => $validated['customer_name'],
@@ -181,6 +197,7 @@ class OrderController extends Controller
         return redirect()->route('orders.confirmation', $order->reference);
     }
 
+    /** Mostra a confirmação e as linhas da encomenda identificada pela referência. */
     public function confirmation(string $reference): View
     {
         $order = Order::query()
@@ -192,6 +209,10 @@ class OrderController extends Controller
     }
 
     /**
+     * Reconstrói o carrinho a partir dos produtos actuais.
+     * Linhas inválidas ou produtos removidos são descartados da sessão; os
+     * subtotais e o total são recalculados com os preços actuais do catálogo.
+     *
      * @return array{0: array<int, array{product: Product, quantity: int, lineTotal: string}>, 1: string}
      */
     private function cartData(Request $request): array

@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Organiza os produtos em categorias e mantém as relações com subcategorias.
+ * Soft delete mantém a categoria na base para preservar referências históricas.
+ */
 class Category extends Model
 {
     use HasFactory;
@@ -19,13 +23,21 @@ class Category extends Model
         'description',
     ];
 
-    // Uma categoria pode possuir vários produtos.
+    /**
+     * Produtos ligados à categoria através de products.categories_id.
+     *
+     * @return HasMany<Product, $this>
+     */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'categories_id');
     }
 
-    // Uma categoria pode possuir várias subcategorias.
+    /**
+     * Subcategorias agrupadas nesta categoria.
+     *
+     * @return HasMany<Subcategory, $this>
+     */
     public function subcategories(): HasMany
     {
         return $this->hasMany(Subcategory::class);

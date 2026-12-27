@@ -1,7 +1,5 @@
 <?php
 
-// Controller administrativo responsável pelas operações de fornecedores.
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -11,7 +9,7 @@ use Illuminate\Http\Request;
 
 class SupplierController extends Controller
 {
-    // Lista todos os fornecedores para a tabela administrativa.
+    /** Lista os fornecedores mais recentes no painel administrativo. */
     public function index()
     {
         $supplier = Supplier::latest()->get();
@@ -19,7 +17,10 @@ class SupplierController extends Controller
         return view('admin.suppliers.list.index', compact('supplier'));
     }
 
-    // Gera o relatório em PDF.
+    /**
+     * Gera um relatório PDF com os fornecedores ordenados pelo nome.
+     * O conteúdo é renderizado numa view e convertido para A4 horizontal.
+     */
     public function report()
     {
         $suppliers = Supplier::orderBy('name')->get();
@@ -35,12 +36,16 @@ class SupplierController extends Controller
         ]);
     }
 
-    // Exibe o formulário vazio de criação.
+    /** Abre o formulário administrativo para criar um fornecedor. */
     public function create()
     {
         return view('admin.suppliers.create.index');
     }
 
+    /**
+     * Cria um fornecedor a partir dos campos permitidos do formulário.
+     * O método devolve o utilizador à listagem com uma confirmação.
+     */
     public function store(Request $request)
     {
         Supplier::create($request->only([
@@ -56,18 +61,19 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor criado com sucesso.');
     }
 
-    // Usa o route model binding para exibir o fornecedor.
+    /** Mostra os dados do fornecedor resolvido pela rota. */
     public function show(Supplier $supplier)
     {
         return view('admin.suppliers.details.index', compact('supplier'));
     }
 
-    // Envia o fornecedor existente para o formulário de edição.
+    /** Abre a edição preenchida com os dados do fornecedor seleccionado. */
     public function edit(Supplier $supplier)
     {
         return view('admin.suppliers.edit.index', compact('supplier'));
     }
 
+    /** Actualiza apenas os campos de fornecedor aceites pelo formulário. */
     public function update(Request $request, Supplier $supplier)
     {
         $supplier->update($request->only([
@@ -83,7 +89,7 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor editado com sucesso.');
     }
 
-    // Remove o fornecedor e redireciona com mensagem de sucesso.
+    /** Remove logicamente o fornecedor e regressa à listagem. */
     public function destroy(Supplier $supplier)
     {
         $supplier->delete();
@@ -91,7 +97,11 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor removido com sucesso.');
     }
 
-    // Recebe o pedido de registo feito pelo fornecedor na página pública.
+    /**
+     * Recebe uma candidatura pública de fornecedor.
+     * Depois de validar os contactos, cria um código de consulta que evita
+     * caracteres visualmente ambíguos e deixa o pedido em estado pendente.
+     */
     public function storeRequest(Request $request)
     {
         $data = $request->validate([
@@ -102,7 +112,9 @@ class SupplierController extends Controller
             'address' => 'required|string|max:255',
         ]);
 
-        // Gera um código único (sem 0, O, 1, I, L para não haver confusão no papel).
+        // O alfabeto exclui caracteres parecidos para facilitar a leitura
+        // do código impresso. A consulta inclui registos apagados para que
+        // um código anterior nunca seja reutilizado.
         $alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
         do {
@@ -118,11 +130,11 @@ class SupplierController extends Controller
 
         $supplier = Supplier::create($data);
 
-        // Vai direto para a ficha de registo imprimível.
+        // A ficha devolve o código ao fornecedor e pode ser impressa para consulta.
         return redirect()->route('supplier.sheet', $supplier->code);
     }
 
-    // Ficha de registo imprimível do pedido.
+    /** Mostra a ficha imprimível correspondente ao código de candidatura. */
     public function sheet(string $code)
     {
         $supplier = Supplier::where('code', strtoupper($code))->firstOrFail();
@@ -130,7 +142,7 @@ class SupplierController extends Controller
         return view('site.code.index', compact('supplier'));
     }
 
-    // Aceita o pedido do fornecedor.
+    /** Marca a candidatura como aprovada e regressa à listagem administrativa. */
     public function approve(Supplier $supplier)
     {
         $supplier->status = 'aprovado';
@@ -139,7 +151,7 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor aceite com sucesso.');
     }
 
-    // Rejeita o pedido do fornecedor.
+    /** Marca a candidatura como rejeitada e regressa à listagem administrativa. */
     public function reject(Supplier $supplier)
     {
         $supplier->status = 'rejeitado';
@@ -148,8 +160,11 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Fornecedor rejeitado.');
     }
 
-    // Consulta o estado do pedido apenas pelo código.
-    // Consulta o estado do pedido por código, nome, email ou NIF.
+    /**
+     * Procura uma candidatura pelo código, nome, email ou NIF.
+     * A comparação ignora maiúsculas no código/email e permite NIF com
+     * pontuação ou espaços, para aceitar os formatos usados nos documentos.
+     */
     public function checkStatus(Request $request)
     {
         $request->validate([
