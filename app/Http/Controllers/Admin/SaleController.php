@@ -6,11 +6,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
+use App\Models\Employee;
 use App\Models\Product;
 use App\Models\Sale;
+use App\Models\User;
+use App\Services\ActivityLogger;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -23,6 +27,8 @@ use Illuminate\View\View;
  */
 class SaleController extends Controller
 {
+    public function __construct(private ActivityLogger $activityLogger) {}
+
     /**
      * Lista as vendas recentes e carrega os clientes numa consulta conjunta.
      * A data e o id determinam a ordem, e a paginação limita o tamanho da tabela.
@@ -30,7 +36,7 @@ class SaleController extends Controller
     public function index(): View
     {
         $sales = Sale::query()
-            ->with('client')
+            ->with(['client', 'employee'])
             ->latest('saleDate')
             ->latest('id')
             ->paginate(15);
@@ -42,9 +48,9 @@ class SaleController extends Controller
      * Gera o relatório PDF das vendas com os dados do cliente associados.
      * O HTML é convertido para uma página A4 horizontal e enviado como descarga.
      */
-    public function report()
+    public function report(): Response
     {
-        $sales = Sale::query()->with('client')->orderBy('id')->get();
+        $sales = Sale::query()->with(['client', 'employee'])->orderBy('id')->get();
 
         $dompdf = new Dompdf;
         $dompdf->loadHtml(view('admin.sales.report.index', ['sales' => $sales])->render(), 'UTF-8');
@@ -63,8 +69,10 @@ class SaleController extends Controller
      * A lista de produtos inclui códigos, preços e quantidades para a pesquisa,
      * leitura de código de barras e verificação de stock no formulário.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
+        $this->authenticatedEmployee($request);
+
         $clients = Client::query()
             ->orderBy('name')
             ->get(['id', 'name', 'phone', 'nif']);
@@ -85,14 +93,18 @@ class SaleController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $user = $this->authenticatedUser($request);
+        $employee = $this->authenticatedEmployee($request);
         $saleData = $this->validated($request);
 
-        $sale = DB::transaction(function () use ($saleData): Sale {
+        $sale = DB::transaction(function () use ($employee, $saleData, $user): Sale {
             [$items, $total, $products] = $this->prepareItems($saleData['items']);
             [$amountPaid, $change] = $this->cashTender($total, $saleData['amount_paid']);
 
             $sale = Sale::create([
                 'client_id' => $this->resolveClientId($saleData),
+                'employee_id' => $employee->id,
+                'employee_code' => $employee->code,
                 'saleDate' => $saleData['sale_date'] ?? now(),
                 'total' => $total,
                 'amountPaid' => $amountPaid,
@@ -106,6 +118,14 @@ class SaleController extends Controller
                 $products->get($item['product_id'])->decrement('quantity', $item['quantity']);
             }
 
+            $this->activityLogger->record(
+                $user,
+                'sales.created',
+                "Venda #{$sale->id} registada pelo funcionário {$employee->code}.",
+                $sale,
+                ['employee_code' => $employee->code, 'total' => $total],
+            );
+
             return $sale;
         });
 
@@ -115,7 +135,7 @@ class SaleController extends Controller
     /** Mostra a venda com cliente, linhas e dados actuais dos produtos relacionados. */
     public function show(Sale $sale): View
     {
-        $sale->load(['client', 'items.product']);
+        $sale->load(['client', 'employee', 'items.product']);
 
         return view('admin.sales.details.index', compact('sale'));
     }
@@ -144,9 +164,10 @@ class SaleController extends Controller
      */
     public function update(Request $request, Sale $sale): RedirectResponse
     {
+        $user = $this->authenticatedUser($request);
         $saleData = $this->validated($request);
 
-        DB::transaction(function () use ($saleData, $sale): void {
+        DB::transaction(function () use ($saleData, $sale, $user): void {
             $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
 
             foreach ($lockedSale->items as $oldItem) {
@@ -173,6 +194,14 @@ class SaleController extends Controller
             foreach ($items as $item) {
                 $products->get($item['product_id'])->decrement('quantity', $item['quantity']);
             }
+
+            $this->activityLogger->record(
+                $user,
+                'sales.updated',
+                "Venda #{$lockedSale->id} atualizada.",
+                $lockedSale,
+                ['employee_code' => $lockedSale->employee_code, 'total' => $lockedSale->total],
+            );
         });
 
         return redirect()->route('sales.show', $sale)->with('success', 'Venda atualizada com sucesso.');
@@ -183,9 +212,11 @@ class SaleController extends Controller
      * O bloqueio da venda impede duas operações simultâneas de reporem o stock
      * mais de uma vez.
      */
-    public function destroy(Sale $sale): RedirectResponse
+    public function destroy(Request $request, Sale $sale): RedirectResponse
     {
-        DB::transaction(function () use ($sale): void {
+        $user = $this->authenticatedUser($request);
+
+        DB::transaction(function () use ($sale, $user): void {
             $lockedSale = Sale::query()->lockForUpdate()->with('items')->findOrFail($sale->id);
 
             // O stock é reposto antes da eliminação para não perder as quantidades das linhas.
@@ -195,10 +226,34 @@ class SaleController extends Controller
                 }
             }
 
+            $this->activityLogger->record(
+                $user,
+                'sales.deleted',
+                "Venda #{$lockedSale->id} removida.",
+                $lockedSale,
+                ['employee_code' => $lockedSale->employee_code, 'total' => $lockedSale->total],
+            );
+
             $lockedSale->delete();
         });
 
         return redirect()->route('sales.index')->with('success', 'Venda removida com sucesso.');
+    }
+
+    private function authenticatedUser(Request $request): User
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User && $user->is_active, 403);
+
+        return $user;
+    }
+
+    private function authenticatedEmployee(Request $request): Employee
+    {
+        $employee = $this->authenticatedUser($request)->employee;
+        abort_unless($employee, 403, 'A sua conta não está associada a um funcionário ativo.');
+
+        return $employee;
     }
 
     /**

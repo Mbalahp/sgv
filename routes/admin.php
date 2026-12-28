@@ -2,18 +2,21 @@
 
 // Rotas administrativas do sistema.
 
+use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\IndexController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 // Todas as rotas abaixo exigem sessão iniciada.
-Route::prefix('admin')->middleware('auth')->group(function () {
+Route::prefix('admin')->middleware(['auth', 'permission'])->group(function () {
     // Rota do dashboard administrativo.
     Route::get('/', [IndexController::class, 'index'])->name('admin.dashboard');
     // Rota que fornece os dados atualizados do gráfico de compras e vendas.
@@ -52,5 +55,8 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class);
     Route::resource('subcategories', SubcategoryController::class);
     Route::resource('clients', ClientController::class);
+    Route::resource('employees', EmployeeController::class)->except(['show']);
+    Route::resource('roles', RoleController::class)->except(['show']);
+    Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity_logs.index');
     Route::resource('sales', SaleController::class);
 });

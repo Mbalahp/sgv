@@ -46,6 +46,7 @@
         <thead>
             <tr>
                 <th>Venda</th>
+                <th>Funcionário</th>
                 <th>Data</th>
                 <th>Cliente</th>
                 <th>Total</th>
@@ -57,6 +58,7 @@
             @forelse ($sales as $sale)
                 <tr>
                     <td>#{{ $sale->id }}</td>
+                    <td>{{ $sale->employee_code ?? $sale->employee?->code ?? '—' }}</td>
                     <td>{{ $sale->saleDate->format('d/m/Y') }}</td>
                     <td>{{ $sale->client?->name ?? 'Consumidor final' }}</td>
                     <td>{{ number_format((float) $sale->total, 2, ',', '.') }} Kz</td>
@@ -65,7 +67,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">Nenhuma venda registada.</td>
+                    <td colspan="7">Nenhuma venda registada.</td>
                 </tr>
             @endforelse
         </tbody>

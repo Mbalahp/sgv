@@ -17,6 +17,8 @@ class Sale extends Model
     // Limita os campos que podem ser gravados através de atribuição em massa.
     protected $fillable = [
         'client_id',
+        'employee_id',
+        'employee_code',
         'saleDate',
         'total',
         'amountPaid',
@@ -42,6 +44,12 @@ class Sale extends Model
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
+    }
+
+    /** Funcionário autenticado que registou a venda. */
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class);
     }
 
     /** Linhas de produtos e quantidades que formam esta venda. */

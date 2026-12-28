@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="row border-bottom mb-3">
-                    <div class="col-md-5">
+                    <div class="col-md-4">
                         <p class="text-dark mb-2 fw-semibold">Cliente</p>
                         <div>
                             <h4 class="mb-1">{{ $sale->client?->name ?? 'Consumidor final' }}</h4>
@@ -47,7 +47,20 @@
                             <p class="mb-1">Telefone: <span class="text-dark">{{ $sale->client?->phone ?: 'N/A' }}</span></p>
                         </div>
                     </div>
-                    <div class="col-md-5">
+                    <div class="col-md-3">
+                        <p class="text-dark mb-2 fw-semibold">Funcionário</p>
+                        <div>
+                            <p class="mb-1">Código:
+                                <span class="text-dark">
+                                    {{ $sale->employee_code ?? $sale->employee?->code ?? '—' }}
+                                </span>
+                            </p>
+                            <p class="mb-1">Nome:
+                                <span class="text-dark">{{ $sale->employee?->name ?? 'N/A' }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
                         <p class="text-dark mb-2 fw-semibold">Pagamento</p>
                         <div>
                             <p class="mb-1">Total pago:
