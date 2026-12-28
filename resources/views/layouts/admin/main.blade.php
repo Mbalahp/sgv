@@ -421,6 +421,206 @@
             });
         });
     </script>
+    @if (request()->routeIs('sales.create', 'sales.edit'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const products = {{ Illuminate\Support\Js::from($products->map(fn ($product) => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'barcode' => $product->barcode,
+                'code' => $product->code,
+                'price' => (float) $product->sellingPrice,
+                'stock' => (int) $product->quantity + ($sale?->items->firstWhere('product_id', $product->id)?->quantity ?? 0),
+            ])->values()) }};
+            const initialItems = {{ Illuminate\Support\Js::from(old('items', $sale?->items->map(fn ($item) => [
+                'product_id' => $item->product_id,
+                'quantity' => $item->quantity,
+            ])->all() ?? []) ?? []) }};
+            const byId = new Map(products.map((product) => [String(product.id), product]));
+            const quantities = new Map();
+            const tableBody = document.getElementById('sale-items');
+            const scanner = document.getElementById('barcode-scanner');
+            const picker = document.getElementById('product-picker');
+            const feedback = document.getElementById('sale-feedback');
+            const paidInput = document.getElementById('paid');
+            const changeInput = document.getElementById('change');
+            const clientType = document.getElementById('client_type');
+            const clientField = document.getElementById('registered-client-field');
+            const clientSelect = document.getElementById('client_id');
+            let totalAmount = 0;
+            const formatter = new Intl.NumberFormat('pt-AO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            function formatKz(amount) {
+                return formatter.format(amount) + ' Kz';
+            }
+
+            function renderItems() {
+                tableBody.replaceChildren();
+                let totalCents = 0;
+                let itemIndex = 0;
+
+                quantities.forEach((quantity, productId) => {
+                    const product = byId.get(productId);
+                    if (!product) {
+                        return;
+                    }
+
+                    const lineCents = Math.round(product.price * 100) * quantity;
+                    totalCents += lineCents;
+                    const row = document.createElement('tr');
+                    const values = [
+                        product.name,
+                        product.barcode || product.code,
+                        formatKz(product.price),
+                    ];
+
+                    values.forEach((value) => {
+                        const cell = document.createElement('td');
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    const quantityCell = document.createElement('td');
+                    const quantityInput = document.createElement('input');
+                    quantityInput.type = 'number';
+                    quantityInput.min = '1';
+                    quantityInput.max = String(product.stock);
+                    quantityInput.value = String(quantity);
+                    quantityInput.name = `items[${itemIndex}][quantity]`;
+                    quantityInput.className = 'form-control';
+                    quantityInput.required = true;
+                    quantityInput.addEventListener('change', function () {
+                        const nextQuantity = Number(quantityInput.value);
+                        if (!Number.isInteger(nextQuantity) || nextQuantity < 1 || nextQuantity > product.stock) {
+                            feedback.textContent = `Stock disponível para ${product.name}: ${product.stock}.`;
+                            quantityInput.value = String(quantity);
+                            return;
+                        }
+                        quantities.set(productId, nextQuantity);
+                        feedback.textContent = '';
+                        renderItems();
+                    });
+                    quantityCell.appendChild(quantityInput);
+                    row.appendChild(quantityCell);
+
+                    const subtotalCell = document.createElement('td');
+                    subtotalCell.textContent = formatKz(lineCents / 100);
+                    row.appendChild(subtotalCell);
+
+                    const actionCell = document.createElement('td');
+                    const removeButton = document.createElement('button');
+                    removeButton.type = 'button';
+                    removeButton.className = 'btn btn-sm btn-outline-danger';
+                    removeButton.textContent = 'Remover';
+                    removeButton.addEventListener('click', function () {
+                        quantities.delete(productId);
+                        renderItems();
+                    });
+                    actionCell.appendChild(removeButton);
+                    row.appendChild(actionCell);
+
+                    const idCell = document.createElement('td');
+                    idCell.hidden = true;
+                    const idInput = document.createElement('input');
+                    idInput.type = 'hidden';
+                    idInput.name = `items[${itemIndex}][product_id]`;
+                    idInput.value = productId;
+                    idCell.appendChild(idInput);
+                    row.appendChild(idCell);
+
+                    tableBody.appendChild(row);
+                    itemIndex++;
+                });
+
+                const total = totalCents / 100;
+                totalAmount = total;
+                document.getElementById('sale-total').textContent = formatKz(total);
+                const paid = Number(paidInput.value) || 0;
+                changeInput.value = formatter.format(paid >= total ? paid - total : 0);
+            }
+
+            function addProduct(productId) {
+                const product = byId.get(String(productId));
+                if (!product || product.stock < 1) {
+                    feedback.textContent = 'Seleccione um produto com stock disponível.';
+                    return;
+                }
+
+                const nextQuantity = (quantities.get(String(productId)) || 0) + 1;
+                if (nextQuantity > product.stock) {
+                    feedback.textContent = `Stock disponível para ${product.name}: ${product.stock}.`;
+                    return;
+                }
+
+                quantities.set(String(productId), nextQuantity);
+                feedback.textContent = '';
+                renderItems();
+            }
+
+            initialItems.forEach((item) => {
+                const productId = String(item.product_id ?? item.productId ?? '');
+                const quantity = Number(item.quantity ?? 1);
+                const product = byId.get(productId);
+                if (product) {
+                    product.stock = Math.max(product.stock, quantity);
+                    quantities.set(productId, quantity);
+                }
+            });
+
+            document.getElementById('add-product').addEventListener('click', function () {
+                addProduct(picker.value);
+                picker.value = '';
+            });
+            scanner.addEventListener('keydown', function (event) {
+                if (event.key !== 'Enter') {
+                    return;
+                }
+                event.preventDefault();
+                const scannedCode = scanner.value.trim();
+                const product = products.find((item) => item.barcode === scannedCode || item.code === scannedCode);
+                if (!product) {
+                    feedback.textContent = 'Código de barras ou código interno não encontrado.';
+                } else {
+                    addProduct(product.id);
+                    scanner.value = '';
+                }
+            });
+            paidInput.addEventListener('input', function () {
+                paidInput.setCustomValidity('');
+                renderItems();
+            });
+            document.getElementById('pay-exact').addEventListener('click', function () {
+                paidInput.value = totalAmount.toFixed(2);
+                paidInput.setCustomValidity('');
+                renderItems();
+            });
+            document.getElementById('sale-form').addEventListener('submit', function (event) {
+                if (quantities.size === 0) {
+                    event.preventDefault();
+                    feedback.textContent = 'Adicione pelo menos um produto à venda.';
+                    return;
+                }
+                if ((Number(paidInput.value) || 0) < totalAmount) {
+                    event.preventDefault();
+                    paidInput.setCustomValidity('O valor recebido é inferior ao total da venda.');
+                    paidInput.reportValidity();
+                    return;
+                }
+                paidInput.setCustomValidity('');
+            });
+            clientType.addEventListener('change', function () {
+                const isRegistered = clientType.value === 'registered';
+                clientField.hidden = !isRegistered;
+                clientSelect.required = isRegistered;
+            });
+            clientType.dispatchEvent(new Event('change'));
+            renderItems();
+        });
+    </script>
+    @endif
 </body>
 
 

@@ -157,9 +157,7 @@
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="payment_method" id="payment-online"
                                             value="online" disabled>
-                                        <label class="form-check-label text-muted" for="payment-online">
-                                            Pagamento online (indisponível até configurar o provedor)
-                                        </label>
+                                       
                                     </div>
                                 @endif
                                 @error('payment_method')
@@ -174,27 +172,5 @@
         @endif
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Guardam-se os elementos do formulário que controlam a entrega.
-            const deliveryType = document.getElementById('delivery_type');
-            const addressWrap = document.getElementById('delivery-address');
-            const address = document.getElementById('address');
-
-            // O processo para quando esta página não tiver os campos de endereço.
-            if (!deliveryType || !addressWrap || !address) {
-                return;
-            }
-
-            // O endereço só é obrigatório quando a opção de entrega estiver selecionada.
-            function updateAddress() {
-                const requiresAddress = deliveryType.value === 'delivery';
-                addressWrap.hidden = !requiresAddress;
-                address.required = requiresAddress;
-            }
-
-            deliveryType.addEventListener('change', updateAddress);
-            updateAddress();
-        });
-    </script>
+  
 @endsection

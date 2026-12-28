@@ -37,6 +37,29 @@
 
     <script src="{{ asset('siteAssets/js/vendor/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('siteAssets/js/main.js') }}"></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Guardam-se os elementos do formulário que controlam a entrega.
+            const deliveryType = document.getElementById('delivery_type');
+            const addressWrap = document.getElementById('delivery-address');
+            const address = document.getElementById('address');
+
+            // O processo para quando esta página não tiver os campos de endereço.
+            if (!deliveryType || !addressWrap || !address) {
+                return;
+            }
+
+            // O endereço só é obrigatório quando a opção de entrega estiver selecionada.
+            function updateAddress() {
+                const requiresAddress = deliveryType.value === 'delivery';
+                addressWrap.hidden = !requiresAddress;
+                address.required = requiresAddress;
+            }
+
+            deliveryType.addEventListener('change', updateAddress);
+            updateAddress();
+        });
+    </script>
 </body>
 
 </html>
