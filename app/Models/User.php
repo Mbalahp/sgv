@@ -26,16 +26,24 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /** Perfil que fornece as permissões de acesso à conta. */
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
+    /** Registo de funcionário correspondente a esta conta, se já estiver associado. */
     public function employee(): HasOne
     {
         return $this->hasOne(Employee::class);
     }
 
+    /**
+     * Verifica a permissão após confirmar que a conta está ativa e tem um perfil.
+     *
+     * loadMissing evita repetir a consulta ao perfil quando várias verificações
+     * de navegação e autorização ocorrem durante a mesma requisição.
+     */
     public function hasPermission(string $permission): bool
     {
         if (! $this->is_active) {
@@ -56,7 +64,9 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            // O hash é criado automaticamente ao atribuir uma nova password.
             'password' => 'hashed',
+            // Contas desativadas não podem autenticar nem passar pelo middleware.
             'is_active' => 'boolean',
         ];
     }

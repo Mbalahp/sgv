@@ -1,5 +1,12 @@
 <?php
 
+/*
+ * Catálogo único de permissões do painel.
+ *
+ * A chave de cada grupo corresponde ao recurso/segmento do nome da rota e as
+ * chaves internas correspondem às ações que o middleware autoriza. Os textos
+ * são os rótulos apresentados na matriz de perfis.
+ */
 return [
     'dashboard' => [
         'view' => 'Ver painel',

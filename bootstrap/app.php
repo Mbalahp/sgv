@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Alias aplicado ao grupo administrativo para validar permissões por nome de rota.
         $middleware->alias([
             'permission' => EnsureUserHasPermission::class,
         ]);

@@ -1,4 +1,4 @@
-{{-- Barra lateral do layout administrativo. --}}
+{{-- Barra lateral do painel; cada ligação é apresentada conforme as permissões da conta autenticada. --}}
 <div class="sidebar" id="sidebar">
     <!-- Logo -->
     <div class="sidebar-logo active">
@@ -12,6 +12,7 @@
             <ul>
                 <li class="submenu-open">
                     <ul>
+                        {{-- O dashboard só aparece para contas com acesso explícito à página inicial. --}}
                         @if (auth()->user()->hasPermission('dashboard.view'))
                             <li>
                                 <a href="{{ route('admin.dashboard') }}"
@@ -22,12 +23,14 @@
                         @endif
                     </ul>
                 </li>
-                @if (auth()->user()->hasPermission('products.view')
-                    || auth()->user()->hasPermission('categories.view')
-                    || auth()->user()->hasPermission('subcategories.view'))
+                @if (auth()->user()->hasPermission('products.view') ||
+                        auth()->user()->hasPermission('categories.view') ||
+                        auth()->user()->hasPermission('subcategories.view'))
+                    {{-- A secção Stock só é renderizada se pelo menos um recurso puder ser consultado. --}}
                     <li class="submenu-open">
                         <h6 class="submenu-hdr">Stock</h6>
                         <ul>
+                            {{-- Cada item interno tem a sua verificação para não revelar ligações sem acesso. --}}
                             @if (auth()->user()->hasPermission('products.view'))
                                 <li>
                                     <a href="{{ route('products.index') }}"
@@ -55,6 +58,7 @@
                         </ul>
                     </li>
                 @endif
+                {{-- Agrupa os módulos de gestão; os itens individuais continuam protegidos por permissão. --}}
                 <li class="submenu-open">
                     <h6 class="submenu-hdr">Gestão</h6>
                     <ul>
@@ -98,32 +102,38 @@
                                 </a>
                             </li>
                         @endif
-                        @if (auth()->user()->hasPermission('sales.view'))
-                            <li>
-                                <a href="{{ route('sales.index') }}"
-                                    class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
-                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
-                                </a>
-                            </li>
-                        @elseif (auth()->user()->hasPermission('sales.create'))
-                            <li>
-                                <a href="{{ route('sales.create') }}"
-                                    class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
-                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('orders.view'))
-                            <li>
-                                <a href="{{ route('orders.index') }}"
-                                    class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
-                                    <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
-                                </a>
-                            </li>
-                        @endif
+                         </ul>
+                        <li class="submenu-open">
+                            <h6 class="submenu-hdr">Vendas</h6>
+                            <ul>
+                                @if (auth()->user()->hasPermission('sales.view'))
+                                    {{-- A listagem inclui criação e histórico; sem view, oferece apenas nova venda. --}}
+                                    <li>
+                                        <a href="{{ route('sales.index') }}"
+                                            class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
+                                            <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
+                                        </a>
+                                    </li>
+                                @elseif (auth()->user()->hasPermission('sales.create'))
+                                    <li>
+                                        <a href="{{ route('sales.create') }}"
+                                            class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
+                                            <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (auth()->user()->hasPermission('orders.view'))
+                                    {{-- A rota ativa cobre a lista e as operações de detalhe/atualização da encomenda. --}}
+                                    <li>
+                                        <a href="{{ route('orders.index') }}"
+                                            class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
+                                            <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
+                                        </a>
+                                    </li>
+                                @endif
+                            </ul>
+                        </li>
                     </ul>
-                </li>
-            </ul>
         </div>
     </div>
 </div>

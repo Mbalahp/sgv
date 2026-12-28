@@ -40,8 +40,10 @@
 </head>
 
 <body>
+    {{-- Cabeçalho do documento e instante em que o relatório foi gerado. --}}
     <h1>Relatório de vendas</h1>
     <p class="generated">Gerado em {{ now()->format('d/m/Y H:i') }}</p>
+    {{-- Tabela compacta preparada para impressão horizontal em PDF. --}}
     <table>
         <thead>
             <tr>
@@ -55,6 +57,7 @@
             </tr>
         </thead>
         <tbody>
+            {{-- Uma linha por venda; o código é snapshot para preservar a autoria histórica. --}}
             @forelse ($sales as $sale)
                 <tr>
                     <td>#{{ $sale->id }}</td>
@@ -66,6 +69,7 @@
                     <td>{{ number_format((float) $sale->changeAmount, 2, ',', '.') }} Kz</td>
                 </tr>
             @empty
+                {{-- Mantém o formato da tabela mesmo quando ainda não existem vendas. --}}
                 <tr>
                     <td colspan="7">Nenhuma venda registada.</td>
                 </tr>

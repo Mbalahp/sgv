@@ -12,6 +12,8 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Perfis guardam as permissões configuráveis; is_system identifica
+        // o Administrador, que recebe sempre acesso integral.
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
@@ -21,20 +23,28 @@ return new class extends Migration
             $table->timestamps();
         });
 
+        // A conta pode não ter perfil durante uma transição; o sistema atribui
+        // o perfil inicial abaixo e impede autenticação quando is_active for false.
         Schema::table('users', function (Blueprint $table) {
             $table->foreignId('role_id')->nullable()->constrained()->nullOnDelete();
             $table->boolean('is_active')->default(true);
         });
 
+        // user_id é opcional para manter compatibilidade com funcionários antigos
+        // e único para garantir no máximo um funcionário por conta de acesso.
         Schema::table('employees', function (Blueprint $table) {
             $table->foreignId('user_id')->nullable()->unique()->constrained()->nullOnDelete();
         });
 
+        // A relação identifica o funcionário atual; employee_code preserva no
+        // próprio registo o código que existia no momento da venda.
         Schema::table('sales', function (Blueprint $table) {
             $table->foreignId('employee_id')->nullable()->constrained()->nullOnDelete();
             $table->string('employee_code')->nullable();
         });
 
+        // O ator pode ser removido sem apagar o evento; subject é polimórfico
+        // para relacionar atividades com funcionários, perfis, vendas ou outros modelos.
         Schema::create('activity_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
@@ -48,6 +58,8 @@ return new class extends Migration
             $table->index('created_at');
         });
 
+        // Cria o perfil de arranque e concede-o às contas existentes para que
+        // continuem a conseguir administrar o painel após a ativação do middleware.
         $administratorRoleId = DB::table('roles')->insertGetId([
             'name' => 'Administrador',
             'description' => 'Acesso integral ao sistema.',
@@ -67,6 +79,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        // Remove primeiro a tabela de auditoria e depois as relações dependentes,
+        // antes de apagar o perfil referenciado pelas contas.
         Schema::dropIfExists('activity_logs');
 
         Schema::table('sales', function (Blueprint $table) {

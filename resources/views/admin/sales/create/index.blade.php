@@ -2,12 +2,14 @@
 @section('title', 'Nova venda')
 @section('content')
     <div class="content">
+        {{-- O texto explica o fluxo do caixa: selecionar produtos, receber e calcular troco. --}}
         <div class="page-header">
             <div class="page-title">
                 <h4 class="fw-bold">Nova venda</h4>
                 <h6>Caixa: registe vários produtos, receba em Kz e calcule o troco</h6>
             </div>
         </div>
+        {{-- O formulário envia somente os dados editáveis; funcionário e código são definidos no servidor. --}}
         <form id="sale-form" action="{{ $sale ? route('sales.update', $sale) : route('sales.store') }}" method="POST">
             @csrf
             @if ($sale)
@@ -23,15 +25,18 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
+                        {{-- A data é necessária para o relatório e inicia com a data atual ou com o valor anterior. --}}
                         <div class="col-md-4 mb-3">
                             <label for="sale_date" class="form-label">Data da venda</label>
                             <input id="sale_date" name="sale_date" type="date" class="form-control"
                                 value="{{ old('sale_date', $sale?->saleDate?->format('Y-m-d') ?? now()->toDateString()) }}"
                                 required>
                         </div>
+                        {{-- "final" não associa cliente; "registered" ativa a seleção abaixo. --}}
                         <div class="col-md-4 mb-3">
                             <label for="client_type" class="form-label">Tipo de cliente</label>
                             <select id="client_type" name="client_type" class="form-select">
+                                {{-- O script do layout usa estes valores estáveis para alternar o cliente associado. --}}
                                 <option value="final" @selected(old('client_type', $sale?->client_id ? 'registered' : 'final') === 'final')>
                                     Consumidor final
                                 </option>
@@ -40,11 +45,13 @@
                                 </option>
                             </select>
                         </div>
+                        {{-- Lista clientes recebida do controlador; o script exige uma escolha só para cliente registado. --}}
                         <div class="col-md-4 mb-3" id="registered-client-field">
                             <label for="client_id" class="form-label">Cliente</label>
                             <select id="client_id" name="client_id" class="form-select">
                                 <option value="">Seleccione um cliente</option>
                                 @foreach ($clients as $client)
+                                    {{-- O ID é enviado ao servidor; nome e telefone ajudam a distinguir clientes. --}}
                                     <option value="{{ $client->id }}" @selected((string) old('client_id', $sale?->client_id ?? '') === (string) $client->id)>
                                         {{ $client->name }} · {{ $client->phone }}
                                     </option>
@@ -53,6 +60,7 @@
                         </div>
                     </div>
 
+                    {{-- A leitura por scanner e o seletor são duas formas alternativas de adicionar produtos. --}}
                     <div class="row align-items-end g-3">
                         <div class="col-md-7 mb-3">
                             <label for="barcode-scanner" class="form-label">Ler código de barras</label>
@@ -65,6 +73,7 @@
                             <select id="product-picker" class="form-select">
                                 <option value="">Seleccione um produto</option>
                                 @foreach ($products as $product)
+                                    {{-- Produtos sem stock permanecem visíveis, mas não podem ser selecionados. --}}
                                     <option value="{{ $product->id }}" @disabled($product->quantity <= 0)>
                                         {{ $product->name }} · {{ $product->barcode ?: $product->code }}
                                         · Stock: {{ $product->quantity }}
@@ -79,6 +88,7 @@
                     </div>
                     <div id="sale-feedback" class="text-danger mb-3" role="status" aria-live="polite"></div>
 
+                    {{-- O script da main preenche esta tabela com as linhas selecionadas e os respetivos totais. --}}
                     <div class="table-responsive mb-4">
                         <table class="table">
                             <thead class="thead-light">
@@ -102,6 +112,7 @@
                         </table>
                     </div>
 
+                    {{-- O valor recebido é editável; o troco é apenas informativo e calculado pelo script. --}}
                     <div class="row">
                         <div class="col-md-4 mb-3">
                             <label for="paid" class="form-label">Valor recebido (Kz)</label>
@@ -119,11 +130,13 @@
                         </div>
                     </div>
 
+                    {{-- Observações são opcionais e limitadas no servidor ao mesmo máximo indicado no formulário. --}}
                     <div class="mb-3">
                         <label for="notes" class="form-label">Observações</label>
                         <textarea id="notes" name="notes" class="form-control" rows="2" maxlength="1000">{{ old('notes', $sale?->notes) }}</textarea>
                     </div>
                 </div>
+                {{-- Cancelar abandona a operação; submeter confirma a venda depois da validação do servidor. --}}
                 <div class="card-footer d-flex justify-content-end gap-2">
                     <a href="{{ route('sales.index') }}" class="btn btn-secondary">Cancelar</a>
                     <button type="submit"

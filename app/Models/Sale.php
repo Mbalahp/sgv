@@ -14,7 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Sale extends Model
 {
-    // Limita os campos que podem ser gravados através de atribuição em massa.
+    // Campos permitidos para gravar a venda; employee_code é um snapshot do
+    // código no momento do registo, além da relação employee_id.
     protected $fillable = [
         'client_id',
         'employee_id',

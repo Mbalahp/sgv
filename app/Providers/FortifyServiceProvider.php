@@ -31,6 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Só contas ativas podem autenticar; a password continua a ser validada pelo hash.
         Fortify::authenticateUsing(function (Request $request): ?User {
             $user = User::query()
                 ->where('email', $request->input('email'))
@@ -50,6 +51,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
+        // Limites independentes para login, confirmação de dois fatores e passkeys.
         RateLimiter::for('login', function (Request $request) {
             return Limit::perMinute(5)->by(app(LoginRateLimiter::class)->throttleKeyFor($request));
         });
@@ -61,11 +63,14 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('passkeys', function (Request $request) {
             $credentialId = $request->input('credential.id');
 
+            // Usa o identificador da credencial quando disponível; caso contrário, combina sessão e IP.
             return Limit::perMinute(10)->by(
                 ($credentialId ?: $request->session()->getId()).'|'.$request->ip()
             );
         });
         Fortify::registerView(function () {
+            // A rota pública de registo está desativada em config/fortify.php;
+            // novas contas são criadas pelo módulo administrativo de funcionários.
             return view('auth.register.index');
         });
         Fortify::loginView(function () {

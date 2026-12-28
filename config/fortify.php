@@ -162,6 +162,7 @@ return [
     */
 
     'features' => [
+        // O registo público foi removido: contas de acesso são criadas pelo módulo de funcionários.
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

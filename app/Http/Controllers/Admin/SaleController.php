@@ -30,8 +30,10 @@ class SaleController extends Controller
     public function __construct(private ActivityLogger $activityLogger) {}
 
     /**
-     * Lista as vendas recentes e carrega os clientes numa consulta conjunta.
-     * A data e o id determinam a ordem, e a paginação limita o tamanho da tabela.
+     * Lista vendas recentes com cliente e funcionário carregados em conjunto.
+     *
+     * A ordenação por data e ID torna a ordem estável; a paginação evita trazer
+     * todo o histórico para uma única resposta.
      */
     public function index(): View
     {
@@ -52,6 +54,7 @@ class SaleController extends Controller
     {
         $sales = Sale::query()->with(['client', 'employee'])->orderBy('id')->get();
 
+        // O PDF é renderizado a partir de uma view dedicada, sem carregar o layout administrativo.
         $dompdf = new Dompdf;
         $dompdf->loadHtml(view('admin.sales.report.index', ['sales' => $sales])->render(), 'UTF-8');
         $dompdf->setPaper('A4', 'landscape');
@@ -71,6 +74,7 @@ class SaleController extends Controller
      */
     public function create(Request $request): View
     {
+        // Uma conta só regista vendas depois de estar ligada a um funcionário com código.
         $this->authenticatedEmployee($request);
 
         $clients = Client::query()
@@ -97,13 +101,16 @@ class SaleController extends Controller
         $employee = $this->authenticatedEmployee($request);
         $saleData = $this->validated($request);
 
+        // Cabeçalho, linhas, stock e auditoria devem confirmar ou reverter juntos.
         $sale = DB::transaction(function () use ($employee, $saleData, $user): Sale {
             [$items, $total, $products] = $this->prepareItems($saleData['items']);
             [$amountPaid, $change] = $this->cashTender($total, $saleData['amount_paid']);
 
             $sale = Sale::create([
                 'client_id' => $this->resolveClientId($saleData),
+                // Atribuição vem da sessão autenticada, nunca de um employee_id do navegador.
                 'employee_id' => $employee->id,
+                // Guarda o código como snapshot para preservar o identificador histórico.
                 'employee_code' => $employee->code,
                 'saleDate' => $saleData['sale_date'] ?? now(),
                 'total' => $total,
@@ -181,6 +188,7 @@ class SaleController extends Controller
 
             $lockedSale->update([
                 'client_id' => $this->resolveClientId($saleData),
+                // A edição não altera employee_id nem employee_code: a autoria original mantém-se.
                 'saleDate' => $saleData['sale_date'] ?? $lockedSale->saleDate,
                 'total' => $total,
                 'amountPaid' => $amountPaid,
@@ -243,6 +251,7 @@ class SaleController extends Controller
     private function authenticatedUser(Request $request): User
     {
         $user = $request->user();
+        // Evita confiar apenas no middleware quando este método é chamado diretamente.
         abort_unless($user instanceof User && $user->is_active, 403);
 
         return $user;
@@ -251,6 +260,7 @@ class SaleController extends Controller
     private function authenticatedEmployee(Request $request): Employee
     {
         $employee = $this->authenticatedUser($request)->employee;
+        // Sem funcionário associado não existe código confiável para gravar na venda.
         abort_unless($employee, 403, 'A sua conta não está associada a um funcionário ativo.');
 
         return $employee;
@@ -273,6 +283,7 @@ class SaleController extends Controller
             'notes',
         ]);
 
+        // Compatibilidade com o formato antigo do formulário, que enviava um produto único.
         if (! isset($data['items']) && $request->filled('product_id')) {
             $data['items'] = [[
                 'product_id' => $request->input('product_id'),
@@ -280,7 +291,7 @@ class SaleController extends Controller
             ]];
         }
 
-        // Valores não reconhecidos não podem criar uma associação inválida.
+        // Só os valores previstos são aceites para escolher o tipo de cliente.
         $data['client_type'] = in_array($data['client_type'] ?? null, ['final', 'registered'], true)
             ? $data['client_type']
             : 'final';
@@ -289,6 +300,7 @@ class SaleController extends Controller
             ? trim((string) $data['client_search'])
             : null;
 
+        // As regras alinham o payload com as relações existentes e com os limites de stock.
         Validator::make($data, [
             'client_type' => ['nullable', Rule::in(['final', 'registered'])],
             'client_search' => ['nullable', 'string', 'max:255'],
@@ -318,6 +330,7 @@ class SaleController extends Controller
      */
     private function resolveClientId(array $saleData): ?int
     {
+        // Consumidor final nunca aponta para um cliente; a escolha registada usa o ID validado.
         if (($saleData['client_type'] ?? 'final') !== 'registered') {
             return null;
         }
@@ -348,6 +361,7 @@ class SaleController extends Controller
             ->get()
             ->keyBy('id');
 
+        // Detecta produtos removidos entre a validação do formulário e a gravação.
         if ($products->count() !== $productIds->count()) {
             throw ValidationException::withMessages([
                 'items' => 'Um ou mais produtos já não estão disponíveis.',
@@ -367,6 +381,7 @@ class SaleController extends Controller
                 ]);
             }
 
+            // O preço é lido do catálogo no servidor; valores enviados pelo navegador são ignorados.
             [$unitPrice, $lineTotal] = $this->amounts($product, $quantity);
             $preparedItems[] = [
                 'product_id' => $product->id,

@@ -20,6 +20,13 @@ class EmployeeController extends Controller
 {
     public function __construct(private ActivityLogger $activityLogger) {}
 
+    /**
+     * Lista funcionários, contas, perfis e códigos.
+     *
+     * A pesquisa é opcional e procura nos campos normalmente usados para
+     * localizar um registo; as relações são carregadas em conjunto para evitar
+     * consultas adicionais por cada linha da tabela.
+     */
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('search', ''));
@@ -40,6 +47,12 @@ class EmployeeController extends Controller
         return view('admin.employees.list.index', compact('employees', 'search'));
     }
 
+    /**
+     * Prepara os perfis e as contas existentes que o utilizador pode associar.
+     *
+     * A lista de perfis e de contas é filtrada pelos limites de autorização do
+     * ator para que a interface não ofereça opções que o servidor recusaria.
+     */
     public function create(Request $request): View
     {
         $actor = $this->authenticatedUser($request);
@@ -49,9 +62,17 @@ class EmployeeController extends Controller
         return view('admin.employees.create.index', compact('roles', 'unassignedUsers'));
     }
 
+    /**
+     * Cria uma conta nova ou associa uma conta sem funcionário a um novo registo.
+     *
+     * Email e password só são obrigatórios no fluxo de conta nova. A transação
+     * mantém conta, funcionário, código e auditoria consistentes se alguma etapa
+     * falhar.
+     */
     public function store(Request $request): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
+        // Os IDs válidos vêm das opções filtradas para o perfil que está a criar.
         $existingUserIds = $this->linkableUsers($actor)->modelKeys();
         $assignableRoleIds = $this->assignableRoles($actor)->modelKeys();
         $usingExistingAccount = $request->filled('existing_user_id');
@@ -80,6 +101,7 @@ class EmployeeController extends Controller
             $role = Role::findOrFail($data['role_id']);
 
             if ($usingExistingAccount) {
+                // O bloqueio evita que duas requisições associem simultaneamente a mesma conta.
                 $user = User::query()
                     ->whereDoesntHave('employee')
                     ->lockForUpdate()
@@ -107,6 +129,7 @@ class EmployeeController extends Controller
                 $user->role()->associate($role);
                 $user->save();
             } else {
+                // A password é convertida em hash pelo cast do modelo User.
                 $user = User::create([
                     'name' => $data['name'],
                     'email' => $data['email'],
@@ -120,10 +143,12 @@ class EmployeeController extends Controller
                 'user_id' => $user->id,
                 'name' => $data['name'],
                 'phone' => $data['phone'],
+                // O nome "adress" preserva a coluna existente no schema do projeto.
                 'adress' => $data['address'],
                 'gender' => $data['gender'],
                 'email' => $user->email,
             ]);
+            // O ID gerado pelo banco garante um código distinto sem depender de entrada do navegador.
             $employee->code = 'FUNC-'.str_pad((string) $employee->id, 5, '0', STR_PAD_LEFT);
             $employee->save();
 
@@ -142,6 +167,7 @@ class EmployeeController extends Controller
             ->with('success', "Funcionário {$employee->code} criado com sucesso.");
     }
 
+    /** Carrega os dados relacionados e os perfis que este ator pode atribuir. */
     public function edit(Request $request, Employee $employee): View
     {
         $actor = $this->authenticatedUser($request);
@@ -153,6 +179,12 @@ class EmployeeController extends Controller
         return view('admin.employees.edit.index', compact('employee', 'roles'));
     }
 
+    /**
+     * Atualiza, numa transação, os dados pessoais, o perfil e o estado da conta.
+     *
+     * Não permite desativar a própria conta nem remover o último administrador
+     * ativo; a alteração da password é opcional.
+     */
     public function update(Request $request, Employee $employee): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
@@ -181,6 +213,7 @@ class EmployeeController extends Controller
         }
 
         if ($user->role?->is_system && ($role->id !== $user->role_id || ! $isActive)) {
+            // Confirma que continuará a existir pelo menos um administrador ativo.
             $activeAdministrators = User::query()
                 ->where('role_id', $user->role_id)
                 ->where('is_active', true)
@@ -205,6 +238,7 @@ class EmployeeController extends Controller
             $user->role()->associate($role);
             $user->save();
 
+            // Sincroniza o perfil público do funcionário com os dados da conta.
             $employee->update([
                 'name' => $data['name'],
                 'email' => $data['email'],
@@ -225,6 +259,9 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Funcionário atualizado com sucesso.');
     }
 
+    /**
+     * Desativa a conta sem apagar o funcionário, preservando o histórico de vendas.
+     */
     public function destroy(Request $request, Employee $employee): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
@@ -264,6 +301,13 @@ class EmployeeController extends Controller
     }
 
     /**
+     * Devolve perfis que o ator pode atribuir.
+     *
+     * Um administrador de sistema pode escolher qualquer perfil. Outros atores
+     * só podem atribuir perfis cujas permissões sejam subconjunto das próprias;
+     * ao editar, o perfil atual também é mantido disponível para não forçar uma
+     * alteração de acesso.
+     *
      * @return Collection<int, Role>
      */
     private function assignableRoles(User $actor, ?int $existingRoleId = null): Collection
@@ -285,6 +329,12 @@ class EmployeeController extends Controller
     }
 
     /**
+     * Devolve contas sem funcionário que podem ser associadas por este ator.
+     *
+     * Contas de sistema e contas com permissões superiores não são expostas a
+     * gestores comuns, evitando que a associação se transforme numa elevação
+     * de privilégios.
+     *
      * @return Collection<int, User>
      */
     private function linkableUsers(User $actor): Collection
@@ -307,6 +357,7 @@ class EmployeeController extends Controller
         })->values();
     }
 
+    /** Exige uma conta User ativa antes de operações administrativas. */
     private function authenticatedUser(Request $request): User
     {
         $user = $request->user();

@@ -1,30 +1,28 @@
+{{-- Layout comum das páginas administrativas: metadados, navegação, conteúdo e scripts partilhados. --}}
 <!DOCTYPE html>
-<html lang="en" data-layout-mode="light_mode" @yield('html_attrs')>
-
-
-<!-- Mirrored from https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html by HTTrack Website Copier/3.x [XR&CO], Tue, 24 Nov 2026 19:52:32 GMT -->
+<html lang="pt-AO" data-layout-mode="light_mode" @yield('html_attrs')>
 
 <head>
 
-    <!-- Meta Tags -->
+    <!-- Metadados comuns do painel; o título específico vem da view que estende este layout. -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Dreams POS dashboard with sales, purchase, inventory and revenue overview for your business.">
+        content="{{ config('app.name') }}: gestão de vendas, compras, produtos e operações do negócio.">
     <meta name="keywords"
-        content="inventory management, admin dashboard, bootstrap template, invoicing, estimates, business management, responsive admin, POS system">
-    <meta name="author" content="Dreams Technologies">
-    <meta name="robots" content="index, follow">
-    <title>@yield('title')</title>
+        content="gestão de vendas, inventário, produtos, compras, funcionários e relatórios">
+    <meta name="author" content="{{ config('app.name') }}">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', config('app.name')) | {{ config('app.name') }}</title>
 
     <script src="{{ asset('build/assets/js/theme-script.js') }}"></script>
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ url('build/assets/img/favicon.png') }}">
+    <!-- Ícones e folhas de estilo servidos pelo diretório compilado da aplicação. -->
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('build/assets/img/favicon.png') }}">
 
     <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url('build/assets/img/apple-touch-icon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('build/assets/img/apple-touch-icon.png') }}">
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ asset('build/assets/css/bootstrap.min.css') }}">
@@ -47,7 +45,7 @@
     <link rel="stylesheet" href="{{ asset('build/assets/css/style.css') }}">
 
     <link rel="stylesheet" href="{{ asset('build/assets/plugins/flatpickr/flatpickr.min.css') }}">
-    <!-- Espaço para o ícone da pesquisa e alinhamento do footer -->
+    <!-- Ajustes de apresentação do campo de pesquisa e do rodapé em páginas com footer ativo. -->
     <style>
         .search-set .search-input {
             position: relative;
@@ -77,6 +75,7 @@
             margin-top: auto;
         }
     </style>
+    <!-- Regras para revelar o painel de pesquisa de cliente quando o controlo associado estiver marcado. -->
     <style>
         .client-search-panel {
             display: none;
@@ -86,6 +85,7 @@
             display: block;
         }
     </style>
+    {{-- Permite que uma página acrescente CSS sem duplicar o cabeçalho do layout. --}}
     @stack('styles')
 </head>
 
@@ -94,10 +94,10 @@
         <div class="whirly-loader"> </div>
     </div>
 
-    <!-- Main Wrapper -->
+    <!-- Envolve todas as peças partilhadas do painel para manter a estrutura do tema. -->
     <div class="main-wrapper">
 
-        <!-- Header -->
+        <!-- Cabeçalho, navegações e menu são incluídos separadamente para manter o layout organizado. -->
         @include('layouts.admin.header')
         <!-- /Header -->
 
@@ -115,15 +115,17 @@
 
         <!-- Page Wrapper -->
         <div class="page-wrapper @yield('page_class')">
+            {{-- Mensagem flash de sucesso gerada após uma ação administrativa concluída. --}}
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     {{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
+            {{-- Cada view filha coloca aqui o conteúdo específico da página. --}}
             @yield('content')
 
-            <!-- Footer -->
+            <!-- O footer permanece desativado enquanto o conteúdo comum não for usado no painel. -->
             {{--   @include('layouts.admin.footer') --}}
             <!-- /Footer -->
         </div>
@@ -132,74 +134,7 @@
     </div>
     <!-- /Main Wrapper -->
 
-    <!-- Add Stock -->
-    <div class="modal fade" id="add-stock">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="page-title">
-                        <h4>Add Stock</h4>
-                    </div>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <form action="https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html">
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="mb-3">
-                                    <label class="form-label">Warehouse <span class="text-danger ms-1">*</span></label>
-                                    <select class="select">
-                                        <option>Select</option>
-                                        <option>Lobar Handy</option>
-                                        <option>Quaint Warehouse</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="mb-3">
-                                    <label class="form-label">Store <span class="text-danger ms-1">*</span></label>
-                                    <select class="select">
-                                        <option>Select</option>
-                                        <option>Selosy</option>
-                                        <option>Logerro</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="mb-3">
-                                    <label class="form-label">Responsible Person <span
-                                            class="text-danger ms-1">*</span></label>
-                                    <select class="select">
-                                        <option>Select</option>
-                                        <option>Steven</option>
-                                        <option>Gravely</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="search-form mb-0">
-                                    <label class="form-label">Product <span class="text-danger ms-1">*</span></label>
-                                    <div class="position-relative">
-                                        <input type="text" class="form-control" placeholder="Select Product">
-                                        <i data-feather="search" class="feather-search"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-md btn-dark me-2" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-md btn-primary">Add Stock</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <!-- /Add Stock -->
-
-    <!-- Feather Icon JS -->
+    <!-- Bibliotecas base carregadas antes dos scripts que as utilizam nas páginas filhas. -->
     <script src="{{ asset('build/assets/js/feather.min.js') }}"></script>
 
     <!-- Slimscroll JS -->
@@ -216,6 +151,7 @@
     <script src="{{ asset('build/assets/js/daterangepicker.js') }}"></script>
     <script src="{{ asset('build/assets/js/script.js') }}"></script>
 
+    {{-- Ponto de extensão para scripts pequenos que uma view filha precise de acrescentar. --}}
     @stack('scripts')
     {{--
         Este script liga a categoria à subcategoria nos formulários de produto.
@@ -240,11 +176,13 @@
             function updateSubcategories(preserveSelection) {
                 const categoryId = categorySelect.value;
                 const selectedSubcategoryId = preserveSelection ? subcategorySelect.value : '';
+                // A lista original é filtrada por categoria antes de reconstruir as opções visíveis.
                 // Mostra somente as subcategorias que pertencem à categoria selecionada.
                 const matchingSubcategories = subcategoryOptions.filter(
                     (option) => option.dataset.categoryId === categoryId
                 );
 
+                // A primeira opção explica por que o seletor está vazio antes da escolha de categoria.
                 subcategorySelect.replaceChildren(new Option(
                     categoryId ? 'Selecione uma subcategoria' : 'Selecione uma categoria primeiro',
                     ''
@@ -275,6 +213,7 @@
             }
 
 
+            // Mudar a categoria descarta uma subcategoria anterior que já não seja compatível.
             categorySelect.addEventListener('change', () => updateSubcategories(false));
             subcategorySelect.addEventListener('change', updateBrandAvailability);
             // Restaura a seleção ao carregar a página e aplica as regras iniciais.
@@ -294,6 +233,7 @@
             function criarCampos() {
                 document.querySelectorAll('.card .search-input').forEach(function(box) {
                     const card = box.closest('.card');
+                    // Não duplica o input e não cria pesquisa em cartões sem tabela.
                     if (box.querySelector('input') || !card || !card.querySelector('table')) return;
 
                     const input = document.createElement('input');
@@ -314,6 +254,7 @@
                 const q = e.target.value.toLowerCase().trim();
 
                 card.querySelectorAll('table tbody tr').forEach(function(tr) {
+                    // A mensagem de estado vazio não deve ser escondida pela pesquisa.
                     if (tr.cells.length === 1 && tr.cells[0].colSpan > 1) return;
 
                     const matches = !q || tr.textContent.toLowerCase().includes(q);
@@ -325,29 +266,33 @@
             window.addEventListener('load', criarCampos);
 
             const observer = new MutationObserver(criarCampos);
+            // Reaplica a criação se o conteúdo da tabela for inserido depois do carregamento inicial.
             observer.observe(document.documentElement, {
                 childList: true,
                 subtree: true
             });
         })();
     </script>
-    <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
-    {{--
-        Os dados do dashboard são preparados no servidor e convertidos em
-        JavaScript seguro através de Illuminate\Support\Js. O endpoint separado
-        permite que o gráfico atualize os valores sem recarregar a página.
-    --}}
-    <script>
-        window.salesChartsData =
-            {{ Illuminate\Support\Js::from([
-                'labels' => $chartLabels ?? [],
-                'sales' => $salesChartData ?? [],
-                'purchases' => $purchaseChartData ?? [],
-            ]) }};
-        window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
-    </script>
-    {{-- O ficheiro ApexCharts recebe os dados globais definidos no bloco anterior. --}}
-    <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+    {{-- Os gráficos e os seus dados só são necessários na página do dashboard. --}}
+    @if (request()->routeIs('admin.dashboard'))
+        <script src="{{ asset('build/assets/plugins/apexchart/apexcharts.min.js') }}"></script>
+        {{--
+            Os dados do dashboard são preparados no servidor e convertidos em
+            JavaScript seguro através de Illuminate\Support\Js. O endpoint separado
+            permite que o gráfico atualize os valores sem recarregar a página.
+        --}}
+        <script>
+            window.salesChartsData =
+                {{ Illuminate\Support\Js::from([
+                    'labels' => $chartLabels ?? [],
+                    'sales' => $salesChartData ?? [],
+                    'purchases' => $purchaseChartData ?? [],
+                ]) }};
+            window.salesChartsEndpoint = {{ Illuminate\Support\Js::from(route('admin.dashboard.chart-data')) }};
+        </script>
+        {{-- O ficheiro ApexCharts recebe os dados globais definidos no bloco anterior. --}}
+        <script src="{{ asset('build/assets/plugins/apexchart/chart-data.js') }}"></script>
+    @endif
      {{--
         Este script controla o campo quantidade dos formulários de produto.
         A unidade escolhida define o tipo de número permitido: quilograma, litro
@@ -361,7 +306,13 @@
             const label = document.getElementById('quantity-label');
             const quantidade = document.getElementById('quantity');
 
+            // Estes campos só existem nos formulários de produto; não executar o código noutras páginas.
+            if (!unidade || !campo || !label || !quantidade) {
+                return;
+            }
+
             // Unidades que aceitam casas decimais (ex.: 2.5 kg).
+            // Estas unidades representam medidas fracionáveis; as restantes usam unidades inteiras.
             const decimais = ['kg', 'l', 'm'];
 
             function actualizarQuantidade() {
@@ -421,9 +372,52 @@
             });
         });
     </script>
+    {{-- Executa o comportamento de associação somente na view de criação de funcionário. --}}
+    @if (request()->routeIs('employees.create'))
+        {{--
+            Alterna email e passwords de acordo com o seletor employee-existing-user.
+            Ao escolher uma conta existente, os campos novos são ocultados e desativados:
+            assim deixam de ser obrigatórios e não são enviados na requisição.
+        --}}
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const existingUser = document.getElementById('employee-existing-user');
+
+                // Se não existem contas sem funcionário, o formulário usa apenas o fluxo de conta nova.
+                if (!existingUser) {
+                    return;
+                }
+
+                const newAccountFields = document.querySelectorAll('[data-new-account-field]');
+
+                function updateAccountFields() {
+                    // O valor vazio representa conta nova; qualquer ID selecionado representa associação.
+                    const useExistingAccount = existingUser.value !== '';
+
+                    newAccountFields.forEach(function (field) {
+                        const fieldContainer = field.closest('.col-md-6');
+
+                        field.required = !useExistingAccount;
+                        field.disabled = useExistingAccount;
+
+                        if (fieldContainer) {
+                            // Oculta o campo completo, mantendo a grid do formulário compacta.
+                            fieldContainer.hidden = useExistingAccount;
+                        }
+                    });
+                }
+
+                existingUser.addEventListener('change', updateAccountFields);
+                updateAccountFields();
+            });
+        </script>
+    @endif
+    {{-- Os dados de produto e o comportamento dinâmico existem apenas nos formulários de venda. --}}
     @if (request()->routeIs('sales.create', 'sales.edit'))
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // O catálogo é serializado com segurança; no modo edição, stock soma de volta as unidades
+            // da própria venda, pois elas já foram retiradas do inventário.
             const products = {{ Illuminate\Support\Js::from($products->map(fn ($product) => [
                 'id' => $product->id,
                 'name' => $product->name,
@@ -432,12 +426,14 @@
                 'price' => (float) $product->sellingPrice,
                 'stock' => (int) $product->quantity + ($sale?->items->firstWhere('product_id', $product->id)?->quantity ?? 0),
             ])->values()) }};
+            // Prioriza dados submetidos que voltaram após validação; senão restaura as linhas da venda.
             const initialItems = {{ Illuminate\Support\Js::from(old('items', $sale?->items->map(fn ($item) => [
                 'product_id' => $item->product_id,
                 'quantity' => $item->quantity,
             ])->all() ?? []) ?? []) }};
             const byId = new Map(products.map((product) => [String(product.id), product]));
             const quantities = new Map();
+            // Estes elementos ligam o formulário Blade às linhas que o script cria dinamicamente.
             const tableBody = document.getElementById('sale-items');
             const scanner = document.getElementById('barcode-scanner');
             const picker = document.getElementById('product-picker');
@@ -458,6 +454,7 @@
             }
 
             function renderItems() {
+                // Reconstrói as linhas para que quantidades, subtotais e campos enviados fiquem sincronizados.
                 tableBody.replaceChildren();
                 let totalCents = 0;
                 let itemIndex = 0;
@@ -493,6 +490,7 @@
                     quantityInput.className = 'form-control';
                     quantityInput.required = true;
                     quantityInput.addEventListener('change', function () {
+                        // Evita quantidade fracionária, zero ou superior ao stock mostrado.
                         const nextQuantity = Number(quantityInput.value);
                         if (!Number.isInteger(nextQuantity) || nextQuantity < 1 || nextQuantity > product.stock) {
                             feedback.textContent = `Stock disponível para ${product.name}: ${product.stock}.`;
@@ -539,10 +537,12 @@
                 totalAmount = total;
                 document.getElementById('sale-total').textContent = formatKz(total);
                 const paid = Number(paidInput.value) || 0;
+                // O troco visual é zero enquanto o valor recebido não cobre o total.
                 changeInput.value = formatter.format(paid >= total ? paid - total : 0);
             }
 
             function addProduct(productId) {
+                // O ID precisa corresponder ao catálogo e o stock deve permitir ao menos uma unidade.
                 const product = byId.get(String(productId));
                 if (!product || product.stock < 1) {
                     feedback.textContent = 'Seleccione um produto com stock disponível.';
@@ -560,6 +560,7 @@
                 renderItems();
             }
 
+            // Recria no navegador as linhas antigas ou as linhas carregadas para edição.
             initialItems.forEach((item) => {
                 const productId = String(item.product_id ?? item.productId ?? '');
                 const quantity = Number(item.quantity ?? 1);
@@ -571,6 +572,7 @@
             });
 
             document.getElementById('add-product').addEventListener('click', function () {
+                // Limpa o seletor depois de adicionar para permitir uma nova escolha sem recarregar a página.
                 addProduct(picker.value);
                 picker.value = '';
             });
@@ -580,6 +582,7 @@
                 }
                 event.preventDefault();
                 const scannedCode = scanner.value.trim();
+                // O scanner aceita código de barras ou código interno do produto.
                 const product = products.find((item) => item.barcode === scannedCode || item.code === scannedCode);
                 if (!product) {
                     feedback.textContent = 'Código de barras ou código interno não encontrado.';
@@ -593,11 +596,13 @@
                 renderItems();
             });
             document.getElementById('pay-exact').addEventListener('click', function () {
+                // Preenche o pagamento com o total calculado e reutiliza a renderização do troco.
                 paidInput.value = totalAmount.toFixed(2);
                 paidInput.setCustomValidity('');
                 renderItems();
             });
             document.getElementById('sale-form').addEventListener('submit', function (event) {
+                // Validação visual rápida; o servidor continua a validar stock e valores antes de gravar.
                 if (quantities.size === 0) {
                     event.preventDefault();
                     feedback.textContent = 'Adicione pelo menos um produto à venda.';
@@ -612,6 +617,7 @@
                 paidInput.setCustomValidity('');
             });
             clientType.addEventListener('change', function () {
+                // Cliente só é obrigatório quando o select de tipo indica cliente registado.
                 const isRegistered = clientType.value === 'registered';
                 clientField.hidden = !isRegistered;
                 clientSelect.required = isRegistered;
@@ -622,9 +628,5 @@
     </script>
     @endif
 </body>
-
-
-
-<!-- Mirrored from https://dreamspos.dreamstechnologies.com/retail-pos/html/index.html by HTTrack Website Copier/3.x [XR&CO], Tue, 24 Nov 2026 19:54:12 GMT -->
 
 </html>

@@ -16,6 +16,7 @@ class RoleController extends Controller
 {
     public function __construct(private ActivityLogger $activityLogger) {}
 
+    /** Lista os perfis com a quantidade de contas associadas. */
     public function index(): View
     {
         $roles = Role::query()
@@ -27,6 +28,12 @@ class RoleController extends Controller
         return view('admin.roles.list.index', compact('roles'));
     }
 
+    /**
+     * Abre o formulário com apenas as permissões que o ator pode delegar.
+     *
+     * O perfil de sistema recebe o catálogo completo; os restantes perfis veem
+     * somente os direitos que já possuem.
+     */
     public function create(Request $request): View
     {
         $permissionGroups = $this->permissionGroupsFor($this->authenticatedUser($request));
@@ -37,6 +44,12 @@ class RoleController extends Controller
         ]);
     }
 
+    /**
+     * Valida e cria um perfil numa transação com o respetivo registo de auditoria.
+     *
+     * A lista recebida é validada contra o catálogo e contra as permissões do
+     * ator para impedir chaves inventadas ou delegação de direitos superiores.
+     */
     public function store(Request $request): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
@@ -48,6 +61,7 @@ class RoleController extends Controller
         ]);
 
         $role = DB::transaction(function () use ($data, $request): Role {
+            // A ausência de caixas marcadas representa um perfil sem permissões.
             $role = Role::create([
                 'name' => $data['name'],
                 'description' => $data['description'] ?? null,
@@ -68,6 +82,12 @@ class RoleController extends Controller
         return redirect()->route('roles.index')->with('success', 'Perfil criado com sucesso.');
     }
 
+    /**
+     * Mostra um perfil editável, recusando o perfil protegido do sistema.
+     *
+     * Também impede um gestor de editar um perfil que já contenha direitos
+     * acima dos seus, pois isso permitiria alterar permissões alheias.
+     */
     public function edit(Request $request, Role $role): View
     {
         abort_if($role->is_system, 403, 'O perfil de administrador do sistema não pode ser editado.');
@@ -80,6 +100,7 @@ class RoleController extends Controller
         return view('admin.roles.edit.index', compact('permissionGroups', 'role'));
     }
 
+    /** Atualiza nome, descrição e permissões, guardando a auditoria na mesma transação. */
     public function update(Request $request, Role $role): RedirectResponse
     {
         abort_if($role->is_system, 403, 'O perfil de administrador do sistema não pode ser editado.');
@@ -113,6 +134,11 @@ class RoleController extends Controller
         return redirect()->route('roles.index')->with('success', 'Perfil atualizado com sucesso.');
     }
 
+    /**
+     * Apaga apenas perfis comuns que não estejam atribuídos a nenhuma conta.
+     *
+     * O perfil Administrador é protegido e nunca pode ser removido pelo CRUD.
+     */
     public function destroy(Request $request, Role $role): RedirectResponse
     {
         if ($role->is_system) {
@@ -139,6 +165,8 @@ class RoleController extends Controller
     }
 
     /**
+     * Constrói as chaves "módulo.ação" aceites pelos formulários de perfil.
+     *
      * @return array<int, string>
      */
     private function permissionKeys(): array
@@ -155,6 +183,8 @@ class RoleController extends Controller
     }
 
     /**
+     * Limita as chaves possíveis ao conjunto que o ator já pode conceder.
+     *
      * @return array<int, string>
      */
     private function permissionKeysFor(User $user): array
@@ -170,6 +200,8 @@ class RoleController extends Controller
     }
 
     /**
+     * Filtra o catálogo por permissões autorizadas para apresentar os controlos corretos.
+     *
      * @return array<string, array<string, string>>
      */
     private function permissionGroupsFor(User $user): array
@@ -192,6 +224,7 @@ class RoleController extends Controller
         return $groups;
     }
 
+    /** Garante que a requisição parte de uma conta ativa do modelo User. */
     private function authenticatedUser(Request $request): User
     {
         $user = $request->user();

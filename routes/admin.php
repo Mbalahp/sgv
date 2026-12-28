@@ -15,7 +15,7 @@ use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\SupplierController;
 use Illuminate\Support\Facades\Route;
 
-// Todas as rotas abaixo exigem sessão iniciada.
+// Todas as rotas administrativas exigem sessão e autorização por perfil.
 Route::prefix('admin')->middleware(['auth', 'permission'])->group(function () {
     // Rota do dashboard administrativo.
     Route::get('/', [IndexController::class, 'index'])->name('admin.dashboard');
@@ -39,6 +39,7 @@ Route::prefix('admin')->middleware(['auth', 'permission'])->group(function () {
     Route::get('clients/report', [ClientController::class, 'report'])->name('clients.report');
     // Rota para gerar o relatório PDF de vendas.
     Route::get('sales/report', [SaleController::class, 'report'])->name('sales.report');
+    // Aprovação e rejeição são ações de atualização do recurso fornecedor.
     Route::patch('suppliers/{supplier}/aprovar', [SupplierController::class, 'approve'])->name('suppliers.approve');
     Route::patch('suppliers/{supplier}/rejeitar', [SupplierController::class, 'reject'])->name('suppliers.reject');
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
@@ -49,7 +50,7 @@ Route::prefix('admin')->middleware(['auth', 'permission'])->group(function () {
     Route::get('clients/buscar-codigo', [ClientController::class, 'findByCode'])
         ->name('clients.findByCode');
 
-    // Recursos CRUD dos módulos administrativos.
+    // Recursos CRUD mantêm os nomes convencionais usados pelo middleware para mapear permissões.
     Route::resource('suppliers', SupplierController::class);
     Route::resource('products', ProductController::class);
     Route::resource('categories', CategoryController::class);
@@ -57,6 +58,7 @@ Route::prefix('admin')->middleware(['auth', 'permission'])->group(function () {
     Route::resource('clients', ClientController::class);
     Route::resource('employees', EmployeeController::class)->except(['show']);
     Route::resource('roles', RoleController::class)->except(['show']);
+    // O histórico é somente de leitura; não há endpoints para alterar entradas de auditoria.
     Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity_logs.index');
     Route::resource('sales', SaleController::class);
 });
