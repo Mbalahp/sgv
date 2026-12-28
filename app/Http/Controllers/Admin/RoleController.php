@@ -9,6 +9,7 @@ use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -40,6 +41,7 @@ class RoleController extends Controller
 
         return view('admin.roles.create.index', [
             'permissionGroups' => $permissionGroups,
+            'loginRoutes' => $this->availableLoginRoutes(),
             'role' => null,
         ]);
     }
@@ -53,9 +55,11 @@ class RoleController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
+        $loginRoutes = $this->availableLoginRoutes();
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('roles', 'name')],
             'description' => ['nullable', 'string', 'max:255'],
+            'login_route' => ['nullable', 'string', Rule::in(array_keys($loginRoutes))],
             'permissions' => ['sometimes', 'array'],
             'permissions.*' => ['required', 'string', Rule::in($this->permissionKeysFor($actor))],
         ]);
@@ -66,6 +70,7 @@ class RoleController extends Controller
                 'name' => $data['name'],
                 'description' => $data['description'] ?? null,
                 'permissions' => array_values(array_unique($data['permissions'] ?? [])),
+                'login_route' => $data['login_route'] ?? null,
             ]);
 
             $this->activityLogger->record(
@@ -73,7 +78,7 @@ class RoleController extends Controller
                 'roles.created',
                 "Perfil {$role->name} criado.",
                 $role,
-                ['permissions' => $role->permissions],
+                ['permissions' => $role->permissions, 'login_route' => $role->login_route],
             );
 
             return $role;
@@ -83,34 +88,61 @@ class RoleController extends Controller
     }
 
     /**
-     * Mostra um perfil editável, recusando o perfil protegido do sistema.
+     * Mostra o destino de login do perfil e as permissões que o ator pode gerir.
      *
-     * Também impede um gestor de editar um perfil que já contenha direitos
-     * acima dos seus, pois isso permitiria alterar permissões alheias.
+     * O perfil de sistema mantém nome e permissões protegidos; apenas o destino
+     * de login pode ser alterado.
      */
     public function edit(Request $request, Role $role): View
     {
-        abort_if($role->is_system, 403, 'O perfil de administrador do sistema não pode ser editado.');
-
         $actor = $this->authenticatedUser($request);
-        $permissionKeys = $this->permissionKeysFor($actor);
-        abort_if(array_diff($role->permissions ?? [], $permissionKeys) !== [], 403);
-        $permissionGroups = $this->permissionGroupsFor($actor);
+        $permissionGroups = [];
 
-        return view('admin.roles.edit.index', compact('permissionGroups', 'role'));
+        if (! $role->is_system) {
+            $permissionKeys = $this->permissionKeysFor($actor);
+            abort_if(array_diff($role->permissions ?? [], $permissionKeys) !== [], 403);
+            $permissionGroups = $this->permissionGroupsFor($actor);
+        }
+
+        return view('admin.roles.edit.index', [
+            'loginRoutes' => $this->availableLoginRoutes(),
+            'permissionGroups' => $permissionGroups,
+            'role' => $role,
+        ]);
     }
 
-    /** Atualiza nome, descrição e permissões, guardando a auditoria na mesma transação. */
+    /** Atualiza o destino de login e, em perfis comuns, nome, descrição e permissões. */
     public function update(Request $request, Role $role): RedirectResponse
     {
-        abort_if($role->is_system, 403, 'O perfil de administrador do sistema não pode ser editado.');
-
         $actor = $this->authenticatedUser($request);
+        $loginRoutes = $this->availableLoginRoutes();
+
+        if ($role->is_system) {
+            $data = $request->validate([
+                'login_route' => ['nullable', 'string', Rule::in(array_keys($loginRoutes))],
+            ]);
+
+            DB::transaction(function () use ($data, $request, $role): void {
+                $role->update(['login_route' => $data['login_route'] ?? null]);
+
+                $this->activityLogger->record(
+                    $request->user(),
+                    'roles.login_route.updated',
+                    "Destino de login do perfil {$role->name} atualizado.",
+                    $role,
+                    ['login_route' => $role->login_route],
+                );
+            });
+
+            return redirect()->route('roles.index')->with('success', 'Destino de login atualizado com sucesso.');
+        }
+
         $permissionKeys = $this->permissionKeysFor($actor);
         abort_if(array_diff($role->permissions ?? [], $permissionKeys) !== [], 403);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('roles', 'name')->ignore($role->id)],
             'description' => ['nullable', 'string', 'max:255'],
+            'login_route' => ['nullable', 'string', Rule::in(array_keys($loginRoutes))],
             'permissions' => ['sometimes', 'array'],
             'permissions.*' => ['required', 'string', Rule::in($permissionKeys)],
         ]);
@@ -120,6 +152,7 @@ class RoleController extends Controller
                 'name' => $data['name'],
                 'description' => $data['description'] ?? null,
                 'permissions' => array_values(array_unique($data['permissions'] ?? [])),
+                'login_route' => $data['login_route'] ?? null,
             ]);
 
             $this->activityLogger->record(
@@ -127,7 +160,7 @@ class RoleController extends Controller
                 'roles.updated',
                 "Perfil {$role->name} atualizado.",
                 $role,
-                ['permissions' => $role->permissions],
+                ['permissions' => $role->permissions, 'login_route' => $role->login_route],
             );
         });
 
@@ -222,6 +255,30 @@ class RoleController extends Controller
         }
 
         return $groups;
+    }
+
+    /**
+     * Lists named, static GET routes that can be used as post-login destinations.
+     *
+     * @return array<string, string>
+     */
+    private function availableLoginRoutes(): array
+    {
+        $routes = [];
+
+        foreach (Route::getRoutes()->getRoutes() as $route) {
+            $name = $route->getName();
+
+            if ($name !== null
+                && in_array('GET', $route->methods(), true)
+                && ! str_contains($route->uri(), '{')) {
+                $routes[$name] = $route->uri();
+            }
+        }
+
+        ksort($routes);
+
+        return $routes;
     }
 
     /** Garante que a requisição parte de uma conta ativa do modelo User. */

@@ -38,6 +38,18 @@
                             <input id="role-description" name="description" class="form-control"
                                 value="{{ old('description') }}" maxlength="255">
                         </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="login-route" class="form-label">Rota após iniciar sessão</label>
+                            <select id="login-route" name="login_route" class="form-select">
+                                <option value="">Destino padrão do Fortify</option>
+                                @foreach ($loginRoutes as $routeName => $uri)
+                                    <option value="{{ $routeName }}" @selected(old('login_route') === $routeName)>
+                                        {{ $routeName }} — /{{ ltrim($uri, '/') }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted">Escolha uma rota GET sem parâmetros que este perfil possa acessar.</small>
+                        </div>
                     </div>
 
                     <h5 class="mb-3">Permissões por módulo</h5>

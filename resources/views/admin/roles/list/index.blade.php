@@ -53,10 +53,11 @@
                                     {{-- Para perfis comuns, o valor é a quantidade de chaves gravadas no JSON. --}}
                                     <td>{{ $role->is_system ? 'Todas' : count($role->permissions ?? []) }}</td>
                                     <td class="text-end">
-                                        {{-- O perfil Administrador não pode ser editado pelo CRUD. --}}
-                                        @if (! $role->is_system && auth()->user()->hasPermission('roles.update'))
+                                        @if (auth()->user()->hasPermission('roles.update'))
                                             <a href="{{ route('roles.edit', $role) }}"
-                                                class="btn btn-sm btn-outline-primary">Editar</a>
+                                                class="btn btn-sm btn-outline-primary">
+                                                {{ $role->is_system ? 'Destino de login' : 'Editar' }}
+                                            </a>
                                         @endif
                                         {{-- Só perfis sem contas podem ser apagados; o controlador repete a validação. --}}
                                         @if (! $role->is_system && $role->users_count === 0
