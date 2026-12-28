@@ -9,18 +9,6 @@
                 <h6>Será criada uma conta de acesso com o perfil seleccionado</h6>
             </div>
         </div>
-
-        {{-- Erros de validação são apresentados em conjunto para que nenhum campo fique sem feedback. --}}
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         {{-- O formulário envia os dados ao endpoint administrativo protegido por CSRF. --}}
         <form action="{{ route('employees.store') }}" method="POST">
             @csrf
@@ -73,7 +61,7 @@
                             <label for="employee-gender" class="form-label">Género</label>
                             <select id="employee-gender" name="gender" class="form-select" required>
                                 <option value="">Seleccione</option>
-                                @foreach (['Feminino', 'Masculino', 'Outro'] as $gender)
+                                @foreach (['Feminino', 'Masculino'] as $gender)
                                     {{-- O valor submetido é também o texto mostrado no seletor. --}}
                                     <option value="{{ $gender }}" @selected(old('gender') === $gender)>
                                         {{ $gender }}
@@ -109,7 +97,6 @@
                 </div>
                 {{-- Cancelar volta à listagem; submeter cria o registo e gera o código automaticamente. --}}
                 <div class="card-footer d-flex justify-content-end gap-2">
-                    <a href="{{ route('employees.index') }}" class="btn btn-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Criar funcionário</button>
                 </div>
             </div>

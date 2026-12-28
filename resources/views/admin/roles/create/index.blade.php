@@ -9,18 +9,6 @@
                 <h6>Escolha as permissões necessárias para este perfil</h6>
             </div>
         </div>
-
-        {{-- Os erros incluem nome duplicado e chaves de permissões fora do catálogo autorizado. --}}
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         {{-- POST cria o perfil; o token CSRF protege a submissão do formulário. --}}
         <form action="{{ route('roles.store') }}" method="POST">
             @csrf
@@ -37,18 +25,6 @@
                             <label for="role-description" class="form-label">Descrição</label>
                             <input id="role-description" name="description" class="form-control"
                                 value="{{ old('description') }}" maxlength="255">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="login-route" class="form-label">Rota após iniciar sessão</label>
-                            <select id="login-route" name="login_route" class="form-select">
-                                <option value="">Destino padrão do Fortify</option>
-                                @foreach ($loginRoutes as $routeName => $uri)
-                                    <option value="{{ $routeName }}" @selected(old('login_route') === $routeName)>
-                                        {{ $routeName }} — /{{ ltrim($uri, '/') }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <small class="text-muted">Escolha uma rota GET sem parâmetros que este perfil possa acessar.</small>
                         </div>
                     </div>
 
@@ -81,7 +57,6 @@
                 </div>
                 {{-- Volta sem gravar ou envia o novo perfil com as permissões marcadas. --}}
                 <div class="card-footer d-flex justify-content-end gap-2">
-                    <a href="{{ route('roles.index') }}" class="btn btn-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Criar perfil</button>
                 </div>
             </div>

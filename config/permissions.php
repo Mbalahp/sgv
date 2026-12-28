@@ -15,7 +15,7 @@ return [
         'view' => 'Ver funcionários',
         'create' => 'Criar funcionários',
         'update' => 'Editar funcionários',
-        'delete' => 'Desativar funcionários',
+        'delete' => 'Apagar funcionários',
     ],
     'roles' => [
         'view' => 'Ver perfis de acesso',

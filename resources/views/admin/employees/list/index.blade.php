@@ -14,15 +14,6 @@
                 </a>
             @endif
         </div>
-
-        {{-- Mensagens de sessão confirmam ações concluídas ou explicam recusas do controlador. --}}
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
-
         {{-- A pesquisa é enviada por GET para manter o termo na URL e permitir partilha do filtro. --}}
         <div class="card">
             <div class="card-header">
@@ -72,13 +63,14 @@
                                             <a href="{{ route('employees.edit', $employee) }}"
                                                 class="btn btn-sm btn-outline-primary">Editar</a>
                                         @endif
-                                        {{-- A desativação preserva o histórico e impede novos logins sem apagar o registo. --}}
-                                        @if ($employee->user?->is_active && auth()->user()->hasPermission('employees.delete'))
+                                        {{-- Apaga o funcionário e a conta associada; as vendas mantêm o código histórico. --}}
+                                        @if (auth()->user()->hasPermission('employees.delete'))
                                             <form action="{{ route('employees.destroy', $employee) }}" method="POST"
-                                                class="d-inline" onsubmit="return confirm('Desativar este funcionário?')">
+                                                class="d-inline"
+                                                onsubmit="return confirm('Apagar permanentemente este funcionário e a conta de acesso associada? As vendas históricas serão mantidas.')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-outline-danger">Desativar</button>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Apagar</button>
                                             </form>
                                         @endif
                                     </td>

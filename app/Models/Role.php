@@ -18,7 +18,6 @@ class Role extends Model
         'name',
         'description',
         'permissions',
-        'login_route',
     ];
 
     /**

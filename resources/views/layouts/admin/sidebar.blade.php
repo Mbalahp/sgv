@@ -102,38 +102,39 @@
                                 </a>
                             </li>
                         @endif
-                         </ul>
-                        <li class="submenu-open">
-                            <h6 class="submenu-hdr">Vendas</h6>
-                            <ul>
-                                @if (auth()->user()->hasPermission('sales.view'))
-                                    {{-- A listagem inclui criação e histórico; sem view, oferece apenas nova venda. --}}
-                                    <li>
-                                        <a href="{{ route('sales.index') }}"
-                                            class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
-                                            <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
-                                        </a>
-                                    </li>
-                                @elseif (auth()->user()->hasPermission('sales.create'))
-                                    <li>
-                                        <a href="{{ route('sales.create') }}"
-                                            class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
-                                            <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
-                                        </a>
-                                    </li>
-                                @endif
-                                @if (auth()->user()->hasPermission('orders.view'))
-                                    {{-- A rota ativa cobre a lista e as operações de detalhe/atualização da encomenda. --}}
-                                    <li>
-                                        <a href="{{ route('orders.index') }}"
-                                            class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
-                                            <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
-                                        </a>
-                                    </li>
-                                @endif
-                            </ul>
-                        </li>
                     </ul>
+                </li>
+                <li class="submenu-open">
+                    <h6 class="submenu-hdr">Vendas</h6>
+                    <ul>
+                        @if (auth()->user()->hasPermission('sales.view'))
+                            {{-- A listagem inclui criação e histórico; sem view, oferece apenas nova venda. --}}
+                            <li>
+                                <a href="{{ route('sales.index') }}"
+                                    class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
+                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
+                                </a>
+                            </li>
+                        @elseif (auth()->user()->hasPermission('sales.create'))
+                            <li>
+                                <a href="{{ route('sales.create') }}"
+                                    class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
+                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if (auth()->user()->hasPermission('orders.view'))
+                            {{-- A rota ativa cobre a lista e as operações de detalhe/atualização da encomenda. --}}
+                            <li>
+                                <a href="{{ route('orders.index') }}"
+                                    class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
+                                    <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </li>
+            </ul>
         </div>
     </div>
 </div>

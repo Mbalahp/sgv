@@ -25,13 +25,14 @@ class EnsureUserHasPermission
         // Rotas administrativas sem utilizador ou sem nome conhecido falham fechadas.
         abort_unless($user && $routeName, 403);
 
-        $permission = $this->permissionForRoute($routeName);
+        $permission = $this->permissionForRouteName($routeName);
+        abort_unless($permission !== null, 403);
         abort_unless($user->hasPermission($permission), 403);
 
         return $next($request);
     }
 
-    private function permissionForRoute(string $routeName): string
+    public function permissionForRouteName(string $routeName): ?string
     {
         // As duas rotas do painel pertencem ao módulo dashboard, embora tenham nomes diferentes.
         if (in_array($routeName, ['admin.dashboard', 'admin.dashboard.chart-data'], true)) {
@@ -49,8 +50,10 @@ class EnsureUserHasPermission
             default => '',
         };
 
-        // Rotas ainda não incluídas no catálogo são negadas em vez de abertas por omissão.
-        abort_unless($action !== '' && array_key_exists($action, config("permissions.{$resource}", [])), 403);
+        // Rotas ainda não incluídas no catálogo não recebem uma permissão.
+        if ($action === '' || ! array_key_exists($action, config("permissions.{$resource}", []))) {
+            return null;
+        }
 
         return "{$resource}.{$action}";
     }

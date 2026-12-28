@@ -247,11 +247,6 @@
                             <p class="mt-3 mb-0"><strong>Observações:</strong> {{ $sale->notes }}</p>
                         @endif
 
-                        <div class="d-flex justify-content-between mt-5">
-                            <div class="assinatura">O vendedor</div>
-                            <div class="assinatura">O cliente</div>
-                        </div>
-
                         <p class="text-center small mt-4 mb-0">
                             Obrigado pela preferência! · Documento de demonstração, sem validade fiscal.
                         </p>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Models\Role;
+use App\Models\Sale;
 use App\Models\User;
 use App\Services\ActivityLogger;
 use Illuminate\Database\Eloquent\Collection;
@@ -260,44 +261,59 @@ class EmployeeController extends Controller
     }
 
     /**
-     * Desativa a conta sem apagar o funcionário, preservando o histórico de vendas.
+     * Apaga o funcionário e a respetiva conta, mantendo as referências históricas das vendas.
      */
     public function destroy(Request $request, Employee $employee): RedirectResponse
     {
         $actor = $this->authenticatedUser($request);
         $employee->load('user.role');
-        abort_unless($employee->user, 409, 'Este funcionário ainda não tem uma conta de acesso associada.');
-
         $user = $employee->user;
 
-        if ($user->role?->is_system && ! $actor->role?->is_system) {
-            return back()->with('error', 'A conta de administrador do sistema não pode ser desativada por este perfil.');
-        }
+        if ($user) {
+            if ($user->role?->is_system && ! $actor->role?->is_system) {
+                return back()->with('error', 'A conta de administrador do sistema não pode ser apagada por este perfil.');
+            }
 
-        if ($user->is($request->user())) {
-            return back()->with('error', 'Não pode desativar a sua própria conta.');
-        }
+            if ($user->is($actor)) {
+                return back()->with('error', 'Não pode apagar a sua própria conta.');
+            }
 
-        if ($user->role?->is_system && User::query()
-            ->where('role_id', $user->role_id)
-            ->where('is_active', true)
-            ->count() <= 1) {
-            return back()->with('error', 'O último administrador ativo não pode ser desativado.');
+            if ($user->role?->is_system && $user->is_active && User::query()
+                ->where('role_id', $user->role_id)
+                ->where('is_active', true)
+                ->count() <= 1) {
+                return back()->with('error', 'O último administrador ativo não pode ser apagado.');
+            }
         }
 
         DB::transaction(function () use ($employee, $request, $user): void {
-            $user->is_active = false;
-            $user->save();
+            Sale::query()
+                ->where('employee_id', $employee->id)
+                ->whereNull('employee_code')
+                ->update(['employee_code' => $employee->code]);
 
             $this->activityLogger->record(
                 $request->user(),
-                'employees.deactivated',
-                "Funcionário {$employee->name} ({$employee->code}) desativado.",
+                'employees.deleted',
+                "Funcionário {$employee->name} ({$employee->code}) apagado permanentemente.",
                 $employee,
+                ['employee_code' => $employee->code],
             );
+
+            if ($user) {
+                if (config('session.driver') === 'database') {
+                    DB::table(config('session.table', 'sessions'))
+                        ->where('user_id', $user->id)
+                        ->delete();
+                }
+
+                $user->delete();
+            }
+
+            $employee->delete();
         });
 
-        return redirect()->route('employees.index')->with('success', 'Funcionário desativado com sucesso.');
+        return redirect()->route('employees.index')->with('success', 'Funcionário apagado permanentemente.');
     }
 
     /**

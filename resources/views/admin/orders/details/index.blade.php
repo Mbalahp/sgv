@@ -91,7 +91,6 @@
                         </tfoot>
                     </table>
                 </div>
-                <a href="{{ route('orders.index') }}" class="btn btn-secondary">Voltar às encomendas</a>
             </div>
         </div>
     </div>

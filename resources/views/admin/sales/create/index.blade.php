@@ -15,13 +15,6 @@
             @if ($sale)
                 @method('PUT')
             @endif
-            @if ($errors->any())
-                <div class="alert alert-danger" role="alert">
-                    @foreach ($errors->all() as $error)
-                        <div>{{ $error }}</div>
-                    @endforeach
-                </div>
-            @endif
             <div class="card">
                 <div class="card-body">
                     <div class="row">
@@ -138,7 +131,6 @@
                 </div>
                 {{-- Cancelar abandona a operação; submeter confirma a venda depois da validação do servidor. --}}
                 <div class="card-footer d-flex justify-content-end gap-2">
-                    <a href="{{ route('sales.index') }}" class="btn btn-secondary">Cancelar</a>
                     <button type="submit"
                         class="btn btn-primary">{{ $sale ? 'Guardar alterações' : 'Registar venda' }}</button>
                 </div>

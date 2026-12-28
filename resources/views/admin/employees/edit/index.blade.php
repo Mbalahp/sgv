@@ -104,7 +104,6 @@
                 </div>
                 {{-- O utilizador pode cancelar ou gravar os dados e o estado atualizados. --}}
                 <div class="card-footer d-flex justify-content-end gap-2">
-                    <a href="{{ route('employees.index') }}" class="btn btn-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Guardar alterações</button>
                 </div>
             </div>

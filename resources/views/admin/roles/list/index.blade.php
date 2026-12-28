@@ -14,15 +14,6 @@
                 </a>
             @endif
         </div>
-
-        {{-- Apresenta confirmações e erros devolvidos pelas operações de perfil. --}}
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
-
         {{-- A tabela resume perfis, utilização, número de permissões e ações permitidas. --}}
         <div class="card">
             <div class="card-body p-0">
@@ -53,11 +44,9 @@
                                     {{-- Para perfis comuns, o valor é a quantidade de chaves gravadas no JSON. --}}
                                     <td>{{ $role->is_system ? 'Todas' : count($role->permissions ?? []) }}</td>
                                     <td class="text-end">
-                                        @if (auth()->user()->hasPermission('roles.update'))
+                                        @if (! $role->is_system && auth()->user()->hasPermission('roles.update'))
                                             <a href="{{ route('roles.edit', $role) }}"
-                                                class="btn btn-sm btn-outline-primary">
-                                                {{ $role->is_system ? 'Destino de login' : 'Editar' }}
-                                            </a>
+                                                class="btn btn-sm btn-outline-primary">Editar</a>
                                         @endif
                                         {{-- Só perfis sem contas podem ser apagados; o controlador repete a validação. --}}
                                         @if (! $role->is_system && $role->users_count === 0
