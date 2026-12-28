@@ -209,6 +209,7 @@ class ProductController extends Controller
             'purchasePrice' => ['required', 'numeric', 'min:0'],
             'sellingPrice' => ['required', 'numeric', 'min:0'],
             // Campos opcionais: "nullable" permite deixá-los vazios.
+<<<<<<< HEAD
             'quantity' => [
                 'nullable', 'numeric', 'min:0',
                 // Estas unidades só aceitam números inteiros.
@@ -216,6 +217,9 @@ class ProductController extends Controller
             ],
             // A unidade tem de ser uma das definidas no model Product.
             'unit' => ['required', Rule::in(array_keys(Product::UNIDADES))],
+=======
+            'quantity' => ['nullable', 'integer', 'min:0'],
+>>>>>>> bc08076e80303926f3b5d48031eee33265efefee
             'brand' => ['nullable', 'string', 'max:255'],
             'manufacturingDate' => ['nullable', 'date'],
             'expirationDate' => ['nullable', 'date'],

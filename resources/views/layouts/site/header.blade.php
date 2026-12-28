@@ -21,7 +21,19 @@
                     </svg>
                 </button>
             </form>
+<<<<<<< HEAD
            
+=======
+            <div class="header-actions">
+                <a class="hact" href="">
+                    <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21a8 8 0 0 1 16 0"></path>
+                    </svg>
+                    <span class="hact-txt">Conta</span>
+                </a>
+            </div>
+>>>>>>> bc08076e80303926f3b5d48031eee33265efefee
             <div class="header-actions" style="margin-left:auto; justify-self:end;">
                 <a target="_blank"  class="btn-bz btn-gold btn-sm" href="{{ url('register') }}"
                     title="Registe a sua empresa como fornecedor">
