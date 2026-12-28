@@ -80,7 +80,7 @@
                     <div class="col-md-2">
                         <p class="text-dark mb-2 fw-semibold">Itens</p>
                         <div>
-                            <p class="mb-1">Linhas: <span class="text-dark">{{ $sale->items->count() }}</span></p>
+                            <p class="mb-1">Quantidade: <span class="text-dark">{{ $sale->items->count() }}</span></p>
                             <p class="mb-1">Unidades: <span class="text-dark">{{ $sale->items->sum('quantity') }}</span></p>
                         </div>
                     </div>
