@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="{{ asset('build/assets/css/animate.css') }}">
 
     <!-- Tabler Icon CSS -->
-    <link rel="preload" href="{{ asset('build/assets/plugins/tabler-icons/fonts/tabler-icons.woff2?v3.34.0') }}"
+    <link rel="preload" href="{{ asset('build/assets/plugins/tabler-icons/fonts/tabler-icons.woff2') }}"
         as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('build/assets/plugins/tabler-icons/tabler-icons.min.css') }}">
 
