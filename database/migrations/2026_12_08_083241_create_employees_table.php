@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('gender');
             $table->string('email');
             $table->string('code')->unique()->nullable();
+            $table->foreignId('user_id')->nullable()->unique()->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }

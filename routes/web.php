@@ -21,7 +21,8 @@ Route::get('/registerForn', [HomeController::class, 'registerForn'])->name('regi
 
 // Pedido de fornecedor, ficha de registo e consulta.
 Route::post('/pedidoFornecedor', [SupplierController::class, 'storeRequest'])
-    ->middleware('throttle:5,1');
+    ->middleware('throttle:5,1')
+    ->name('supplier.request');
 Route::get('/ficha/{code}', [SupplierController::class, 'sheet'])
     ->middleware('throttle:20,1')
     ->name('supplier.sheet');

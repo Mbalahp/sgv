@@ -209,7 +209,6 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-12">
-                                        <a href="{{ route('products.index') }}" class="btn btn-secondary me-2">Cancelar</a>
                                         <button type="submit" class="btn btn-primary">
                                             Salvar alterações
                                         </button>

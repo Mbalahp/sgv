@@ -32,7 +32,6 @@
                         <p class="text-dark mb-2 fw-semibold">Fornecedor</p>
                         <div>
                             <h4 class="mb-1">{{ $supplier->name }}</h4>
-                            <p class="mb-1">Tipo de produto fornecido: <span class="text-dark">{{ $supplier->productType ?: 'N/A' }}</span></p>
                             <p class="mb-1">Endereço: <span class="text-dark">{{ $supplier->address ?: 'N/A' }}</span></p>
                         </div>
                     </div>

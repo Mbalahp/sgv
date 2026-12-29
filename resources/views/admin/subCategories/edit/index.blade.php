@@ -59,7 +59,6 @@
                     </div>
                 </div>
                 <div class="card-footer d-flex justify-content-end">
-                    <a href="{{ route('subcategories.index') }}" class="btn btn-secondary me-2">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Salvar alterações</button>
                 </div>
             </div>

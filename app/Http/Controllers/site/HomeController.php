@@ -29,7 +29,7 @@ class HomeController extends Controller
     }
 
     /** Abre o formulário público para candidatura de fornecedor. */
-    public function resgiterForn()
+    public function registerForn()
     {
         return view('site.register.index');
     }

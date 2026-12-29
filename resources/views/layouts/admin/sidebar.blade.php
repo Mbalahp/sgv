@@ -58,82 +58,92 @@
                         </ul>
                     </li>
                 @endif
-                {{-- Agrupa os módulos de gestão; os itens individuais continuam protegidos por permissão. --}}
-                <li class="submenu-open">
-                    <h6 class="submenu-hdr">Gestão</h6>
-                    <ul>
-                        @if (auth()->user()->hasPermission('suppliers.view'))
-                            <li>
-                                <a href="{{ route('suppliers.index') }}"
-                                    class="{{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
-                                    <i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedores</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('clients.view'))
-                            <li>
-                                <a href="{{ route('clients.index') }}"
-                                    class="{{ request()->routeIs('clients.*') ? 'active' : '' }}">
-                                    <i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('employees.view'))
-                            <li>
-                                <a href="{{ route('employees.index') }}"
-                                    class="{{ request()->routeIs('employees.*') ? 'active' : '' }}">
-                                    <i class="ti ti-user fs-16 me-2"></i><span>Funcionários</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('roles.view'))
-                            <li>
-                                <a href="{{ route('roles.index') }}"
-                                    class="{{ request()->routeIs('roles.*') ? 'active' : '' }}">
-                                    <i class="ti ti-shield-check fs-16 me-2"></i><span>Perfis de acesso</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('activity_logs.view'))
-                            <li>
-                                <a href="{{ route('activity_logs.index') }}"
-                                    class="{{ request()->routeIs('activity_logs.*') ? 'active' : '' }}">
-                                    <i class="ti ti-history fs-16 me-2"></i><span>Atividades</span>
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-                <li class="submenu-open">
-                    <h6 class="submenu-hdr">Vendas</h6>
-                    <ul>
-                        @if (auth()->user()->hasPermission('sales.view'))
-                            {{-- A listagem inclui criação e histórico; sem view, oferece apenas nova venda. --}}
-                            <li>
-                                <a href="{{ route('sales.index') }}"
-                                    class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
-                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
-                                </a>
-                            </li>
-                        @elseif (auth()->user()->hasPermission('sales.create'))
-                            <li>
-                                <a href="{{ route('sales.create') }}"
-                                    class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
-                                    <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
-                                </a>
-                            </li>
-                        @endif
-                        @if (auth()->user()->hasPermission('orders.view'))
-                            {{-- A rota ativa cobre a lista e as operações de detalhe/atualização da encomenda. --}}
-                            <li>
-                                <a href="{{ route('orders.index') }}"
-                                    class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
-                                    <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
+                @if (auth()->user()->hasPermission('suppliers.view') ||
+                        auth()->user()->hasPermission('clients.view') ||
+                        auth()->user()->hasPermission('employees.view') ||
+                        auth()->user()->hasPermission('roles.view') ||
+                        auth()->user()->hasPermission('activity_logs.view'))
+                    {{-- Agrupa os módulos de gestão; os itens individuais continuam protegidos por permissão. --}}
+                    <li class="submenu-open">
+                        <h6 class="submenu-hdr">Gestão</h6>
+                        <ul>
+                            @if (auth()->user()->hasPermission('suppliers.view'))
+                                <li>
+                                    <a href="{{ route('suppliers.index') }}"
+                                        class="{{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+                                        <i class="ti ti-user-dollar fs-16 me-2"></i><span>Fornecedores</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->hasPermission('clients.view'))
+                                <li>
+                                    <a href="{{ route('clients.index') }}"
+                                        class="{{ request()->routeIs('clients.*') ? 'active' : '' }}">
+                                        <i class="ti ti-users-group fs-16 me-2"></i><span>Clientes</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->hasPermission('employees.view'))
+                                <li>
+                                    <a href="{{ route('employees.index') }}"
+                                        class="{{ request()->routeIs('employees.*') ? 'active' : '' }}">
+                                        <i class="ti ti-user fs-16 me-2"></i><span>Funcionários</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->hasPermission('roles.view'))
+                                <li>
+                                    <a href="{{ route('roles.index') }}"
+                                        class="{{ request()->routeIs('roles.*') ? 'active' : '' }}">
+                                        <i class="ti ti-shield-check fs-16 me-2"></i><span>Perfis de acesso</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->hasPermission('activity_logs.view'))
+                                <li>
+                                    <a href="{{ route('activity_logs.index') }}"
+                                        class="{{ request()->routeIs('activity_logs.*') ? 'active' : '' }}">
+                                        <i class="ti ti-history fs-16 me-2"></i><span>Atividades</span>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
+                @if (auth()->user()->hasPermission('sales.view') ||
+                        auth()->user()->hasPermission('sales.create') ||
+                        auth()->user()->hasPermission('orders.view'))
+                    <li class="submenu-open">
+                        <h6 class="submenu-hdr">Vendas</h6>
+                        <ul>
+                            @if (auth()->user()->hasPermission('sales.view'))
+                                {{-- A listagem inclui criação e histórico; sem view, oferece apenas nova venda. --}}
+                                <li>
+                                    <a href="{{ route('sales.index') }}"
+                                        class="{{ request()->routeIs('sales.*') ? 'active' : '' }}">
+                                        <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Vendas</span>
+                                    </a>
+                                </li>
+                            @elseif (auth()->user()->hasPermission('sales.create'))
+                                <li>
+                                    <a href="{{ route('sales.create') }}"
+                                        class="{{ request()->routeIs('sales.create') ? 'active' : '' }}">
+                                        <i class="ti ti-receipt-refund fs-16 me-2"></i><span>Nova venda</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (auth()->user()->hasPermission('orders.view'))
+                                {{-- A rota ativa cobre a lista e as operações de detalhe/atualização da encomenda. --}}
+                                <li>
+                                    <a href="{{ route('orders.index') }}"
+                                        class="{{ request()->routeIs('orders.index', 'orders.show', 'orders.update') ? 'active' : '' }}">
+                                        <i class="ti ti-package fs-16 me-2"></i><span>Encomendas online</span>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
             </ul>
         </div>
     </div>

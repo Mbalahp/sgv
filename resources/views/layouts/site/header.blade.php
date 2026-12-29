@@ -34,7 +34,7 @@
                         <span class="count">{{ array_sum(session('cart', [])) }}</span>
                     @endif
                 </a>
-                <a target="_blank"  class="btn-bz btn-gold btn-sm" href="{{ url('register') }}"
+                <a target="_blank" class="btn-bz btn-gold btn-sm" href="{{ route('registerForn') }}"
                     title="Registe a sua empresa como fornecedor">
                     <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 9l1-5h16l1 5"></path>

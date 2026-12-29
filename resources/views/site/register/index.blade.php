@@ -16,7 +16,7 @@
 
         <div class="contact-layout">
             <section class="panel" aria-labelledby="supplierTitle">
-                <form method="POST" action="{{ url('/pedidoFornecedor') }}">
+                <form method="POST" action="{{ route('supplier.request') }}">
                     @csrf
                     <div class="form-grid">
                         <div class="field">
@@ -71,11 +71,9 @@
 
                         <div class="field full">
                             <label for="message">Mensagem (opcional)</label>
-                            <textarea class="form-control @error('message') is-invalid @enderror" id="message" name="message"
-                                rows="6" placeholder="Fale-nos um pouco sobre a sua empresa e os seus produtos">{{ old('message') }}</textarea>
-                            @error('message')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <textarea class="form-control" id="message" name="message"
+                                rows="6" maxlength="5000"
+                                placeholder="Fale-nos um pouco sobre a sua empresa e os seus produtos">{{ old('message') }}</textarea>
                         </div>
                     </div>
 

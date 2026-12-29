@@ -366,16 +366,14 @@ class IndexController extends Controller
         // ===== Filtro de pesquisa =====
         $search = $filters['search'] ?? '';
         if ($search !== '') {
-            // Procura o texto em 4 sítios: nome do produto, nome do fornecedor,
-            // tipo de produto do fornecedor e nome da categoria.
+            // Procura o texto no nome do produto, fornecedor ou categoria.
             // O where com função agrupa estas opções entre parênteses, para o OR
             // não se misturar com os outros filtros.
             // orWhereHas = "ou existe uma relação que cumpra esta condição".
             $productsQuery->where(function (Builder $query) use ($search): void {
                 $query->where('name', 'like', "%{$search}%")
                     ->orWhereHas('supplier', function (Builder $supplierQuery) use ($search): void {
-                        $supplierQuery->where('name', 'like', "%{$search}%")
-                            ->orWhere('productType', 'like', "%{$search}%");
+                        $supplierQuery->where('name', 'like', "%{$search}%");
                     })
                     ->orWhereHas('category', function (Builder $categoryQuery) use ($search): void {
                         $categoryQuery->where('name', 'like', "%{$search}%");

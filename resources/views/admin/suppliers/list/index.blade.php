@@ -42,7 +42,6 @@
                                     </label>
                                 </th>
                                 <th>Nome do Fornecedor</th>
-                                <th>Tipo de produto</th>
                                 <th>Email</th>
                                 <th>Estado</th>
                                 <th class="no-sort"></th>
@@ -62,7 +61,6 @@
                                             <a href="{{ route('suppliers.show', $item) }}">{{ $item->name }}</a>
                                         </div>
                                     </td>
-                                    <td>{{ $item->produtType }}</td>
                                     <td>{{ $item->email }}</td>
                                     <td>
                                         @if ($item->status === 'pendente')

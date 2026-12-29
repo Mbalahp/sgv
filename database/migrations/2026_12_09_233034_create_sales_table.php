@@ -15,6 +15,8 @@ return new class extends Migration
 
             $table->id();
             $table->foreignId('client_id')->nullable()->constrained('clients')->nullOnDelete();
+            $table->foreignId('employee_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('employee_code')->nullable();
             $table->date('saleDate');
             $table->decimal('total', 12, 2);
             $table->decimal('amountPaid', 12, 2)->default(0);

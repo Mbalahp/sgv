@@ -65,10 +65,6 @@
                                     <td data-label="Detalhe">{{ $supplier->address }}</td>
                                 </tr>
                                 <tr>
-                                    <td data-label="Campo">Tipo de produto</td>
-                                    <td data-label="Detalhe">{{ $supplier->productType }}</td>
-                                </tr>
-                                <tr>
                                     <td data-label="Campo">Data do pedido</td>
                                     <td data-label="Detalhe">{{ $supplier->created_at->format('d/m/Y H:i') }}</td>
                                 </tr>
@@ -79,7 +75,7 @@
                     <div class="panel cart-empty">
                         <h2 class="panel-title">Nenhum pedido seleccionado</h2>
                         <p>Introduza o código que consta na sua ficha de registo para ver a resposta.</p>
-                        <a class="btn-bz btn-gold" href="{{ route('register') }}">Fazer um pedido de fornecedor</a>
+                        <a class="btn-bz btn-gold" href="{{ route('registerForn') }}">Fazer um pedido de fornecedor</a>
                     </div>
                 @endisset
             </section>

@@ -218,7 +218,6 @@
                 <div class="row"><span>NIF</span><b>{{ $supplier->nif }}</b></div>
                 <div class="row"><span>Telefone</span><b>{{ $supplier->phone }}</b></div>
                 <div class="row"><span>Email</span><b>{{ $supplier->email }}</b></div>
-                <div class="row"><span>Produto</span><b>{{ $supplier->productType }}</b></div>
                 <div class="row"><span>Endereço</span><b>{{ $supplier->address }}</b></div>
                 <div class="row">
                     <span>Estado</span>
