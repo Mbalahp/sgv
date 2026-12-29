@@ -29,6 +29,10 @@ In addition, [Laracasts](https://laracasts.com) contains thousands of video tuto
 
 You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
+## Initial administrator
+
+Public registration is disabled. For local development, create the first administrator in a browser at `http://127.0.0.1:8000/setup`. This one-time page is limited to localhost and closes after the first active administrator is created. Sign in at `/login`.
+
 ## Agentic Development
 
 Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:

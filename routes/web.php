@@ -1,11 +1,16 @@
 <?php
 
 use App\Http\Controllers\Admin\SupplierController;
+use App\Http\Controllers\InitialAdministratorController;
 use App\Http\Controllers\site\HomeController;
 use App\Http\Controllers\site\OrderController;
 use Illuminate\Support\Facades\Route;
 
 // Páginas públicas.
+Route::get('/setup', [InitialAdministratorController::class, 'create'])->name('setup.admin');
+Route::post('/setup', [InitialAdministratorController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('setup.admin.store');
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/home', [HomeController::class, 'home'])->name('site.home');
 Route::get('/carrinho', [OrderController::class, 'cart'])->name('cart.index');
