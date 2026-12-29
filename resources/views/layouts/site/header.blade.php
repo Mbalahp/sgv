@@ -12,7 +12,7 @@
             <form class="searchbar" role="search" onsubmit="return false;">
                 <label class="visually-hidden" for="searchInput">Pesquisar produtos</label>
                 <input id="searchInput" type="search"
-                    placeholder="Pesquise mais de 40 000 produtos — experimente &quot;auriculares sem fios&quot;"
+                    placeholder="Pesquise"
                     autocomplete="off">
                 <button class="search-btn" type="submit" aria-label="Pesquisar">
                     <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true">

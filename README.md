@@ -31,13 +31,7 @@ You can also watch bite-sized lessons with real-world projects on [Laravel Learn
 
 ## Initial administrator
 
-Public registration is disabled. After running the migrations, create the first administrator from an interactive terminal:
-
-```bash
-php artisan app:create-admin
-```
-
-The command prompts for the administrator's name, email, and password. Sign in at `/login`; to register sales, associate the account with an employee in the administration panel.
+Public registration is disabled. For local development, create the first administrator in a browser at `http://127.0.0.1:8000/setup`. This one-time page is limited to localhost and closes after the first active administrator is created. Sign in at `/login`; to register sales, associate the account with an employee in the administration panel.
 
 ## Agentic Development
 

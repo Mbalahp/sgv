@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base target="_blank">
     <title>@yield('title')</title>
     <meta name="description" content="Loja online multi-categoria.">
     <meta name="theme-color" content="#0d5c63">

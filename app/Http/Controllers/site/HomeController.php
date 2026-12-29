@@ -19,7 +19,15 @@ class HomeController extends Controller
             ->orderBy('name')
             ->paginate(12);
 
-        return view('site.home.index', compact('products'));
+        return view('site.home.dashboard.index', compact('products'));
+    }
+
+    /** Mostra os dados reais do produto identificado pelo código da loja. */
+    public function show(Product $product): View
+    {
+        $product->load(['category', 'subcategory']);
+
+        return view('site.home.show.index', compact('product'));
     }
 
     /** Apresenta a página pública de consulta do estado do pedido de fornecedor. */

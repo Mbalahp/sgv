@@ -198,12 +198,14 @@
                 @forelse ($products as $product)
                     <article class="pcard" data-price="{{ $product->sellingPrice }}">
                         <div class="pframe">
-                            @if ($product->imagePath)
-                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
-                                    alt="{{ $product->name }}" loading="lazy">
-                            @else
-                                <span class="pbadge">Sem imagem</span>
-                            @endif
+                            <a href="{{ route('site.show', $product) }}" aria-label="Ver {{ $product->name }}" target="_blank">
+                                @if ($product->imagePath)
+                                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
+                                        alt="{{ $product->name }}" loading="lazy">
+                                @else
+                                    <span class="pbadge">Sem imagem</span>
+                                @endif
+                            </a>
                             @if ($product->quantity > 0)
                                 <div class="pbadges">
                                     <span class="tag tag-teal">Disponível</span>
@@ -217,7 +219,7 @@
                         <div class="pbody">
                             <span class="pcat">{{ $product->category?->name ?? 'Produto' }}</span>
                             <h3 class="pname">
-                                <a href="#produtos">{{ $product->name }}</a>
+                                <a href="{{ route('site.show', $product) }}">{{ $product->name }}</a>
                             </h3>
                             <div class="rating">
                                 <span class="rc">Stock: {{ rtrim(rtrim(number_format((float) $product->quantity, 3, ',', '.'), '0'), ',') }} {{ $product->unit }}</span>
