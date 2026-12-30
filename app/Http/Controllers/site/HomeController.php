@@ -14,11 +14,8 @@ class HomeController extends Controller
      */
     public function home(): View
     {
-        $products = Product::query()
-            ->with('category')
-            ->orderBy('name')
-            ->paginate(12);
-
+        $products = Product::query()->with('category')->orderBy('name')->paginate(12);
+        
         return view('site.home.dashboard.index', compact('products'));
     }
 
