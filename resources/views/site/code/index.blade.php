@@ -118,6 +118,11 @@
             letter-spacing: 2px;
         }
 
+        /* ===== CÓDIGO QR ===== */
+        .qr-box { display: flex; justify-content: center; margin-bottom: 4px; }
+        .qr-box img, .qr-box canvas { width: 120px; height: 120px; }
+        .qr-legend { text-align: center; font-size: .65rem; margin: 0 0 12px; }
+
         .section-title {
             margin: 0 0 6px;
             font-size: .62rem;
@@ -201,7 +206,7 @@
 
     <main class="ticket">
         <header class="head">
-            <div class="brand-name"></div>
+            <div class="brand-name">{{ config('app.name') }}</div>
             <h1>Ficha de Registo de Fornecedor</h1>
             <p>Emitida em {{ $supplier->created_at->format('d/m/Y \à\s H:i') }}</p>
         </header>
@@ -211,6 +216,9 @@
                 <small>Código de consulta</small>
                 <div class="code">{{ $supplier->code }}</div>
             </div>
+
+            <div class="qr-box" id="qrcode"></div>
+            <p class="qr-legend">Aponte a câmara para consultar o pedido</p>
 
             <h2 class="section-title">Dados da empresa</h2>
             <div class="rows">
@@ -245,6 +253,16 @@
 
         <div class="stripe"></div>
     </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        new QRCode(document.getElementById('qrcode'), {
+            text: @json(route('check', ['code' => $supplier->code])),
+            width: 240,
+            height: 240,
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    </script>
 
 </body>
 </html>

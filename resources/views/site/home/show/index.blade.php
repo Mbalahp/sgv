@@ -14,8 +14,7 @@
             <div class="pdp-gallery">
                 <div class="gallery-main">
                     @if ($product->imagePath)
-                        <img
-                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
+                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->imagePath) }}"
                             alt="{{ $product->name }}">
                     @else
                         <span class="pbadge">Sem imagem</span>
@@ -60,16 +59,11 @@
                     <form class="buy-row" action="{{ route('cart.add', $product) }}" method="POST">
                         @csrf
                         <label class="visually-hidden" for="quantity">Quantidade</label>
-                        <input
-                            class="form-control"
-                            id="quantity"
-                            name="quantity"
-                            type="number"
-                            value="1"
-                            min="1"
-                            max="{{ (int) $product->quantity }}"
-                            required>
-                        <button class="btn-bz" type="submit">Adicionar ao carrinho</button>
+                        <input class="form-control" id="quantity" name="quantity" type="number" value="1"
+                            min="1" max="{{ (int) $product->quantity }}" required>
+                        <button class="btn-bz btn-outline btn-sm btn-block" type="submit">
+                            Adicionar ao carrinho
+                        </button>
                     </form>
                 @else
                     <button class="btn-bz" type="button" disabled>Indisponível</button>
