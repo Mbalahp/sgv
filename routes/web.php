@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\SupplierController;
-use App\Http\Controllers\InitialAdministratorController;
+use App\Http\Controllers\auth\InitialAdministratorController;
 use App\Http\Controllers\site\HomeController;
 use App\Http\Controllers\site\OrderController;
 use Illuminate\Support\Facades\Route;
